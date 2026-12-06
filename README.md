@@ -4,7 +4,7 @@
 
 *Hablemos* means "let's talk." This web app helps English-speaking clinicians interview Spanish-speaking psychiatry patients. It is the Spanish/English sister app of [Usap Tayo](https://isaymotion.github.io/tagalog/) (Tagalog).
 
-**App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com**
+**App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com**
 
 Version **0.9.0** (2026-11-19): listening practice (hear, dictation, 70 sound pairs, questions on dialogues and readings), level review test, example sentences for 1,197 dictionary words, ten more readings (20) and eight more dialogues (16), placement test of 30. 0.8.0 (2026-11-18): picture words (38 pictures, 505 words) with a printable body map, vocabulary quiz and topic matching, word pairs, numbers, dates and time, ten picture lessons (91 in all), extras for the 23 original lessons, and practice scores on Progress. 0.7.0 (2026-11-17): verb trainer, fill the blank, transform the sentence, sentence builder and 58 new grammar lessons (81 in all). 0.6.1: phone menu scrolls again. 0.6.0: the Usap Tayo engine with a Spanish language pack, all 27 interview sections (opening to closing, plus Shea's techniques), patient replies for every section and every tool, the interview flow handout, the MSE interviewer sheet, the clinical tools (mood episode checker, substance use screener, withdrawal and agitation guide with an opioid tab, de-escalation checklist, discharge assessment), the practice cases (seven case simulations, the interpretation drill, five discharge cases and two admission MSE cases) and the learn track (23 lessons, a 2,300-entry clinical dictionary, 10 readings, 8 dialogues, placement test), all draft for review.
 

@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'Hablemos',
   short: 'Hablemos',
   tagline: 'Spanish for the psychiatric interview',
-  version: '0.9.2',
+  version: '0.10.0',
   kofi: 'https://ko-fi.com/isaymotion',   // support link shown in the footer
   repo: 'Hablemos',
   updated: 'November 2026',
@@ -13,7 +13,7 @@ window.APP_META = {
   // follows are generic, and the name, address and form labels are read from data/hospital.js (edit that file
   // for your own service). Form numbers stay empty unless your hospital has them.
   institution: { name: (window.HOSPITAL && HOSPITAL.name) || '', address: (window.HOSPITAL && HOSPITAL.address) || '', short: (window.HOSPITAL && HOSPITAL.shortName) || '', deescForm: (window.HOSPITAL && HOSPITAL.forms && HOSPITAL.forms.deesc) || '', dischargeForm: (window.HOSPITAL && HOSPITAL.forms && HOSPITAL.forms.discharge) || '' },
-  attribution: 'App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com'
+  attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
 
 /* Show the "Other apps" group in the menu? Off for now, as in the other apps; the list is kept in step so it can be switched on later. */
