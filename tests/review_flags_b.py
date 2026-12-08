@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Hablemos review workbook: lines the drafting agents flagged for the native reviewer, HANDOFF.md sections 3k, 3l, 3m, and 3o
-(tests/flags-0.10-0.11.md: FLAGS_3O_PSYCH, FLAGS_3O_LESSONS, ID_FLAGS_3O).
+"""Hablemos review workbook: lines the drafting agents flagged for the native reviewer, HANDOFF.md sections 3k, 3l, 3m, 3o
+(tests/flags-0.10-0.11.md: FLAGS_3O_PSYCH, FLAGS_3O_LESSONS, ID_FLAGS_3O) and 3p (tests/flags-0.13.md: FLAGS_3P, ID_FLAGS_3P).
 Plain data for the workbook builder (import only; nothing runs here).
   FLAGS_3K / FLAGS_3L / FLAGS_3M  lowercase substrings of the Spanish text; a row is highlighted when one occurs in it.
   ID_FLAGS    item ids; a row is highlighted when its key equals one.
@@ -362,6 +362,65 @@ ID_FLAGS_3O = {
     'c-a1-118', 'c-a2-118',
 }
 ID_FLAGS |= ID_FLAGS_3O
+
+
+# Section 3p (0.13.0: lessons-7..14, lesson-extra-8..15, grammar-cloze-x*, grammar-transform-2..9; tests/flags-0.13.md).
+FLAGS_3P = [
+    # A1
+    'cómo prefiere que le diga', 'cómo pasó la noche', 'disculpe la espera', 'perdón, ¿cómo dijo',
+    'de estatura mediana', 'lleva el pelo recogido', 'de unos setenta años', 'ojos cafés', 'enojón',
+    'cinco cinco, doce, treinta y cuatro', 'be de burro', 've de vaca',
+    'mi esposo no es así', 'primera consulta de psiquiatría',
+    'la comida es a las dos de la tarde', 'desayuno café y pan dulce',
+    'un raite', 'vine en camión', 'tardo cuarenta minutos en llegar', 'guagua', 'colectivo',
+    'queda a cinco minutos a pie', 'hace sol hoy', 'está nublado y me siento sin energía', 'está despejado',
+    'enfrente del parque', 'en la calle principal, número ciento veinte',
+    'su cambio es de tres dólares con cincuenta centavos', 'tiene cambio de veinte dólares',
+    'hace lluvia hoy', 'estoy hambre', 'vine por carro', 'se despierta en la noche', 'come a sus horas',
+    # A2
+    'queda entre usted y yo', 'se lo voy a mandar a su farmacia', 'cobija', 'ahorita se la traigo',
+    'hace un rato llamó mi hermano', 'estaba tranquila en la sala y de repente', 'todavía no la he tomado',
+    'no lo tome con alcohol', 'todavía no habló con la doctora', 'estaba usted tomando algo para dormir',
+    'es como un piquete', 'fuertísimo', 'cansadísima', 'la presión altísima', 'dolor sordo',
+    'me arden los ojos con el humo', 'se extiende al brazo',
+    'le queda bien el martes por la mañana', 'quince minutos temprano para llenar los papeles', 'sacar una cita',
+    'me da cita para el lunes', 'ya no me duermo', 'no he fumado nunca',
+    'bastante mejor', 'bastante menor', 'me cuesta a dormirme', 'pienso de', 'espero de ver', 'demasiada gente',
+    'quisiera de hablar', 'con mí', 'con ti', 'con tú',
+    # B1
+    'es una lástima que su hija no pueda venir hoy', 'intérprete que hable mixteco', 'debido a su embarazo',
+    'a lo mejor la pastilla le cayó mal', 'quizás esté cansada por las pastillas', 'quizá que venga mi hermana',
+    'al finalmente', 'no es que no quiera tomar la pastilla', 'no obstante, el aire está frío', 'ya que va al centro',
+    'le importa que su hija entre con usted', 'cuándo es la última vez que tuvo fiebre',
+    'cuántas veces ha ido a urgencias el año pasado', 'yo que usted, pediría una cita pronto',
+    'me quedaría', 'prefiero que no le digan nada a mi hermano',
+    'va a sentir un pinchazo', 'unos parches en el pecho', 'una curita',
+    # B2
+    'siento que no se haya sentido escuchado', 'poco a poco voy sintiéndome mejor', 'vengo sintiéndome cansada desde el invierno',
+    'anda muy triste desde que murió mi tío', 'anda diciendo que nadie lo quiere en la escuela',
+    'esto viene pasando desde que perdió el trabajo', 'poco a poco se va recuperando el apetito', 'yendo a terapia',
+    'sin que la enfermera lo notase', 'llame al 988 en caso de que se sienta en peligro',
+    'ha pedido que firmáramos el consentimiento', 'no cabe duda de que',
+    'le agradecería que me enviara', 'le agradecería que le permitiera entregar las tareas',
+    'por medio de la presente se hace constar que', 'lamento decirle que su papá falleció esta mañana',
+    'entiendo que sea muy difícil escuchar esto', 'niega consumo de alcohol', 'se observa una disminución del sueño',
+    'automedicación', 'premedicación', 'submedicación', 'antiinflamatorio', 'taxista', 'mesero', 'subestimar', 'sobrestimar',
+    'inpaciente', 'inorientado', 'taxero', 'dentisto', 'inregular', 'inlegal', 'prepena', 'debileza', 'preocupeza',
+]
+
+# Cloze (Where cz:<id>) and transform (Where tf:<id>) ids named in flags-0.13.md; merged into ID_FLAGS.
+ID_FLAGS_3P = {
+    'c-a1-139', 'c-a1-141', 't-a1-046', 'c-a1-190', 'c-a1-180',
+    'c-a2-146', 'c-a2-147', 'c-a2-129',
+    'c-b1-084', 'c-b1-090', 'c-b1-139', 'c-b1-117', 'c-b1-119', 't-b1-062',
+    'c-b2-079', 't-b2-046', 'c-b2-062', 't-b2-051', 'c-b2-103', 'c-b2-104', 'c-b2-109', 'c-b2-105', 'c-b2-107',
+}
+ID_FLAGS |= ID_FLAGS_3P
+# 3p entries dropped after review_flagcheck.py (no row contains them; wording in flags-0.13.md is not in the data as such):
+#  '¿Se lo deletrea, por favor?' (a Transform wrong option, row covered by t-a1-046), 'fortísimo' (only fuertísimo in the data),
+#  'no me da ganas de comer' / 'no me dan ganas' (not in the lessons), 'hay demasiado gente' (only the right form 'demasiada gente'
+#  is in the lesson text), 'quisiera hablando' (the data has 'Quisiera de hablar con usted'), 'yo que usted no me quedaría solo esta
+#  noche' (the data line is a quiz option 'me quedaría'; now 'me quedaría').
 
 
 # Single words / short phrases that must equal a whole cell (headword, picture word, one word of a pair).

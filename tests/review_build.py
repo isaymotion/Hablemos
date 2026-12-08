@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Hablemos native-speaker review workbook, third edition (0.11.0).
+"""Hablemos native-speaker review workbook, fourth edition (0.13.0).
 Usage: python3 tests/review_build.py rows.json   (rows.json from tests/review_collect.js)
        python3 tests/review_build.py rows.json --keys out.json   (write a baseline key file instead of the workbook)
-Writes hablemos-review-2026-11c.xlsx in the current directory: a "How to use" sheet, then
+Writes hablemos-review-2026-12.xlsx in the current directory: a "How to use" sheet, then
 Phrases, Replies, Nurse tools, Tools, Strings, Cases, Interp, Discharge cases, MSE cases, End-of-treatment cases (psychiatry),
 Lessons, Readings, Dialogues, Dictionary, Extras, Cloze, Find the mistake, Listen and reply, Transform, Verbs, Pictures, Pairs,
 Numbers, Examples, Sound pairs, Lesson text, Listening questions.
 Rows whose Where or Spanish text matches a line pre-flagged in HANDOFF.md get a light-yellow fill and a Comment:
-sections 3f, 3g, 3h (FLAGS, applied to rows that were in the first workbook) and 3k, 3l, 3m, 3o (review_flags_b.py, applied
-to every row that was not in the first workbook; 3o = tests/flags-0.10-0.11.md). Dictionary rows are flagged by exact
+sections 3f, 3g, 3h (FLAGS, applied to rows that were in the first workbook) and 3k, 3l, 3m, 3o, 3p (review_flags_b.py, applied
+to every row that was not in the first workbook; 3o = tests/flags-0.10-0.11.md, 3p = tests/flags-0.13.md). Dictionary rows are flagged by exact
 headword instead of substring.
-Status column, against two earlier workbooks. tests/review-2026-11-keys.json holds the Where keys (and a hash of the Spanish)
+Status column, against three earlier workbooks. tests/review-2026-11-keys.json holds the Where keys (and a hash of the Spanish)
 of the first workbook (hablemos-review-2026-11.xlsx, built from 0.6.0); tests/review-2026-11b-keys.json the same for the whole
-0.9.0 tree (what the second workbook, hablemos-review-2026-11b.xlsx, contained; made by running this collector on 0.9.0 and
-this script with --keys). Status: blank = in the first workbook, Spanish unchanged; "11b" = added in the second workbook
-(in 0.9.0, not in the first), Spanish unchanged; "new" = in neither; "changed" = the key is in an earlier workbook but the
-Spanish differs."""
+0.9.0 tree (second workbook, hablemos-review-2026-11b.xlsx); tests/review-2026-11c-keys.json the same for commit 68b600d
+(0.11.0 work, the third workbook, hablemos-review-2026-11c.xlsx). Key files are made by running the collector on that tree and
+this script with --keys. Status: blank = in the first workbook, Spanish unchanged; "11b" = added in the second workbook, Spanish
+unchanged; "11c" = added in the third workbook, Spanish unchanged; "new" = added in 0.13.0 (in none of them); "changed" = the key
+is in an earlier workbook but the Spanish differs from the most recent one that contains it."""
 import hashlib
 import json
 import os
@@ -25,15 +26,17 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-OUT = 'hablemos-review-2026-11c.xlsx'
+OUT = 'hablemos-review-2026-12.xlsx'
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from review_flags_b import (FLAGS_3K, FLAGS_3L, FLAGS_3M, FLAGS_3O_LESSONS, FLAGS_3O_PSYCH, ID_FLAGS, PAIR_FLAGS,  # noqa: E402
+from review_flags_b import (FLAGS_3K, FLAGS_3L, FLAGS_3M, FLAGS_3O_LESSONS, FLAGS_3O_PSYCH, FLAGS_3P, ID_FLAGS, PAIR_FLAGS,  # noqa: E402
                             WORD_FLAGS)
 BASE = json.load(open(os.path.join(HERE, 'review-2026-11-keys.json'), encoding='utf-8'))    # first workbook (0.6.0)
 _KB = os.path.join(HERE, 'review-2026-11b-keys.json')  # second workbook (0.9.0); absent only while --keys is making it
 BASE_B = json.load(open(_KB, encoding='utf-8')) if os.path.exists(_KB) else {}
-FLAGS_NEW = [f.lower() for f in FLAGS_3K + FLAGS_3L + FLAGS_3M + FLAGS_3O_PSYCH + FLAGS_3O_LESSONS]
+_KC = os.path.join(HERE, 'review-2026-11c-keys.json')  # third workbook (68b600d, 0.11.0 work)
+BASE_C = json.load(open(_KC, encoding='utf-8')) if os.path.exists(_KC) else {}
+FLAGS_NEW = [f.lower() for f in FLAGS_3K + FLAGS_3L + FLAGS_3M + FLAGS_3O_PSYCH + FLAGS_3O_LESSONS + FLAGS_3P]
 WORDS_NEW = {w.lower() for w in WORD_FLAGS}
 IDS_NEW = {i.lower() for i in ID_FLAGS}
 PAIRS_NEW = [(a.lower(), b.lower()) for a, b in PAIR_FLAGS]
@@ -160,16 +163,17 @@ def row_key(sheet, row):
 
 
 def status(sheet, row):
-    """Returns (status, in_first). '' = in the first workbook, same Spanish; 'changed' = the key is in an earlier workbook
-    but the Spanish differs; '11b' = in the second workbook (the 0.9.0 baseline) but not the first, same Spanish;
-    'new' = in neither. in_first says whether the key was in the first workbook (decides which flag lists apply)."""
+    """Returns (status, in_first). '' = in the first workbook, Spanish unchanged; '11b' / '11c' = added in the second / third
+    workbook, Spanish unchanged; 'new' = in none; 'changed' = the key is in an earlier workbook but the Spanish differs from the
+    most recent baseline that contains it. in_first says whether the key was in the first workbook (decides which flag lists apply)."""
     key, h = row_key(sheet, row), spanish_hash(row)
-    first, second = BASE.get(sheet) or {}, BASE_B.get(sheet) or {}
-    if key in first:
-        return ('' if first[key] == h else 'changed'), True
-    if key in second:
-        return ('11b' if second[key] == h else 'changed'), False
-    return 'new', False
+    first, second, third = BASE.get(sheet) or {}, BASE_B.get(sheet) or {}, BASE_C.get(sheet) or {}
+    in_first = key in first
+    label = '' if in_first else '11b' if key in second else '11c' if key in third else None  # earliest workbook with the key
+    if label is None:
+        return 'new', False
+    latest = third if key in third else second if key in second else first  # most recent baseline with the key
+    return ('changed' if latest[key] != h else label), in_first
 
 
 def keys_file(data, path):
@@ -255,17 +259,18 @@ def main():
     for name in order:
         flags[name], news[name] = write_sheet(wb, name, data.get(name, []))
     lines = [
-        'Hablemos: Spanish review workbook, third edition (November 2026, app version 0.11.0)',
+        'Hablemos: Spanish review workbook, fourth edition (December 2026, app version 0.13.0)',
         '',
-        'There are now three review files: hablemos-review-2026-11.xlsx (the first, built from version 0.6.0), '
-        'hablemos-review-2026-11b.xlsx (the second, version 0.9.0) and this one, hablemos-review-2026-11c.xlsx (version 0.11.0). '
-        'This file has every row of the first two plus the material added in 0.10.0 and 0.11.0. If you already wrote corrections '
+        'There are now four review files: hablemos-review-2026-11.xlsx (the first, built from version 0.6.0), '
+        'hablemos-review-2026-11b.xlsx (the second, version 0.9.0), hablemos-review-2026-11c.xlsx (the third, version 0.11.0) '
+        'and this one, hablemos-review-2026-12.xlsx (built from version 0.13.0). '
+        'This file has every row of the first three plus the material added since. If you already wrote corrections '
         'in one of the earlier files, keep them there and send all the files you worked in: nothing is lost, because a '
-        'correction written in any of the three files is applied by the same Where key. The Status column tells you what is '
+        'correction written in any of the four files is applied by the same Where key. The Status column tells you what is '
         'where: blank = the row was already in the first file (and its Spanish is unchanged); "11b" = the row was added in '
-        'the second file; "new" = the row is new in this file (added in 0.10.0 or 0.11.0); "changed" = the row existed in an '
-        'earlier file but we have edited its Spanish since. Filter Status to "new" to see only what this file adds. Sheets that '
-        'are entirely new in this file are Nurse tools, End-of-treatment cases, Find the mistake and Listen and reply.',
+        'the second file; "11c" = the row was added in the third file; "new" = the row is new in this file (added in 0.13.0); '
+        '"changed" = the row existed in an earlier file but we have edited its Spanish since. Filter Status to "new" to see '
+        'only what this file adds.',
         '',
         'Hablemos is a web app that helps English-speaking psychiatry clinicians interview Spanish-speaking patients. It shows '
         'interview questions in English with a Spanish version to say or play, sample patient replies, clinical tools '
@@ -281,7 +286,7 @@ def main():
         '',
         'Columns:',
         '  Where: the key we use to apply your fix back into the app. Please do not edit it.',
-        '  Status: blank, "11b", "new" or "changed" compared with the first and second workbooks (see above). Read-only.',
+        '  Status: blank, "11b", "11c", "new" or "changed" compared with the earlier workbooks (see above). Read-only.',
         '  English: what the clinician means to say (or what the patient line means). On quiz rows it shows the correct answer.',
         '  Usted: the formal form, addressing the patient as usted. Tú: the same line addressing the patient as tú. '
         '(Phrases and Nurse tools have both, with the formal form in the Usted or Spanish column; other sheets have a single '
@@ -309,7 +314,7 @@ def main():
     ]
     for k in order:
         by = BY.get(k, {})
-        stat = ', '.join('%d %s' % (by[x], x) for x in ('new', '11b', 'changed') if by.get(x))
+        stat = ', '.join('%d %s' % (by[x], x) for x in ('new', '11c', '11b', 'changed') if by.get(x))
         lines.append('  %s (%d rows%s, %d highlighted): %s' % (k, counts[k], ' [' + stat + ']' if stat else '', flags[k], SHORT.get(k, '')))
     lines += [
         '',
@@ -331,7 +336,7 @@ def main():
     wb.save(OUT)
     for k in order:
         by = BY.get(k, {})
-        print('%-24s rows %5d  new %5d  11b %5d  changed %4d  highlighted %4d' % (k, counts[k], by.get('new', 0), by.get('11b', 0), by.get('changed', 0), flags[k]))
+        print('%-24s rows %5d  new %5d  11c %5d  11b %5d  changed %4d  highlighted %4d' % (k, counts[k], by.get('new', 0), by.get('11c', 0), by.get('11b', 0), by.get('changed', 0), flags[k]))
     print(OUT, 'total rows %d, with a Status %d, highlighted %d' % (sum(counts.values()), sum(news.values()), sum(flags.values())))
 
 
