@@ -1,4 +1,4 @@
-/* Nurse-track phrase sections for Hablemos (0.10.0).
+/* Nurse-track phrase sections for Hablemos (0.11.0).
    Six sections pushed onto PSYCH_SECTIONS: nurse-admit (16), nurse-meds (24), nurse-daily (21), nurse-risk (23), nurse-calm (17), nurse-educ (24) = 125 phrases.
    Shape: { id, group, role: 'nurse', title, intro, draft, phrases: [{ en, f, c, n? }] }. f = usted, c = tú.
    Phrase indexes are permanent ids (flashcards, flow refs): append only, never insert or reorder.

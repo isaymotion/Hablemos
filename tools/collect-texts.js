@@ -35,7 +35,7 @@ const add = (t) => {
 (ctx.PSYCH_INTERP || []).forEach((x) => add(x[0]));
 // Point board and listening drill replies (numbers 0-10 on the board are spoken by the device voice).
 if (ctx.PSYCH_ANSWERS) { ctx.PSYCH_ANSWERS.common.forEach((g) => g.items.forEach((it) => add(it[0]))); Object.values(ctx.PSYCH_ANSWERS.sections).forEach((l) => l.forEach((it) => add(it[0]))); }
-(ctx.PSYCH_EOT_CASES || []).forEach((c) => Object.values(c.fields).forEach((f) => Object.values(f.ans || {}).forEach((a) => add(a[0]))));   // 0.10.0 end-of-treatment review cases
+(ctx.PSYCH_EOT_CASES || []).forEach((c) => Object.values(c.fields).forEach((f) => Object.values(f.ans || {}).forEach((a) => add(a[0]))));   // 0.11.0 end-of-treatment review cases
 (ctx.PSYCH_DISCHARGE_CASES || []).forEach((c) => Object.values(c.fields).forEach((f) => Object.values(f.ans || {}).forEach((a) => add(a[0]))));
 add('Sí, doctor.'); // default discharge practice answer
 (ctx.PSYCH_MSE_SHEET ? ctx.PSYCH_MSE_SHEET.sections : []).forEach((s) => (s.blocks || []).forEach((b) => b.items.forEach((it) => add(it.tl)))); // MSE interviewer sheet lines not already in PSYCH_SECTIONS
