@@ -27,7 +27,9 @@ files.forEach((f) => {
 const G = ctx.GRAMMAR_TRANSFORM;
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const TYPES = ['neg', 'question', 'plural', 'gender', 'usted-tu', 'ir-a', 'past-pret', 'past-imp', 'perfect', 'progressive', 'command', 'neg-command',
-  'pronoun-do', 'pronoun-io', 'join', 'hace', 'compare', 'subj-wish', 'subj-time', 'reported', 'se-imp', 'conditional-polite', 'si-unreal', 'passive-se', 'regret', 'concession'];
+  'pronoun-do', 'pronoun-io', 'join', 'hace', 'compare', 'subj-wish', 'subj-time', 'reported', 'se-imp', 'conditional-polite', 'si-unreal', 'passive-se', 'regret', 'concession',
+  // 0.13.0
+  'pronoun-double', 'past-prog', 'indefinite', 'superlative', 'subj-relative', 'subj-impersonal', 'connector', 'polite-request', 'subj-perfect', 'subj-sequence', 'formal', 'nominalize', 'word-build'];
 const LESSON_IDS = ('sounds ser-estar gender-agreement tu-usted questions negation numbers-dates present-tense reflexive-feelings gustar-doler past-timelines ' +
   'commands-instructions body-symptoms medicines-dosing subjunctive-basics regional-variety spanglish softeners values faith-folk idioms-distress false-friends interpreting ' +
   'articles-contractions subject-pronouns hay-estar possessives demonstratives basic-prepositions muy-mucho tener-expressions ir-a-future stem-changing irregular-yo ' +
@@ -37,7 +39,9 @@ const LESSON_IDS = ('sounds ser-estar gender-agreement tu-usted questions negati
   'subjunctive-wishes subjunctive-emotion-doubt subjunctive-time-purpose negative-commands-pronouns future-conditional pluperfect reported-speech relative-clauses ' +
   'se-impersonal se-accidental verbs-of-change periphrases diminutives prepositional-verbs review-b1 ' +
   'imperfect-subjunctive si-clauses conditional-perfect-regret subjunctive-concession passive-and-se ser-estar-adjectives lo-neutro future-of-probability ' +
-  'discourse-markers casual-speech advanced-pronouns chart-and-form-spanish review-b2').split(' ');
+  'discourse-markers casual-speech advanced-pronouns chart-and-form-spanish review-b2 ' +
+  // 0.13.0 (pass 13 brief)
+  'greetings-courtesy introductions-origin spelling-names asking-for-help review-a1-getting-by physical-description personality-character estar-feelings review-a1-describing daily-routine food-meals weather-seasons review-a1-daily places-town shopping-prices transport-getting-there review-a1-town double-object-pronouns pronoun-placement prepositional-pronouns review-a2-pronouns preterite-stem-changing past-progressive past-time-markers review-a2-story future-plans appointments-scheduling invitations-responses review-a2-plans indefinites-negatives superlatives-intensifiers review-a2-quantity describing-pain sleep-appetite-energy review-a2-clinical subjunctive-relative subjunctive-impersonal subjunctive-ojala-quizas review-b1-subjunctive cause-consequence contrast-connectors sequencing-narrative review-b1-linking opinions-agreement advice-recommendations polite-requests review-b1-opinions asking-history explaining-procedures talking-with-families review-b1-clinical sequence-of-tenses perfect-subjunctive conditional-conjunctions review-b2-subjunctive progressive-periphrases expressing-certainty review-b2-nuance formal-written-requests delivering-difficult-news nominalization-reports review-b2-register prefixes suffixes review-b2-words').split(' ');
 // The typed-answer normalisation of js/transform.js (case, spaces, commas, ¿ ¡ ? ! . … ignored).
 const normT = (s) => String(s || '').normalize('NFC').toLowerCase().replace(/[’']/g, "'").replace(/[¿¡?!.,;:…"]/g, ' ').replace(/\s+/g, ' ').trim();
 const str = (x) => typeof x === 'string' && x.trim() !== '';
@@ -81,12 +85,19 @@ else {
     if (!str(x.en) || /[¿¡]/.test(x.en)) errs.push(w + ': en');
     if (!LESSON_IDS.includes(x.l)) errs.push(w + ': lesson id not in the syllabus: ' + x.l);
   });
-  LEVELS.forEach((lv) => { if (per[lv] !== 40) errs.push(lv + ': ' + (per[lv] || 0) + ' items, expected 40'); });
+  // 40 per level in grammar-transform-1.js (0.7.0); 0.13.0 added 2 per new lesson (grammar-transform-2.js to -9.js).
+  const WANT = files.length > 1 ? { A1: 66, A2: 66, B1: 64, B2: 60 } : { A1: 40, A2: 40, B1: 40, B2: 40 };
+  LEVELS.forEach((lv) => { if (per[lv] !== WANT[lv]) errs.push(lv + ': ' + (per[lv] || 0) + ' items, expected ' + WANT[lv]); });
   // Level fit (types allowed per level).
   const FIT = { A1: ['neg', 'question', 'plural', 'gender', 'usted-tu', 'ir-a'],
     A2: ['past-pret', 'past-imp', 'perfect', 'progressive', 'command', 'neg-command', 'pronoun-do', 'pronoun-io', 'join', 'hace', 'compare'],
     B1: ['subj-wish', 'subj-time', 'reported', 'se-imp', 'conditional-polite', 'neg-command'],
     B2: ['si-unreal', 'regret', 'passive-se', 'reported', 'concession'] };
+  // 0.13.0: the new lessons practise their own points, so their items may use any type up to their level.
+  FIT.A1 = FIT.A1.concat(['indefinite']);
+  FIT.A2 = FIT.A2.concat(FIT.A1, ['pronoun-double', 'past-prog', 'indefinite', 'superlative', 'conditional-polite']);
+  FIT.B1 = FIT.B1.concat(FIT.A2, ['subj-relative', 'subj-impersonal', 'connector', 'polite-request']);
+  FIT.B2 = FIT.B2.concat(FIT.B1, ['subj-perfect', 'subj-sequence', 'formal', 'nominalize', 'word-build']);
   G.forEach((x) => { if (FIT[x.lv] && !FIT[x.lv].includes(x.type)) errs.push(x.id + ': type ' + x.type + ' does not fit ' + x.lv); });
 }
 if (errs.length) { console.log(errs.slice(0, 80).join('\n')); console.log(errs.length + ' error(s)'); process.exit(1); }

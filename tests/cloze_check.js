@@ -11,21 +11,30 @@ if (!files.length) errs.push('no js/data/grammar-cloze-*.js file');
 // The syllabus of the pass 8 brief: level → lesson ids (existing and new). Items may use any of them except the reviews.
 const SYL = {
   A1: 'sounds ser-estar gender-agreement tu-usted questions negation numbers-dates articles-contractions subject-pronouns hay-estar possessives demonstratives ' +
-    'basic-prepositions muy-mucho tener-expressions ir-a-future stem-changing irregular-yo querer-poder-necesitar time-frequency family-household review-a1 position-words body-donde-duele describing-with-tener clothes-colors directions-map',
+    'basic-prepositions muy-mucho tener-expressions ir-a-future stem-changing irregular-yo querer-poder-necesitar time-frequency family-household review-a1 position-words body-donde-duele describing-with-tener clothes-colors directions-map greetings-courtesy introductions-origin spelling-names asking-for-help review-a1-getting-by physical-description personality-character estar-feelings review-a1-describing daily-routine food-meals weather-seasons review-a1-daily places-town shopping-prices transport-getting-there review-a1-town',
   A2: 'present-tense reflexive-feelings gustar-doler past-timelines commands-instructions body-symptoms medicines-dosing preterite-regular preterite-irregular imperfect ' +
     'preterite-vs-imperfect hace-desde present-perfect direct-object-pronouns indirect-object-pronouns por-para present-progressive saber-conocer obligation-advice ' +
-    'comparatives connectors-basic review-a2 machine-instructions states-pictures explaining-with-pictures',
+    'comparatives connectors-basic review-a2 machine-instructions states-pictures explaining-with-pictures double-object-pronouns pronoun-placement prepositional-pronouns review-a2-pronouns preterite-stem-changing past-progressive past-time-markers review-a2-story future-plans appointments-scheduling invitations-responses review-a2-plans indefinites-negatives superlatives-intensifiers review-a2-quantity describing-pain sleep-appetite-energy review-a2-clinical',
   B1: 'subjunctive-basics regional-variety spanglish softeners values faith-folk idioms-distress false-friends interpreting subjunctive-wishes subjunctive-emotion-doubt ' +
     'subjunctive-time-purpose negative-commands-pronouns future-conditional pluperfect reported-speech relative-clauses se-impersonal se-accidental verbs-of-change ' +
-    'periphrases diminutives prepositional-verbs review-b1',
+    'periphrases diminutives prepositional-verbs review-b1 subjunctive-relative subjunctive-impersonal subjunctive-ojala-quizas review-b1-subjunctive cause-consequence contrast-connectors sequencing-narrative review-b1-linking opinions-agreement advice-recommendations polite-requests review-b1-opinions asking-history explaining-procedures talking-with-families review-b1-clinical',
   B2: 'imperfect-subjunctive si-clauses conditional-perfect-regret subjunctive-concession passive-and-se ser-estar-adjectives lo-neutro future-of-probability ' +
-    'discourse-markers casual-speech advanced-pronouns chart-and-form-spanish review-b2'
+    'discourse-markers casual-speech advanced-pronouns chart-and-form-spanish review-b2 sequence-of-tenses perfect-subjunctive conditional-conjunctions review-b2-subjunctive progressive-periphrases expressing-certainty review-b2-nuance formal-written-requests delivering-difficult-news nominalization-reports review-b2-register prefixes suffixes review-b2-words'
 };
 const LEVEL_OF = {};
 Object.entries(SYL).forEach(([lv, s]) => s.split(' ').forEach((id) => (LEVEL_OF[id] = lv)));
 const LEVELS = Object.keys(SYL);
 // A1 and A2 must cover every grammar lesson with 5 items (sounds and the reviews excepted).
-const MUST = { A1: SYL.A1.split(' ').filter((id) => id !== 'sounds' && !/^review-/.test(id)), A2: SYL.A2.split(' ').filter((id) => !/^review-/.test(id)) };
+// Only lessons that exist in this tree count (0.13.0 added lessons to the syllabus; older branches do not have them).
+const HAVE = new Set();
+try {
+  fs.readdirSync(dir).filter((f) => /^lessons.*\.js$/.test(f)).forEach((f) => {
+    const re = /\bid:\s*'([a-z0-9-]+)'/g; const src = fs.readFileSync(path.join(dir, f), 'utf8'); let m;
+    while ((m = re.exec(src))) HAVE.add(m[1]);
+  });
+} catch (e) { /* no lessons: keep the full syllabus */ }
+const has = (id) => !HAVE.size || HAVE.has(id);
+const MUST = { A1: SYL.A1.split(' ').filter((id) => id !== 'sounds' && !/^review-/.test(id) && has(id)), A2: SYL.A2.split(' ').filter((id) => !/^review-/.test(id) && has(id)) };
 
 const ctx = vm.createContext({}); ctx.window = ctx;
 files.forEach((f) => {
