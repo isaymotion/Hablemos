@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'Hablemos',
   short: 'Hablemos',
   tagline: 'Spanish for the psychiatric interview',
-  version: '0.12.0',
+  version: '0.13.0',
   kofi: 'https://ko-fi.com/isaymotion',   // support link shown in the footer
   repo: 'Hablemos',
   updated: 'December 2026',
