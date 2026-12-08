@@ -1202,3 +1202,13 @@ html.focus-mode main { padding-top: calc(22px + env(safe-area-inset-top, 0px)); 
 .focus-exit:focus-visible { outline: 3px solid var(--gold, #8EC2FF); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .focus-exit { transition: none; } }
 @media print { .focus-exit { display: none !important; } }
+
+/* ---------- 0.11.0: nurse scripts, nurse pocket card, end-of-treatment review ---------- */
+.nt-row { flex-wrap: wrap; gap: 10px; margin: 10px 0 12px; align-items: center; }
+.nt-n { font-size: .8rem; color: var(--muted); font-style: italic; margin-top: 3px; }
+.nt-step h2 { font-size: 1.05rem; }
+.nc-card { gap: 2px; overflow: visible; }
+.nc-sec { font-weight: 700; color: var(--p-navy); border-bottom: 1px solid var(--p-line); margin-top: 3px; font-size: .95em; }
+.nc-line { padding: 1px 0 2px; break-inside: avoid; page-break-inside: avoid; }
+.nc-line + .nc-line { border-top: 1px dotted var(--p-line); }
+.eot-first { margin-top: 12px; }
