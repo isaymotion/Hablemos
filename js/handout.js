@@ -18,7 +18,7 @@
     everything: { label: 'Complete reference', desc: 'Every section and every phrase, including special populations and the de-escalation checklist.', o: { steps: ALL_STEPS().map((s) => s.id), depth: 'all', overview: true, mse: true, idioms: true, form: true, deescList: true, deescCard: false, nurseCard: false, deescAfter: true, dischargeGuide: true, paper: 'LETTER', size: 'normal' } }
   };
   const CARD_LABELS = ['Keep two arms\' length', 'Approach calmly', 'Introduce, orient, reassure', 'Short, simple words', 'Let them talk', 'Listen and reflect', 'Agree, or agree to disagree', 'Set clear limits', 'Reassure: we\'ll help you', 'Coach to stay in control', 'Offer choices', 'Offer medication'];
-  /* Nurse pocket card (0.10.0): phrase refs 'sectionId:index' from the six nurse sections (psych-phrases-nurse.js),
+  /* Nurse pocket card (0.11.0): phrase refs 'sectionId:index' from the six nurse sections (psych-phrases-nurse.js),
      printed on A6 sides grouped as NURSE_SIDES. */
   const NURSE_CARD = ['nurse-admit:0', 'nurse-admit:5', 'nurse-admit:6', 'nurse-admit:12',
     'nurse-meds:0', 'nurse-meds:1', 'nurse-meds:9', 'nurse-meds:10',

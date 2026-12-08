@@ -1,4 +1,4 @@
-/* Listen and reply (#/reply, Hablemos 0.11.0, ported from Hanashimashō 0.25.0). Data: window.LISTEN_REPLY
+/* Listen and reply (#/reply, Hablemos 0.12.0, ported from Hanashimashō 0.25.0). Data: window.LISTEN_REPLY
    (js/data/listen-reply-*.js): { id: 'r-001', lv, clin, who, say, en, opts: [{ es, en }] ×4, a, why }.
    The learner HEARS `say` (played when the question opens and from "Play again"; its text stays hidden until answered)
    and chooses the natural reply among four Spanish buttons, each with its own small speaker. After answering: `say`

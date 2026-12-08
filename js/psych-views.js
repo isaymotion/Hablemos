@@ -10,7 +10,7 @@
   const soon = (what) => '<div class="notice info" style="margin-top:14px">' + esc(what) + ' arrive in a later release, each marked draft for review until a native Spanish-speaking clinician has checked it.</div>';
   const has = (k) => Array.isArray(window[k]) ? window[k].length > 0 : !!(window[k] && Object.keys(window[k]).some((x) => Array.isArray(window[k][x]) && window[k][x].length));
 
-  /* Resident / Nurse role (0.10.0). settings.role is shared with the substance use tool and the nurse scripts.
+  /* Resident / Nurse role (0.11.0). settings.role is shared with the substance use tool and the nurse scripts.
      Nurse view: the nurse sections (role: 'nurse') first, then the resident sections most used on the unit. */
   const NURSE_ALSO = ['deescalation', 'suicide', 'violence', 'meds', 'admission', 'elderly'];
   const NURSE_NOTICE = 'Nurse scripts are drafts, pending review by a native Spanish-speaking clinician and your Nursing Service. Use them for practice and check the wording with your unit before using it with patients.';
@@ -129,7 +129,7 @@
     draw();
   };
 
-  /* Cases may be played as the unit nurse (role: 'nurse', 0.10.0): two groups, the nurse group first for the nurse role. */
+  /* Cases may be played as the unit nurse (role: 'nurse', 0.11.0): two groups, the nurse group first for the nurse role. */
   const caseTile = (c) => '<a class="tile" href="#/psych/case/' + c.id + '"><div class="row"><span class="pill lv">' + esc(c.level) + '</span>' + (c.role === 'nurse' ? '<span class="pill">nurse</span>' : '') + (S().done.cases[c.id] != null ? '<span class="pill good">' + S().done.cases[c.id] + '%</span>' : '') + '</div><h3 style="margin-top:6px">' + esc(c.title) + '</h3><p>' + esc(c.setting) + '</p></a>';
   V.psychCases = (el) => {
     const doc = PSYCH_CASES.filter((c) => c.role !== 'nurse'), nur = PSYCH_CASES.filter((c) => c.role === 'nurse');

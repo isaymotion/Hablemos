@@ -1,4 +1,4 @@
-/* Find the mistake (#/errors, Hablemos 0.11.0, ported from Hanashimashō 0.25.0). Data: window.GRAMMAR_ERRORS
+/* Find the mistake (#/errors, Hablemos 0.12.0, ported from Hanashimashō 0.25.0). Data: window.GRAMMAR_ERRORS
    (js/data/grammar-errors-*.js): { id: 'e-a1-001', lv: 'A1'|'A2'|'B1'|'B2', l?: lesson id, type, bad, i, fix, en, why }.
    `bad` has exactly one wrong word, at index `i` of its space-separated words (a missing word: `i` is the word before
    the gap; an extra word: `i` is the extra word). The wrong sentence is shown as word tiles and is NEVER spoken: no

@@ -79,7 +79,7 @@
     return '<section class="ms-sec' + (sec.risk ? ' risk' : '') + (sec.ut ? ' ut' : '') + '" id="ms-' + sec.id + '">' + head + body + (sec.note ? '<div class="ms-note">' + esc(sec.note) + '</div>' : '') + '</section>';
   }
 
-  /* Nurse view (0.10.0): the nursing admission interview, behind the shared Resident / Nurse switch (js/nurse-script.js,
+  /* Nurse view (0.11.0): the nursing admission interview, behind the shared Resident / Nurse switch (js/nurse-script.js,
      data PSYCH_NURSE_TOOLS.admit). The sheet and its print controls stay in the Resident view. */
   const NS = App.nurseScript('admit', { intro: 'The nursing admission interview, step by step, in ' + LANG.name + '. The printable MSE sheet is in the Resident view.' });
 

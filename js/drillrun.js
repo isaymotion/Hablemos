@@ -1,4 +1,4 @@
-/* Shared question runner App.drillRun(box, qs, o) (Hablemos 0.11.0, ported from Hanashimashō 0.25.0 js/today.js).
+/* Shared question runner App.drillRun(box, qs, o) (Hablemos 0.12.0, ported from Hanashimashō 0.25.0 js/today.js).
    Used by Find the mistake (js/errors.js) and Listen and reply (js/reply.js). Load after js/views.js.
    Question shape: { drill, id, lv, tag, html, opts?: [{ h, ok, say?, cls?, lab? }], wide?, mount?(card, answer), play?,
    reveal?(card, ok, ch), fb(ok, ch) → html, done?(ok, ch) }. opts with `say` get their own speaker beside the button.

@@ -1,4 +1,4 @@
-/* Eight more dialogues for the Speaking page (listen, shadow, role-play). Release 0.11.0.
+/* Eight more dialogues for the Speaking page (listen, shadow, role-play). Release 0.12.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.DIALOGUES = (window.DIALOGUES || []).concat([ { id, level, title, roles: ['You', 'Other'], you: 0, lines: [[speakerIndex, spanish, english, tuVariant?]] } ])
    tuVariant = the same line in tú, shown when the register setting is informal. Only the lines of the clinician or staff member have one,

@@ -1,4 +1,4 @@
-/* Lesson extras part 6 (0.11.0): common mistakes, more examples and a "More practice" quiz for the 13 B2 lessons of lessons-5.js
+/* Lesson extras part 6 (0.12.0): common mistakes, more examples and a "More practice" quiz for the 13 B2 lessons of lessons-5.js
    (imperfect subjunctive to review-b2, in lesson order; the lesson page shows them after the body and runs the quiz after the lesson's own).
    DRAFT FOR REVIEW by a native Spanish-speaking clinician before use. Spanish is plain text (US/Mexican baseline, usted with adults).
    Shape: window.LESSON_EXTRA = window.LESSON_EXTRA || {}; Object.assign(window.LESSON_EXTRA, { '<lesson id>': {

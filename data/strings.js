@@ -4,6 +4,10 @@
    Placeholders like {name} are filled in by the code. */
 window.STRINGS = {
   en: {
+    'sidebar.hide': 'Hide the sidebar',
+    'sidebar.show': 'Show the sidebar',
+    'sidebar.focus': 'Full screen (hide all bars)',
+    'focus.exit': 'Exit full screen',
     'skip': 'Skip to content',
     'menu.title': 'Menu',
     'menu.open': 'Open menu',
@@ -65,6 +69,10 @@ window.STRINGS = {
 
   // Spanish draft (shell labels only) — for review by a native Spanish-speaking clinician before release
   es: {
+    'sidebar.hide': 'Ocultar la barra lateral',
+    'sidebar.show': 'Mostrar la barra lateral',
+    'sidebar.focus': 'Pantalla completa (ocultar todas las barras)',
+    'focus.exit': 'Salir de pantalla completa',
     'skip': 'Saltar al contenido',
     'menu.title': 'Menú',
     'menu.open': 'Abrir el menú',

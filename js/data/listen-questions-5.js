@@ -1,4 +1,4 @@
-/* Listening questions for the dialogues of dialogues-3.js. Release 0.11.0.
+/* Listening questions for the dialogues of dialogues-3.js. Release 0.12.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.LISTEN_Q = Object.assign(window.LISTEN_Q || {}, { '<dialogue id>': [[question, [4 options], answerIndex, why], ...] })
    Questions, options and explanations are in English. The learner hears the whole dialogue first and cannot see the text.
