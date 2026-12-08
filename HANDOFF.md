@@ -1,11 +1,11 @@
-# Hablemos — handoff (live = **0.10.0** (her sidebar update of 2026-12-06; 0.9.1 and 0.9.2 = Ko-fi). **Three builds parked, none released:** `release-0.11.0` psychiatry, `release-0.12.0` lessons drills, `wip-0.13.0` 65 more lessons (section 3p); waiting for her "ship it"; still open: the four 7c findings, 7b, the four clinical points of 3o, C1 yes or no)
+# Hablemos — handoff (live = **0.13.0**, released 2026-12-09 with 0.11.0 and 0.12.0; audio 13,798 of 13,798; section 3q. Still open: the four 7c findings, the four clinical points of 3o, 7b, the review workbook for 0.13.0)
 
 Start here. Usap Tayo's own handoff (`claude/handoff.md`, also `HANDOFF.md` on the Tagalog repo's dev-tools branch) holds the shared engine documentation (section 3 data formats, section 8 pitfalls); this doc holds what differs in Hablemos.
 
 ## 1. Project
 - **What:** Hablemos ("let's talk"), the Spanish/English sister of Usap Tayo: for English-speaking clinicians interviewing Spanish-speaking psychiatry patients. Same engine, Spanish content.
 - **Repo:** github.com/isaymotion/Hablemos (remote also answers to `isaymotion/hablemos`). `main` = the app; `dev-tools` = tests. GitHub Pages is enabled (a pages-build-deployment run follows every push); live: https://isaymotion.github.io/Hablemos/ (not reachable from the session's network; check it on a phone).
-- **Version:** live = 0.10.0 (main `7ea937f`, 2026-12-06: sidebar button and full screen, made outside these handoffs; 0.9.1 / 0.9.2 = Ko-fi link and card, 2026-11-21; audio 9,240 of 9,240). **Parked, not released: `release-0.11.0`, `release-0.12.0`, `wip-0.13.0` (section 3p).** The old `wip-0.10.0` / `wip-0.11.0` are superseded (their numbers were taken by main); she can delete them on GitHub. The branches `wip-0.7.0`, `wip-0.8.0`, `wip-0.9.0` are released and can be deleted by her on GitHub. Cache `hablemos-0.10.0` on main, storage key `hablemos.v1` (+ `hablemos.lastBackup`, `hablemos.navmax`), backup file `app: 'hablemos'`. Attribution line exact, as in the other apps (footer, About, README line 7).
+- **Version:** live = 0.13.0 (main `62596c7` = the 0.13.0 audio commit, 2026-12-09; audio 13,798 of 13,798). Cache `hablemos-0.13.0`. Releases that day: 0.11.0 `86783f6`, 0.12.0 `bc265cd`, 0.13.0 `1bbe83c` (section 3q). Branches `release-0.11.0`, `release-0.12.0`, `wip-0.13.0` and the older `wip-0.7.0` … `wip-0.11.0` are released or superseded; she can delete them on GitHub (the session proxy refuses ref deletes).
 - **Design:** terracotta palette (`palette.py 25`), `--night #6E3E1C` / dark `#20150E`; accents are the flag's red (`--accent` light `#AA151B`, `--navy #8E1C21` keeps its engine name) and gold (`--gold #F1BF00`, dark accent `#E3B53F`). Icon = her flag-and-brain image (`icons/`, standard names incl. `icon-maskable-192/512.png`).
 - Everything in section 2 of the Usap Tayo handoff (`claude/handoff.md`) applies: fixed rules, commit authorship, append-only phrase indexes, no patient data, subagents for simple work, UI copy style.
 
@@ -124,9 +124,9 @@ Baseline re-verified on a fresh clone of 0.6.0 (data_check, smoke, check_design_
 | Grammar drills (0.7.0) | Verb trainer (154 verbs), Fill the blank (345), Transform the sentence (160), Sentence builder, all draft |
 | 0.9.0 (live) | Listening practice (hear, dictation, 70 sound pairs, 36 texts with 124 listening questions), level review test (44 questions per level), dictionary examples, 10 readings, 8 dialogues, placement 30; all draft |
 | 0.8.0 (live) | Picture words (38 pictures, 505 words) + body map, 10 picture lessons, vocabulary quiz + 19 topic sets, word pairs (280), numbers / dates / time (142 rows, 40 clinic lines), lesson extras (23 lessons), practice scores on Progress; all draft |
-| 0.11.0 psychiatry (parked on `release-0.11.0`; was wip-0.10.0) | Nurse track (6 sections, 125 phrases, nurse scripts in four tools, pocket card), end-of-treatment review (9 fields, 4 cases), 16 case simulations, 9 admission MSE and 9 discharge cases, interpretation drill 64; all draft |
-| 0.12.0 lessons drills (parked on `release-0.12.0`; was wip-0.11.0) | Find the mistake (160), Listen and reply (120), extras for all 91 lessons, 30 readings, 24 dialogues, 1,417 examples, cloze 385; all draft |
-| 0.13.0 (parked on `wip-0.13.0`) | 65 new A1–B2 lessons (156), 17 units each with a review, extras for all, cloze 625, transform 256; all draft |
+| 0.11.0 psychiatry (live 2026-12-09) | Nurse track (6 sections, 125 phrases, nurse scripts in four tools, pocket card), end-of-treatment review (9 fields, 4 cases), 16 case simulations, 9 admission MSE and 9 discharge cases, interpretation drill 64; all draft |
+| 0.12.0 lessons drills (live 2026-12-09) | Find the mistake (160), Listen and reply (120), extras for all 91 lessons, 30 readings, 24 dialogues, 1,417 examples, cloze 385; all draft |
+| 0.13.0 (live 2026-12-09) | 65 new A1–B2 lessons (156), 17 units each with a review, extras for all, cloze 625, transform 256; all draft |
 | Native-speaker review | Third workbook `hablemos-review-2026-11c.xlsx` sent 2026-11-19 (27 sheets, 15,683 rows, built from wip-0.11.0; see 3o); the first two stay valid; waiting on her corrections; everything is draft |
 | Audio | 9,240 texts and clips after 0.9.0 (1,412 recorded in 204 s), es-MX-DaliaNeural |
 
@@ -408,6 +408,14 @@ On a squash conflict in `data/changelog.js`, `README.md`, `sw.js`, `index.html`,
 **Still open:** her "ship it" (for any or all three); the four 7c findings (3k); the four clinical points of 3o; 7b when a corrected workbook arrives (any of the three files); C1 lessons (she chose A1–B2 this time; ask again only if she raises it); review workbook not rebuilt for 0.13.0 (the collector picks up the new lessons, extras, cloze and transform in the existing sheets once it loads the new files; add `FLAGS_3P` from `flags-0.13.md`; name `hablemos-review-2026-12.xlsx`); design skill `scripts/check_design.py` line 51 still requires `tl:` (rechecked 2026-12-09; SKILL.md line 23 has the new wording), so keep `tests/check_design_es.py`.
 
 **Gap to Hanashimashō 1.0.0 after 0.13.0:** lessons 156 / 277 (all with extras); cloze 625 / 812; transform 256 / 290; MSE cases 9 / 12; readings 30 / 40; dialogues 24 / 28; find the mistake 160 / 240; listen and reply 120 / 190; examples 1,417 / 4,074. Candidates next: Find the mistake and Listen and reply items for the 65 new lessons (`l` field), DICT_EX examples (B2 has 125), three more MSE cases (karla, dona-carmen, don-chuy), listening questions for the case simulations, the six new picture sets, `tests/review_apply.js`, the review workbook rebuild.
+
+## 3q. 2026-12-09: 0.11.0, 0.12.0 and 0.13.0 RELEASED
+She said "Yes release" (after "Push all builds to repo"; the first push to main was stopped by the session's safety check until she confirmed). Main had not moved since 3p and the branches were the commits the suites passed, so the suites were not rerun. Each release: squash the branch into main, push, wait for "Build Spanish audio pack", pull.
+- 0.11.0 `86783f6`: audio 1,440 clips in 357 s → 10,680 / 10,680.
+- 0.12.0 `bc265cd`: first `git merge main` into the branch (a squash leaves histories apart, so README, css, app-meta, changelog, core.js, sw.js, collect-texts.js and texts.json conflict); resolved with `git checkout --ours` on every conflicted file (the later branch contains the earlier release), `node tools/collect-texts.js`, then checked: no diff to the tested branch outside `audio/` and `tools/texts.json`; data_check DATA OK. Audio 1,651 in 261 s → 12,331 / 12,331.
+- 0.13.0 `1bbe83c`: same merge recipe; audio 1,467 in 290 s → 13,798 / 13,798; data_check on main `"version":"0.13.0"`, no WARN, DATA OK.
+- Baseline for the next chat = the 0.13.0 suite of 3p on main (data_check now prints `"audio":13798` and no WARN).
+- Next: rebuild the review workbook for 0.13.0 (`hablemos-review-2026-12.xlsx`, flags from `tests/flags-0.13.md`), then the candidates at the end of 3p. Any new build: branch `wip-<next version>` from main, screenshots at 125% before release.
 
 ## 5f. Pitfalls learned on 2026-12-09
 - Main can move between sessions (she or another app-wide session released 0.9.1, 0.9.2, 0.10.0): always `git log origin/main` before trusting the parked version numbers.
