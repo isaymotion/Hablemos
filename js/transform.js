@@ -18,20 +18,25 @@
     'past-pret': 'Preterite', 'past-imp': 'Imperfect', perfect: 'Present perfect', progressive: 'estar + -ndo', command: 'Command', 'neg-command': 'Negative command',
     'pronoun-do': 'Object pronoun', 'pronoun-io': 'Two pronouns (se lo)', join: 'Joining', hace: 'hace … que', compare: 'Comparing',
     'subj-wish': 'Subjunctive: wishes, feelings, doubt', 'subj-time': 'Subjunctive: cuando, para que', reported: 'Reported speech', 'se-imp': 'Impersonal se',
-    'conditional-polite': 'Polite conditional', 'si-unreal': 'Unreal si-clause', 'passive-se': 'Passive', regret: 'Regret', concession: 'aunque, sin que'
+    'conditional-polite': 'Polite conditional', 'si-unreal': 'Unreal si-clause', 'passive-se': 'Passive', regret: 'Regret', concession: 'aunque, sin que',
+    // 0.13.0
+    'pronoun-double': 'Two pronouns (se lo)', 'past-prog': 'estaba + -ndo', indefinite: 'Negatives: nadie, nada, nunca', superlative: 'Superlative',
+    'subj-relative': 'Subjunctive: someone who…', 'subj-impersonal': 'Subjunctive: es importante que', connector: 'Linking words', 'polite-request': 'Polite request',
+    'subj-perfect': 'Perfect subjunctive', 'subj-sequence': 'Subjunctive: past sequence', formal: 'Formal register', nominalize: 'Report style (nouns)', 'word-build': 'Word building'
   };
   // Human groups of the data's `type` values for the filter; anything unknown goes to Other.
   const GROUPS = [
-    ['negq', 'Negatives and questions', ['neg', 'question']],
+    ['negq', 'Negatives and questions', ['neg', 'question', 'indefinite']],
     ['person', 'Change the person', ['plural', 'gender', 'usted-tu']],
     ['now', 'Plans and right now', ['ir-a', 'progressive']],
-    ['past', 'Past and perfect', ['past-pret', 'past-imp', 'perfect']],
+    ['past', 'Past and perfect', ['past-pret', 'past-imp', 'perfect', 'past-prog']],
     ['cmd', 'Commands', ['command', 'neg-command']],
-    ['pron', 'Pronouns', ['pronoun-do', 'pronoun-io']],
-    ['join', 'Joining and comparing', ['join', 'hace', 'compare', 'concession']],
-    ['subj', 'Subjunctive', ['subj-wish', 'subj-time']],
-    ['report', 'Reporting, se and passive', ['reported', 'se-imp', 'passive-se']],
-    ['polite', 'Polite and hypothetical', ['conditional-polite', 'si-unreal', 'regret']],
+    ['pron', 'Pronouns', ['pronoun-do', 'pronoun-io', 'pronoun-double']],
+    ['join', 'Joining and comparing', ['join', 'hace', 'compare', 'concession', 'connector', 'superlative']],
+    ['subj', 'Subjunctive', ['subj-wish', 'subj-time', 'subj-relative', 'subj-impersonal', 'subj-perfect', 'subj-sequence']],
+    ['report', 'Reporting, se and passive', ['reported', 'se-imp', 'passive-se', 'nominalize']],
+    ['polite', 'Polite and hypothetical', ['conditional-polite', 'si-unreal', 'regret', 'polite-request', 'formal']],
+    ['words', 'Word building', ['word-build']],
     ['other', 'Other', []]
   ];
   const groupOf = (t) => { const g = GROUPS.find((x) => x[2].includes(t)); return g ? g[0] : 'other'; };

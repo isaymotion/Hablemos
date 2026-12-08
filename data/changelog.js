@@ -3,6 +3,14 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.13.0', date: '2026-12-09', title: '65 new lessons from A1 to B2',
+    items: [
+      { type: 'content', text: '65 new lessons (156 in all), in 17 new units that each end with a review: Getting by, Describing people, Daily routine and Around town (A1); Pronouns in practice, Telling a story, Plans and arrangements, How much and how many, and How are you doing? with pain, sleep and appetite (A2); More subjunctive, Linking ideas, Opinions, advice and requests, and Clinical conversations with history taking, procedures and families (B1); Subjunctive in depth, Nuance and certainty, Register and tact with difficult news and report style, and Word building (B2).' },
+      { type: 'content', text: 'Every new lesson has common mistakes, more examples and a More practice quiz. Fill the blank grows to 625 sentences and Transform the sentence to 256, with items for each new lesson and new filters such as Linking words, Polite request and Word building.' },
+      { type: 'content', text: 'All the new Spanish is a draft for review by a native Spanish-speaking clinician. New lines get their recorded voice a few minutes after the release.' }
+    ]
+  },
+  {
     version: '0.12.0', date: '2026-12-09', title: 'Two new drills and extras for every lesson',
     items: [
       { type: 'feature', text: 'Find the mistake: 160 sentences from A1 to B2, each with one wrong word (a gender, an ending, ser or estar, a tense, a preposition, a false friend). Tap it, then see the sentence put right with its sound and the reason. Find it under Practice.' },
