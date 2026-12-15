@@ -154,7 +154,7 @@
     }
     if (dir !== 'en' && fq.length >= 4) {
       for (const r of App.findRoots(q)) {
-        const why = 'root: ' + r;
+        const why = 'root: ' + ((((byRoot.get(r) || [])[0] || {}).root) || (((byHead.get(r) || [])[0] || {}).tl) || r);
         (byRoot.get(r) || []).forEach((e) => add(e, e.pos === 'v' ? 63 : 60, why));
         (byHead.get(r) || []).forEach((e) => add(e, 65, why));
       }

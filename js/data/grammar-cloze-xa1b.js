@@ -7,7 +7,7 @@
 window.GRAMMAR_CLOZE = (window.GRAMMAR_CLOZE || []).concat([
   /* daily-routine */
   { id: "c-a1-161", lv: "A1", l: "daily-routine", s: "Yo me ＿ a las seis.", a: "levanto", opts: ["levanta", "levanto", "levantas", "levantan"], en: "I get up at six.", why: "Yo takes the -o ending: me levanto." },
-  { id: "c-a1-162", lv: "A1", l: "daily-routine", s: "¿A qué hora se ＿ usted?", a: "acuesta", opts: ["acosta", "acuesto", "acuestan", "acuesta"], en: "What time do you go to bed?", why: "Usted takes the -a ending, and acostarse changes o to ue: se acuesta." },
+  { id: "c-a1-162", lv: "A1", l: "daily-routine", s: "¿A qué hora se ＿ usted?", a: "acuesta", opts: ["acostar", "acuesto", "acuestan", "acuesta"], en: "What time do you go to bed?", why: "Usted takes the -a ending, and acostarse changes o to ue: se acuesta." },
   { id: "c-a1-163", lv: "A1", l: "daily-routine", s: "Mi hija ＿ despierta a las siete.", a: "se", opts: ["me", "te", "se", "nos"], en: "My daughter wakes up at seven.", why: "One other person takes se: se despierta." },
   { id: "c-a1-164", lv: "A1", l: "daily-routine", s: "Me cepillo ＿ dientes después de comer.", a: "los", opts: ["los", "las", "un", "el"], en: "I brush my teeth after eating.", why: "Body parts take the article, and dientes is masculine plural: los." },
   { id: "c-a1-165", lv: "A1", l: "daily-routine", s: "Me ＿ muy temprano y no puedo volver a dormir.", a: "despierto", opts: ["despierta", "despertamos", "despierto", "despiertan"], en: "I wake up very early and cannot go back to sleep.", why: "Despertarse changes e to ie, and yo takes -o: me despierto." },
@@ -35,7 +35,7 @@ window.GRAMMAR_CLOZE = (window.GRAMMAR_CLOZE || []).concat([
 
   /* shopping-prices */
   { id: "c-a1-181", lv: "A1", l: "shopping-prices", s: "¿Cuánto ＿ estas pastillas?", a: "cuestan", opts: ["cuesta", "costar", "cuestas", "cuestan"], en: "How much do these pills cost?", why: "Costar agrees with what is bought: pastillas is plural, so cuestan." },
-  { id: "c-a1-182", lv: "A1", l: "shopping-prices", s: "Cuesta diez ＿.", a: "dólares", opts: ["dólar", "dólares", "dolares", "dólare"], en: "It costs ten dollars.", why: "Any amount above one is plural, and dólares keeps its accent." },
+  { id: "c-a1-182", lv: "A1", l: "shopping-prices", s: "Cuesta diez ＿.", a: "dólares", opts: ["dólar", "dólares", "dolor", "doler"], en: "It costs ten dollars.", why: "Any amount above one is plural, and dólares keeps its accent." },
   { id: "c-a1-183", lv: "A1", l: "shopping-prices", s: "Voy a pagar ＿ tarjeta.", a: "con", opts: ["en", "por", "de", "con"], en: "I am going to pay by card.", why: "A card is the means of payment, so Spanish uses con." },
   { id: "c-a1-184", lv: "A1", l: "shopping-prices", s: "Prefiero pagar ＿ efectivo.", a: "en", opts: ["por", "a", "en", "de"], en: "I prefer to pay in cash.", why: "The fixed phrase for cash is en efectivo." },
   { id: "c-a1-185", lv: "A1", l: "shopping-prices", s: "Necesito una ＿ de la doctora para comprar esta medicina.", a: "receta", opts: ["tarjeta", "cuenta", "tienda", "receta"], en: "I need a prescription from the doctor to buy this medicine.", why: "A prescription is una receta." },

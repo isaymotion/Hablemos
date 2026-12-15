@@ -3,6 +3,17 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.14.1', date: '2026-12-16', title: 'Fixes',
+    items: [
+      { type: 'correction', text: 'Dictionary: the letter bar now shows only letters that have words, and Ñ is no longer mixed with N.' },
+      { type: 'update', text: 'Flashcards: the long deck groups fold away. Psychiatry starts open and the two vocabulary groups start folded; a group opens by itself when one of its decks has cards due, and the app remembers which groups you open or fold.' },
+      { type: 'correction', text: 'Search: a match found through its root now shows the root with its accents (for example "root: niño", not "root: nino").' },
+      { type: 'correction', text: 'Admission MSE practice: no empty brackets after "admission form" when no form number is set.' },
+      { type: 'correction', text: 'Lesson quizzes, Fill the blank and Transform: every wrong option added in 0.13.0 is now a real Spanish word or phrase (about 160 invented forms replaced).' },
+      { type: 'correction', text: "Case simulation with Lupe: the pistol is her husband's and is in her home, as in her admission and discharge cases; her brother takes it out of the house." }
+    ]
+  },
+  {
     version: '0.14.0', date: '2026-12-15', title: 'Colour themes',
     items: [
       { type: 'feature', text: 'Colour themes: tap Aa to pick one of 12 colours for the app — App colour, Pocket LCD, 8-bit Red, Indigo, Pastel, Sepia, High contrast, OLED black, Ube, Mango, Jeepney and Manila Bay sunset. Each works in light and dark mode (Pocket LCD is light only, OLED black is dark only). Your choice is saved on this device and in backups.' }

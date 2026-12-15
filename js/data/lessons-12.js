@@ -172,7 +172,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`¿Alguna vez ___ ingresado en un hospital psiquiátrico?`, [`está`, `estaba`, `ha estado`], 2, `Alguna vez asks about experience up to now, so the perfect ha estado fits.`],
     [`¿Cuándo fue la última vez que ___ bien?`, [`durmió`, `ha dormido`, `duerme`], 0, `La última vez que points to one past moment, so the preterite durmió is used.`],
     [`¿Desde cuándo ___ así?`, [`se sintió`, `se siente`, `se sentirá`], 1, `Desde cuándo with a situation that continues takes the present: se siente.`],
-    [`¿Qué ha ___ hoy?`, [`hecho`, `hacido`, `hecha`], 0, `The participle of hacer is irregular: hecho.`],
+    [`¿Qué ha ___ hoy?`, [`hecho`, `haciendo`, `hecha`], 0, `The participle of hacer is irregular: hecho.`],
     [`Which question asks about experience at any time up to now?`, [`¿Cuándo tuvo una convulsión?`, `¿Tenía convulsiones ayer?`, `¿Alguna vez ha tenido una convulsión?`], 2, `Alguna vez ha tenido asks about the whole of life up to now.`],
     [`Nunca he ___ en el hospital.`, [`estuvo`, `estado`, `estando`], 1, `After he the participle estado is needed.`],
     [`"¿Cuántas veces ha ido a urgencias?" means`, [`How many times have you gone to the ER?`, `Why have you gone to the ER?`, `How long ago did you go to the ER?`], 0, `Cuántas veces asks for a count.`]

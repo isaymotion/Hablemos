@@ -76,7 +76,7 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Mi esposo es mexicana.</s> → <b>Mi esposo es mexicano.</b> The nationality agrees with the person: a man is mexicano.</p>`,
   quiz: [
     [`Me ___ Brayan.`, [`llamo`, `llama`, `llamas`], 0, `Yo goes with llamo: me llamo.`],
-    [`Mi esposa es de Cuba. Ella es ___.`, [`cubano`, `cuban`, `cubana`], 2, `A woman takes -a: cubana.`],
+    [`Mi esposa es de Cuba. Ella es ___.`, [`cubano`, `cubanos`, `cubana`], 2, `A woman takes -a: cubana.`],
     [`Which question asks an adult patient where he is from?`, [`¿De dónde eres?`, `¿De dónde es usted?`, `¿Dónde está usted?`], 1, `Usted is the polite form and takes es; de dónde asks about origin.`],
     [`Mi hijo es de Guatemala. Él es ___.`, [`guatemalteca`, `guatemaltecos`, `de guatemalteco`, `guatemalteco`], 3, `One boy: guatemalteco.`],
     [`Ramiro García López: which is the paternal surname?`, [`Ramiro`, `García`, `López`], 1, `The first surname is the father's.`],
@@ -119,7 +119,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`B de burro and v de vaca help to tell apart:`, [`b and p`, `b and d`, `b and v`], 2, `In Spanish b and v sound the same.`],
     [`Nací ___ quince de marzo.`, [`en`, `el`, `a`, `de`], 1, `A date takes el.`],
     [`Which letter is normally silent in Spanish?`, [`la jota`, `la hache`, `la ge`], 1, `The h is not pronounced.`],
-    [`How is the letter k called in Spanish?`, [`ke`, `cu`, `ka`], 2, `K is ka; cu is the letter q.`],
+    [`How is the letter k called in Spanish?`, [`ese`, `cu`, `ka`], 2, `K is ka; cu is the letter q.`],
     [`Which asks "What is your date of birth?"`, [`¿Cuál es su fecha de nacimiento?`, `¿Cuándo nació su fecha?`, `¿Cuántos años nacimiento?`], 0, `Fecha de nacimiento is the date of birth.`]
   ],
   draft: true
@@ -192,7 +192,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`Nací ___ cuatro de mayo.`, [`en`, `a`, `el`, `de`], 2, `A date takes el.`],
     [`Which question asks how a name is written?`, [`¿Cómo se llama?`, `¿Cómo se escribe?`, `¿Cómo se dice?`], 1, `Se escribe is written.`],
     [`Which asks what a word means?`, [`¿Qué significa?`, `¿Dónde está?`, `¿Quién es?`], 0, `¿Qué significa…? asks the meaning.`],
-    [`Don Chuy es mexicano. Su hija es ___.`, [`estadounidense`, `estadounidensa`, `estadounidenso`], 0, `Words in -e keep one form for both genders.`]
+    [`Don Chuy es mexicano. Su hija es ___.`, [`estadounidense`, `estadounidenses`, `norteamericano`], 0, `Words in -e keep one form for both genders.`]
   ],
   draft: true,
   review: true
@@ -225,7 +225,7 @@ window.LESSONS = (window.LESSONS || []).concat([
   quiz: [
     [`Mi hijo ___ alto.`, [`tiene`, `está`, `es`], 2, `Height uses ser: es alto.`],
     [`Ella ___ el pelo largo.`, [`es`, `tiene`, `está`], 1, `Hair uses tener: tiene el pelo largo.`],
-    [`Tiene los ojos ___.`, [`verdes`, `verde`, `verda`], 0, `Ojos is plural, and verde adds -s: verdes.`],
+    [`Tiene los ojos ___.`, [`verdes`, `verde`, `verdad`], 0, `Ojos is plural, and verde adds -s: verdes.`],
     [`Which means "He wears glasses"?`, [`Es lentes.`, `Tiene de lentes.`, `Lleva lentes.`], 2, `Llevar is used for what a person wears.`],
     [`Which asks how tall someone is?`, [`¿Cuánto mide?`, `¿Cuánto es?`, `¿Cuánto tiene?`], 0, `Medir is used for height: ¿cuánto mide?`],
     [`Es de estatura ___.`, [`mediano`, `mediana`, `media`], 1, `Estatura is feminine: mediana.`],
@@ -334,13 +334,13 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`Él ___ lentes y una gorra.`, [`tiene de`, `lleva`, `es`], 1, `Llevar is for what a person wears.`],
     [`Mi papá es ___ y muy cariñoso.`, [`enojona`, `enojones`, `enojón`], 2, `One man: enojón.`],
     [`Hoy ___ muy preocupada.`, [`estoy`, `soy`, `tengo`], 0, `A passing feeling takes estar.`],
-    [`Mis hijas son muy ___.`, [`amable`, `amables`, `amabla`], 1, `Plural: amables.`],
+    [`Mis hijas son muy ___.`, [`amable`, `amables`, `amablemente`], 1, `Plural: amables.`],
     [`¿Cómo ___ su esposo? (what is he like?)`, [`está`, `tiene`, `es`], 2, `¿Cómo es? asks about character or looks.`],
     [`Estamos ___ porque no dormimos.`, [`cansada`, `cansados`, `cansado`], 1, `We (plural) take -os: cansados.`],
     [`"Soy aburrido" means:`, [`I am bored`, `I am boring`, `I am sad`], 1, `Ser aburrido is boring; estar aburrido is bored.`],
     [`Es de estatura ___.`, [`mediana`, `mediano`, `medianas`], 0, `Estatura is feminine singular.`],
     [`Es ___ amable.`, [`mucho`, `muy`, `muy mucho`], 1, `Muy goes before an adjective.`],
-    [`Tiene los ojos ___.`, [`azul`, `azules`, `azula`], 1, `Plural: azules.`]
+    [`Tiene los ojos ___.`, [`azul`, `azules`, `azulado`], 1, `Plural: azules.`]
   ],
   draft: true,
   review: true

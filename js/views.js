@@ -123,20 +123,22 @@
   };
 
   /* ---------- Dictionary ---------- */
+  // first letter of a headword, accents removed but ñ kept apart from n
+  const lead = (e) => (e.tl.replace(/^[¡¿"'(\s]+/, '').toLowerCase()[0] === 'ñ' ? 'ñ' : e.ftl[0]);
   V.dict = (el, p, q) => {
     let dir = q.dir || 'both', cat = q.cat || '', term = q.q || '', letter = q.l || '';
     const draw = () => {
       let list;
       if (term) list = App.searchDict(term, dir === 'both' ? null : dir).map((r) => Object.assign({ why: r.why }, r.e));
       else {
-        list = App.DICT.filter((e) => (!cat || e.cat === cat) && (!letter || e.ftl.startsWith(letter)));
+        list = App.DICT.filter((e) => (!cat || e.cat === cat) && (!letter || lead(e) === letter));
         if (dir === 'en') list = list.slice().sort((a, b) => a.nen.localeCompare(b.nen));
       }
       const shown = list.slice(0, 200);
       el.querySelector('#dres').innerHTML = '<p class="muted small">' + list.length + ' entries' + (list.length > 200 ? ' (showing 200)' : '') + '</p><div class="card">' +
         (shown.length ? shown.map((e) => entryHTML(e, dir === 'en')).join('') : '<p>No match. Try a shorter word or the root form.</p>') + '</div>';
     };
-    const letters = LANG.letters;
+    const letters = LANG.letters.filter((L) => App.DICT.some((e) => lead(e) === L));
     el.innerHTML = '<h1>Dictionary</h1>' + (App.DICT.length ? '' : soon('The clinical ' + LANG.name + ' dictionary')) +
       '<div class="stack"><input class="input" id="dq" type="search" placeholder="Type ' + esc(LANG.name) + ' or English (' + esc(LANG.searchExample) + ')" value="' + esc(term) + '">' +
       '<div class="spread"><div class="seg" role="group" aria-label="Direction">' +
@@ -189,12 +191,21 @@
     el.innerHTML = '<h1>Flashcards</h1><p class="muted">Spaced repetition: cards you know come back less often, cards you miss come back sooner. Wrong answers anywhere in the app go to <b>My mistakes</b>.</p>' +
       '<div class="row" style="margin-bottom:12px"><span class="muted small">Card front:</span><div class="seg" role="group">' +
       [['tl-en', LANG.cardDir['tl-en']], ['en-tl', LANG.cardDir['en-tl']]].map(([k, t]) => '<button data-dirc="' + k + '" class="' + (S().settings.cardDir === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div></div>' +
-      Object.entries(groups).map(([g, ds]) => '<h2>' + esc(g) + '</h2><div class="grid">' + ds.map((d) => {
+      Object.entries(groups).map(([g, ds]) => {
+        // long groups (Vocabulary has dozens of topic decks) fold away; open when a deck in them has cards due or it was left open
+        // the psychiatry phrase decks start open; the vocabulary groups start folded; a choice made here is remembered (settings.flashFold)
+        const big = ds.length > 8, dueIn = ds.reduce((n, d) => n + d.ids.filter((id) => S().srs[id] && S().srs[id].due <= now).length, 0);
+        const fold = S().settings.flashFold || {}, open = !big || dueIn > 0 || (g in fold ? !fold[g] : g === 'Psychiatry');
+        const head = big ? '<details class="fl-group" data-fg="' + esc(g) + '"' + (open ? ' open' : '') + '><summary><h2>' + esc(g) + '</h2><span class="muted small">' + ds.length + ' decks' + (dueIn ? ' · ' + dueIn + ' due' : '') + '</span></summary>' : '<h2>' + esc(g) + '</h2>';
+        return head + '<div class="grid">' + ds.map((d) => {
         const seen = d.ids.filter((id) => S().srs[id]).length;
         const due = d.ids.filter((id) => S().srs[id] && S().srs[id].due <= now).length;
         const disabled = !d.ids.length;
         return '<a class="tile" href="' + (disabled ? '#/flash' : '#/flash/' + d.id) + '"' + (disabled ? ' aria-disabled="true" style="opacity:.6"' : '') + '><h3>' + esc(d.name) + '</h3><p>' + d.ids.length + ' cards · ' + seen + ' learned</p><div class="meta row">' + (due ? '<span class="pill warn">' + due + ' due</span>' : '') + (d.id === 'mistakes' && !d.ids.length ? '<span class="pill good">No mistakes yet</span>' : '') + '</div></a>';
-      }).join('') + '</div>').join('');
+      }).join('') + '</div>' + (big ? '</details>' : ''); }).join('');
+    el.querySelectorAll('details.fl-group').forEach((d) => d.addEventListener('toggle', () => {
+      const st = S().settings; st.flashFold = Object.assign({}, st.flashFold, { [d.dataset.fg]: !d.open }); App.save();
+    }));
     el.querySelectorAll('[data-dirc]').forEach((b) => (b.onclick = () => { S().settings.cardDir = b.dataset.dirc; App.save(); V.flash(el); }));
   };
 
