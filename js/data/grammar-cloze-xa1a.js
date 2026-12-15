@@ -8,7 +8,7 @@ window.GRAMMAR_CLOZE = (window.GRAMMAR_CLOZE || []).concat([
 
   /* greetings-courtesy */
   { id: "c-a1-126", lv: "A1", l: "greetings-courtesy", s: "＿ días, Doña Rosa.", a: "Buenos", opts: ["Buenas", "Buen", "Buenos", "Bueno"], en: "Good morning, Doña Rosa.", why: "Días is masculine, so the greeting is buenos días." },
-  { id: "c-a1-127", lv: "A1", l: "greetings-courtesy", s: "Ya es de noche. Buenas ＿, Doña Carmen.", a: "noches", opts: ["noches", "noche", "días", "nochas"], en: "It is already dark. Good evening, Doña Carmen.", why: "After dark the greeting is buenas noches, feminine plural." },
+  { id: "c-a1-127", lv: "A1", l: "greetings-courtesy", s: "Ya es de noche. Buenas ＿, Doña Carmen.", a: "noches", opts: ["noches", "noche", "días", "tardes"], en: "It is already dark. Good evening, Doña Carmen.", why: "After dark the greeting is buenas noches, feminine plural." },
   { id: "c-a1-128", lv: "A1", l: "greetings-courtesy", s: "＿ permiso, voy a entrar.", a: "Con", opts: ["Sin", "Con", "De", "Por"], en: "Excuse me, I am going to come in.", why: "Con permiso is the set phrase for passing or entering." },
   { id: "c-a1-129", lv: "A1", l: "greetings-courtesy", s: "Gracias por venir. — ＿ nada.", a: "De", opts: ["Por", "En", "Con", "De"], en: "Thank you for coming. You are welcome.", why: "De nada is the set phrase for you are welcome." },
   { id: "c-a1-130", lv: "A1", l: "greetings-courtesy", s: "¿Cómo ＿ usted hoy?", a: "está", opts: ["es", "está", "estás", "estoy"], en: "How are you today?", why: "Usted takes está, and estar asks how someone is now." },
@@ -18,7 +18,7 @@ window.GRAMMAR_CLOZE = (window.GRAMMAR_CLOZE || []).concat([
   { id: "c-a1-132", lv: "A1", l: "introductions-origin", s: "Mi esposa ＿ de Cuba.", a: "es", opts: ["está", "es", "soy", "son"], en: "My wife is from Cuba.", why: "Origin uses ser, and one other person takes es." },
   { id: "c-a1-133", lv: "A1", l: "introductions-origin", s: "Doña Carmen es mexicana y su esposo es ＿.", a: "mexicano", opts: ["mexicana", "mexicanos", "mexicano", "mexicanas"], en: "Doña Carmen is Mexican and her husband is Mexican.", why: "One man takes the masculine singular form: mexicano." },
   { id: "c-a1-134", lv: "A1", l: "introductions-origin", s: "¿De dónde ＿ usted?", a: "es", opts: ["es", "eres", "soy", "son"], en: "Where are you from?", why: "Usted takes the third-person verb: es." },
-  { id: "c-a1-135", lv: "A1", l: "introductions-origin", s: "Los dos son ＿.", a: "estadounidenses", opts: ["estadounidense", "estadounidenses", "estadounidensas", "estadounidenso"], en: "Both of them are American.", why: "Words in -e add -s for the plural: estadounidenses." },
+  { id: "c-a1-135", lv: "A1", l: "introductions-origin", s: "Los dos son ＿.", a: "estadounidenses", opts: ["estadounidense", "estadounidenses", "mexicanas", "mexicano"], en: "Both of them are American.", why: "Words in -e add -s for the plural: estadounidenses." },
 
   /* spelling-names */
   { id: "c-a1-136", lv: "A1", l: "spelling-names", s: "Señora, ¿cómo ＿ escribe su apellido?", a: "se", opts: ["me", "se", "le", "te"], en: "Ma'am, how do you spell your surname?", why: "Se escribe is the impersonal form for how a word is written." },
@@ -38,7 +38,7 @@ window.GRAMMAR_CLOZE = (window.GRAMMAR_CLOZE || []).concat([
   { id: "c-a1-146", lv: "A1", l: "physical-description", s: "Mi hijo ＿ alto y tiene el pelo negro.", a: "es", opts: ["tiene", "está", "es", "lleva"], en: "My son is tall and has black hair.", why: "Height takes ser." },
   { id: "c-a1-147", lv: "A1", l: "physical-description", s: "Ella ＿ los ojos verdes.", a: "tiene", opts: ["tiene", "es", "está", "lleva"], en: "She has green eyes.", why: "Eyes and hair take tener." },
   { id: "c-a1-148", lv: "A1", l: "physical-description", s: "Él ＿ lentes y una gorra.", a: "lleva", opts: ["es", "está", "lleva", "hay"], en: "He wears glasses and a cap.", why: "Llevar is used for what a person wears." },
-  { id: "c-a1-149", lv: "A1", l: "physical-description", s: "Tiene los ojos ＿.", a: "azules", opts: ["azul", "azules", "azula", "azulas"], en: "She has blue eyes.", why: "Ojos is plural, so the color takes -es: azules." },
+  { id: "c-a1-149", lv: "A1", l: "physical-description", s: "Tiene los ojos ＿.", a: "azules", opts: ["azul", "azules", "azulado", "azulejos"], en: "She has blue eyes.", why: "Ojos is plural, so the color takes -es: azules." },
   { id: "c-a1-150", lv: "A1", l: "physical-description", s: "Es de estatura ＿.", a: "mediana", opts: ["mediano", "medianos", "mediana", "medianas"], en: "He is of medium height.", why: "Estatura is feminine singular: mediana." },
 
   /* personality-character */

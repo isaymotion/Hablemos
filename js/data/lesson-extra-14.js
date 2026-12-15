@@ -51,7 +51,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`Cuando ___ comido, tómese la pastilla.`, [`ha`, `hay`, `haya`], 2, `Cuando with a later finished action takes haya plus the participle.`],
       [`Es posible que yo no ___ entendido bien.`, [`haya`, `he`, `había`], 0, `Es posible que takes the subjunctive: haya entendido.`],
       [`Espero que Mateo ___ llegado bien a casa.`, [`ha`, `haya`, `hubo`], 1, `Espero que takes the subjunctive: haya llegado.`],
-      [`Dudo que ellos hayan ___ la puerta.`, [`abrido`, `abriendo`, `abierto`], 2, `The participle of abrir is abierto.`]
+      [`Dudo que ellos hayan ___ la puerta.`, [`abrir`, `abriendo`, `abierto`], 2, `The participle of abrir is abierto.`]
     ]
   },
   'conditional-conjunctions': {

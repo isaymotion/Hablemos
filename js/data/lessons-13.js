@@ -68,7 +68,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`No creo que mi hijo ___ tomado la pastilla.`, [`haya`, `ha`, `había`], 0, `No creo que takes the subjunctive, so haya.`],
     [`Cuando ___ terminado el tratamiento, hablaremos de los siguientes pasos.`, [`ha`, `hay`, `haya`], 2, `A future finished action after cuando needs haya plus the participle.`],
     [`Dudo que ellos ___ recibido el mensaje.`, [`han`, `hayan`, `haya`, `habían`], 1, `Ellos takes hayan: dudo que hayan recibido.`],
-    [`Dudo que él haya ___ la carta.`, [`escribido`, `escritado`, `escrito`], 2, `The participle of escribir is escrito.`],
+    [`Dudo que él haya ___ la carta.`, [`escribir`, `escritor`, `escrito`], 2, `The participle of escribir is escrito.`],
     [`Es posible que ella no ___ entendido las instrucciones.`, [`haya`, `ha`, `había`], 0, `Es posible que takes the subjunctive: haya entendido.`],
     [`Llámeme en cuanto ___ llegado a casa.`, [`ha`, `haya`, `había`], 1, `En cuanto for a future event takes the subjunctive: haya llegado.`]
   ],
@@ -172,7 +172,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`¿Cuánto tiempo ___ sintiéndose así?`, [`tiene`, `hace`, `lleva`], 2, `Llevar plus a gerund asks how long: lleva sintiéndose.`],
     [`Which sentence says the pain is gradually getting better?`, [`Va mejorando poco a poco.`, `Va mejorar poco a poco.`, `Va mejorado poco a poco.`], 0, `Ir plus a gerund shows gradual change.`],
     [`Mi esposo ___ muy nervioso por el trabajo.`, [`anda`, `lleva`, `hace`], 0, `Andar plus a mood adjective says someone has been in that state.`],
-    [`¿Cuánto tiempo lleva ___?`, [`sintiendose así`, `sintiéndose así`, `se sintiendo así`], 1, `The pronoun attaches to the gerund and the gerund takes an accent: sintiéndose.`],
+    [`¿Cuánto tiempo lleva ___?`, [`sintiendo se así`, `sintiéndose así`, `se sintiendo así`], 1, `The pronoun attaches to the gerund and the gerund takes an accent: sintiéndose.`],
     [`Vaya ___ el tiempo de caminata cada semana.`, [`aumentando`, `aumentar`, `aumentado`], 0, `Ir plus a gerund: vaya aumentando.`],
     [`Llevo dos noches ___ muy mal.`, [`dormir`, `durmiendo`, `dormido`], 1, `The gerund of dormir is durmiendo.`]
   ],

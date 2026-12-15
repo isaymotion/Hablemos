@@ -217,12 +217,12 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Tomo una antidepresivo.</s> → <b>Tomo un antidepresivo.</b> The prefix does not change the gender: antidepresivo is masculine.</p>`,
   quiz: [
     [`What is the opposite of "ordenado"?`, [`desordenado`, `inordenado`, `reordenado`], 0, `Des- reverses the meaning.`],
-    [`Which word is spelled correctly?`, [`inpaciente`, `impaciente`, `impasiente`], 1, `In- becomes im- before p.`],
+    [`Which word means "not patient"?`, [`paciente`, `impaciente`, `impacto`], 1, `In- becomes im- before p.`],
     [`Which prefix means "against"?`, [`sobre-`, `auto-`, `anti-`], 2, `Anti- means against: antidepresivo, antipsicótico.`],
-    [`Which word means "a pain that comes back"?`, [`una prepena`, `un subdolor`, `una recaída`, `un autodolor`], 2, `Re- means again; recaída is a relapse.`],
+    [`Which word means "a pain that comes back"?`, [`una pena`, `un dolor`, `una recaída`, `un analgésico`], 2, `Re- means again; recaída is a relapse.`],
     [`Which prefix means "before"?`, [`pre-`, `sub-`, `des-`], 0, `Pre- means before: preexistente, prenatal.`],
-    [`Tomar medicinas por su cuenta se llama...`, [`desmedicación`, `automedicación`, `antimedicación`], 1, `Auto- means self.`],
-    [`Which sentence is right?`, [`Esa lámpara es inlegal.`, `Esa lámpara es ilegal.`, `Esa lámpara es imlegal.`], 1, `In- becomes il- before l.`]
+    [`Tomar medicinas por su cuenta se llama...`, [`medicación`, `automedicación`, `medicamento`], 1, `Auto- means self.`],
+    [`Which sentence is right?`, [`Esa lámpara es legalidad.`, `Esa lámpara es ilegal.`, `Esa lámpara es ilegible.`], 1, `In- becomes il- before l.`]
   ],
   draft: true
   },
@@ -263,11 +263,11 @@ window.LESSONS = (window.LESSONS || []).concat([
   quiz: [
     [`Which suffix turns "limpio" into "limpieza"?`, [`-eza`, `-dad`, `-ción`], 0, `Limpio plus -eza gives limpieza, a feminine noun.`],
     [`Which noun is masculine?`, [`la tristeza`, `el sufrimiento`, `la preocupación`], 1, `Nouns in -miento are masculine.`],
-    [`The noun from "débil" is...`, [`debilidad`, `debilmiento`, `debileza`], 0, `The -dad ending makes debilidad.`],
-    [`Which word is an adjective meaning "full of nerves"?`, [`nervión`, `nervioso`, `nerviedad`], 1, `-oso makes adjectives meaning full of.`],
-    [`Tolerar, plus -able, gives:`, [`tolerero`, `toleramiento`, `tolerable`], 2, `-able gives adjectives meaning "can be done".`],
-    [`Which sentence is right?`, [`El tratamiento es largo.`, `La tratamiento es largo.`, `El tratación es largo.`], 0, `Tratamiento is masculine and ends in -miento.`],
-    [`Which verb gives the noun "observación"?`, [`observar`, `observir`, `observer`], 0, `-ar verbs form nouns in -ación.`]
+    [`The noun from "débil" is...`, [`debilidad`, `debilitar`, `debilitado`], 0, `The -dad ending makes debilidad.`],
+    [`Which word is an adjective meaning "full of nerves"?`, [`nervios`, `nervioso`, `nerviosismo`], 1, `-oso makes adjectives meaning full of.`],
+    [`Tolerar, plus -able, gives:`, [`tolerar`, `tolerancia`, `tolerable`], 2, `-able gives adjectives meaning "can be done".`],
+    [`Which sentence is right?`, [`El tratamiento es largo.`, `La tratamiento es largo.`, `El tratamientos es largo.`], 0, `Tratamiento is masculine and ends in -miento.`],
+    [`Which verb gives the noun "observación"?`, [`observar`, `observador`, `observado`], 0, `-ar verbs form nouns in -ación.`]
   ],
   draft: true
   },
@@ -304,14 +304,14 @@ window.LESSONS = (window.LESSONS || []).concat([
 <div class="ex"><b>Mi abuelo es una persona muy optimista.</b><span>My grandfather is a very optimistic person.</span></div>
 <div class="ex"><b>El antipsicótico se toma por la noche.</b><span>The antipsychotic is taken at night.</span></div>`,
   quiz: [
-    [`What is the opposite of "estable"?`, [`desestable`, `inestable`, `restable`], 1, `In- gives inestable.`],
-    [`Which spelling is correct?`, [`inpaciente`, `impaciente`, `impasiente`], 1, `In- becomes im- before p.`],
+    [`What is the opposite of "estable"?`, [`estables`, `inestable`, `establo`], 1, `In- gives inestable.`],
+    [`Which word means "not patient"?`, [`paciente`, `impaciente`, `impacto`], 1, `In- becomes im- before p.`],
     [`Which prefix means "self"?`, [`auto-`, `anti-`, `pre-`], 0, `Auto- means self: autoestima.`],
     [`"Ansiedad" is made with -dad. What does -dad usually make?`, [`a feminine noun`, `a verb`, `an adjective`], 0, `-dad makes feminine nouns from adjectives.`],
     [`Which noun is feminine?`, [`el movimiento`, `la debilidad`, `el tratamiento`], 1, `-dad nouns are feminine; -miento nouns are masculine.`],
     [`The prefix des- usually...`, [`makes the word bigger`, `means against`, `reverses or undoes the meaning`], 2, `Des- reverses: confiar, desconfiar.`],
-    [`A person who drives a taxi is a...`, [`taxero`, `taxista`, `taxiero`], 1, `Taxi plus -ista gives taxista.`],
-    [`"Tratar" becomes the noun...`, [`tratamiento`, `tratación`, `trateza`], 0, `Tratamiento ends in -miento and is masculine.`],
+    [`A person who drives a taxi is a...`, [`taxi`, `taxista`, `taxímetro`], 1, `Taxi plus -ista gives taxista.`],
+    [`"Tratar" becomes the noun...`, [`tratamiento`, `tratando`, `tratas`], 0, `Tratamiento ends in -miento and is masculine.`],
     [`In "antidepresivo", anti- means:`, [`self`, `against`, `again`], 1, `Anti- means against.`],
     [`In "sobrecarga", sobre- means:`, [`under`, `before`, `over or too much`], 2, `Sobre- means over or excess.`],
     [`Which word is an adjective?`, [`tristeza`, `nervioso`, `tratamiento`], 1, `-oso makes adjectives; the other two are nouns.`],
