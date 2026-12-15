@@ -115,10 +115,10 @@ Object.assign(window.LESSON_EXTRA, {
       [`Es incómodo dormir en esta silla.`, `It is uncomfortable to sleep in this chair.`]
     ],
     quiz: [
-      [`The opposite of "cómodo" is:`, [`incómodo`, `descómodo`, `recómodo`], 0, `In- makes incómodo.`],
+      [`The opposite of "cómodo" is:`, [`incómodo`, `cómodo`, `comodidad`], 0, `In- makes incómodo.`],
       [`In which word does in- change its spelling?`, [`inestable`, `imposible`, `incapaz`], 1, `Before p it becomes im-.`],
       [`Which prefix is in antiácido, a medicine against acid?`, [`sobre-`, `auto-`, `anti-`], 2, `Anti- means against; used in antiácido, antibiótico.`],
-      [`Which word means "to make again"?`, [`deshacer`, `rehacer`, `prehacer`], 1, `Re- means again.`],
+      [`Which word means "to make again"?`, [`deshacer`, `rehacer`, `hacer`], 1, `Re- means again.`],
       [`Which prefix is in autocuidado, taking care of yourself?`, [`sub-`, `pre-`, `auto-`], 2, `Auto- means self: autocuidado.`],
       [`Which prefix means "under"?`, [`sub-`, `pre-`, `re-`], 0, `Sub- means under: subestimar, subclínico.`]
     ]
@@ -140,10 +140,10 @@ Object.assign(window.LESSON_EXTRA, {
     quiz: [
       [`Which suffix turns "firme" into "firmeza"?`, [`-eza`, `-dad`, `-ción`], 0, `-eza makes feminine nouns from adjectives.`],
       [`Which word is masculine?`, [`la tristeza`, `el comportamiento`, `la observación`], 1, `-miento nouns are masculine.`],
-      [`A person who plays the piano:`, [`pianero`, `pianoso`, `pianista`], 2, `-ista names a person with an activity.`],
-      [`Which word is the adjective from "vergüenza"?`, [`vergonzón`, `vergonzoso`, `vergüenzdad`], 1, `-oso makes adjectives: vergonzoso.`],
-      [`Evitar plus -able gives:`, [`evitero`, `evitamiento`, `evitable`], 2, `-able means "can be done".`],
-      [`Which noun comes from "preocupar"?`, [`preocupación`, `preocupamiento`, `preocupeza`], 0, `-ar verbs form nouns in -ación.`]
+      [`A person who plays the piano:`, [`piano`, `pianos`, `pianista`], 2, `-ista names a person with an activity.`],
+      [`Which word is the adjective from "vergüenza"?`, [`vergüenza`, `vergonzoso`, `avergonzar`], 1, `-oso makes adjectives: vergonzoso.`],
+      [`Evitar plus -able gives:`, [`evitar`, `evitación`, `evitable`], 2, `-able means "can be done".`],
+      [`Which noun comes from "preocupar"?`, [`preocupación`, `preocupado`, `preocupante`], 0, `-ar verbs form nouns in -ación.`]
     ]
   },
   'review-b2-words': {
@@ -161,11 +161,11 @@ Object.assign(window.LESSON_EXTRA, {
       [`Su amabilidad me ayudó mucho.`, `Her kindness helped me a lot.`]
     ],
     quiz: [
-      [`The opposite of "legal" is:`, [`ilegal`, `inlegal`, `deslegal`], 0, `In- becomes il- before l.`],
-      [`Which word means "against psychosis"?`, [`autopsicosis`, `antipsicótico`, `subpsicótico`], 1, `Anti- means against.`],
-      [`Which word names a person who sells meat?`, [`carnicista`, `carnoso`, `carnicero`], 2, `-ero names a person with a trade.`],
-      [`Which noun is made from "sufrir"?`, [`sufrimiento`, `sufrición`, `sufreza`], 0, `Verbs in -ir often take -imiento.`],
-      [`Which word means "too much medication"?`, [`submedicación`, `sobremedicación`, `automedicación`], 1, `Sobre- means too much.`],
+      [`The opposite of "legal" is:`, [`ilegal`, `legalidad`, `legalizar`], 0, `In- becomes il- before l.`],
+      [`Which word means "against psychosis"?`, [`psicosis`, `antipsicótico`, `psicótico`], 1, `Anti- means against.`],
+      [`Which word names a person who sells meat?`, [`carnicería`, `carnoso`, `carnicero`], 2, `-ero names a person with a trade.`],
+      [`Which noun is made from "sufrir"?`, [`sufrimiento`, `sufrir`, `sufrido`], 0, `Verbs in -ir often take -imiento.`],
+      [`Which word means "too much medication"?`, [`medicación`, `sobremedicación`, `automedicación`], 1, `Sobre- means too much.`],
       [`Which word is a noun made from an adjective?`, [`tolerable`, `nervioso`, `tristeza`], 2, `Triste plus -eza gives the noun tristeza.`]
     ]
   }

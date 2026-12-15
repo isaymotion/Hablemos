@@ -28,7 +28,7 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Tengo ganas a salir.</s> → <b>Tengo ganas de salir.</b> The fixed expression is tener ganas de.</p>
 <p><s>Mañana voy llamar a mi hermana.</s> → <b>Mañana voy a llamar a mi hermana.</b> Ir needs a before the infinitive.</p>`,
   quiz: [
-    [`¿Qué ___ hacer después del alta?`, [`piensa`, `pensa a`, `pensando`, `piensas de`], 0, `Pensar takes the infinitive directly, and usted takes piensa.`],
+    [`¿Qué ___ hacer después del alta?`, [`piensa`, `pensar a`, `pensando`, `piensas de`], 0, `Pensar takes the infinitive directly, and usted takes piensa.`],
     [`Which sentence is correct?`, [`Tengo ganas a caminar.`, `Tengo ganas caminar.`, `Tengo ganas de caminar.`], 2, `Tener ganas is always followed by de.`],
     [`"Espero ver a mi hija" means`, [`I hope to see my daughter`, `I wait for my daughter`, `I saw my daughter`], 0, `Esperar + infinitive means to hope to do something.`],
     [`Which one is the most polite way to ask to talk to the doctor?`, [`Quiero hablar con el doctor.`, `Quisiera hablar con el doctor.`, `Hablo con el doctor.`], 1, `Quisiera is the polite "I would like".`],
@@ -174,7 +174,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`¿Ha tenido ___ problema con la medicina?`, [`alguno`, `ningún`, `algún`], 2, `Algún shortens before a masculine singular noun.`],
     [`Yo no puedo dormir. – Yo ___.`, [`también`, `tampoco`, `nunca`], 1, `Tampoco agrees with a negative statement.`],
     [`Which sentence is correct?`, [`No me llama nadie.`, `Nadie no me llama.`, `Me llama no nadie.`], 0, `A negative word after the verb needs no before the verb. Before the verb it stands alone.`],
-    [`No tengo ___ idea.`, [`ningún`, `ninguna`, `ningunos`], 1, `Idea is feminine singular, so ninguna.`]
+    [`No tengo ___ idea.`, [`ningún`, `ninguna`, `ninguno`], 1, `Idea is feminine singular, so ninguna.`]
   ],
   draft: true
   },

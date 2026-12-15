@@ -105,7 +105,7 @@ window.PSYCH_CASES = [
           { tl: "Eso es pecado, Lupe.", en: "That is a sin, Lupe.", score: 0, fb: "Her faith may protect her. Using it to shame her at this moment makes her hide things." }
         ] },
       { who: "Lupe",
-        line: ["Mi hermano tiene una pistola en la casa. Pero yo no soy así... Dios no lo permitiría.", "My brother keeps a pistol at the house. But I'm not like that... God wouldn't allow it."],
+        line: ["Mi esposo dejó una pistola en la casa. Pero yo no soy así... Dios no lo permitiría.", "My husband left a pistol in the house. But I'm not like that... God wouldn't allow it."],
         choices: [
           { tl: "Su fe puede ayudarla. Aun así, ¿le parece bien que su hermano se lleve la pistola y que su hermana guarde las medicinas? Y puede llamar o mandar un texto al 988, a cualquier hora. Oprima 2 para español.", en: "Your faith can help you. Still, would it be okay if your brother takes the pistol away and your sister keeps the medicines? You can also call or text 988 at any hour. Press 2 for Spanish.", score: 2, fb: "Good. You use her faith as a strength, plan means restriction with family, and give the 988 line with the Spanish option." },
           { tl: "Eso me tranquiliza. La veo la próxima semana.", en: "That reassures me. I'll see you next week.", score: 1, fb: "Follow-up matters, but \"God wouldn't allow it\" is not a safety plan. Means restriction is still needed." },
@@ -115,7 +115,7 @@ window.PSYCH_CASES = [
     summary: {
       findings: ["Severe depressive episode after her husband left: low mood, poor sleep and appetite, guilt, hopelessness",
         "Perceived burdensomeness and a suicide attempt by overdose last week, with regret and a call for help",
-        "Means: a pistol at her brother's house and her sister's medicines; remove or lock both",
+        "Means: her husband's pistol at home and her sister's medicines; her brother takes the pistol out of the house, her sister keeps the medicines",
         "Protective factors: her children, her sister, her faith",
         "Needs a written safety plan in Spanish and the 988 line (press 2)"],
       mse: "46F, tired-appearing, tearful, cooperative. Speech soft, slowed. Mood \"muy cansada\"; affect depressed, congruent. Thought process linear. Thought content: guilt, hopelessness, passive and recent active suicidal thoughts with a recent attempt; no psychotic features elicited. Cognition grossly intact. Insight fair. Judgment fair."

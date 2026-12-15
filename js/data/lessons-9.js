@@ -75,12 +75,12 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Estoy la tomando.</s> → <b>La estoy tomando.</b> The pronoun goes before estoy or is attached to the gerund (estoy tomándola), never between them.</p>
 <p><s>No tómela con alcohol.</s> → <b>No la tome con alcohol.</b> In a negative command the pronoun goes before the verb as a separate word.</p>`,
   quiz: [
-    [`Which one says "Take it (la pastilla) now" to an adult patient?`, [`La tome ahora.`, `Tómela ahora.`, `Tomela ahora.`, `Tómala ahora.`], 1, `An affirmative usted command takes the pronoun attached, with an accent: tómela. Tómala is the tú form.`],
-    [`Las pastillas son nuevas. Estoy ___ con comida.`, [`las tomando`, `tomandolas`, `tomándolas`, `tomando las`], 2, `Attached to a gerund, the pronoun needs an accent: tomándolas.`],
-    [`Voy a ___ mañana. (llamar + lo)`, [`llamarlo`, `lo llamar`, `llamar lo`, `llamárlo`], 0, `One pronoun attached to an infinitive needs no accent: llamarlo.`],
-    [`No ___ con alcohol. (negative command, la pastilla)`, [`tómela`, `tome la`, `la tome`, `tomela`], 2, `A negative command puts the pronoun before the verb: no la tome.`],
-    [`Which sentence is correct?`, [`Dígame, ¿qué siente?`, `Digame, ¿qué siente?`, `Díga me, ¿qué siente?`], 0, `The pronoun attaches to the command and the accent stays on the stressed syllable: dígame.`],
-    [`Déjeme ___. (explicar + se + lo)`, [`explicarselo`, `explicárselo`, `explicarlose`, `se lo explicar`], 1, `Two pronouns on an infinitive need an accent: explicárselo.`],
+    [`Which one says "Take it (la pastilla) now" to an adult patient?`, [`La tome ahora.`, `Tómela ahora.`, `Tome ahora.`, `Tómala ahora.`], 1, `An affirmative usted command takes the pronoun attached, with an accent: tómela. Tómala is the tú form.`],
+    [`Las pastillas son nuevas. Estoy ___ con comida.`, [`las tomando`, `tomarlas`, `tomándolas`, `tomando las`], 2, `Attached to a gerund, the pronoun needs an accent: tomándolas.`],
+    [`Voy a ___ mañana. (llamar + lo)`, [`llamarlo`, `lo llamar`, `llamar lo`, `llamado`], 0, `One pronoun attached to an infinitive needs no accent: llamarlo.`],
+    [`No ___ con alcohol. (negative command, la pastilla)`, [`tómela`, `tome la`, `la tome`, `tomándola`], 2, `A negative command puts the pronoun before the verb: no la tome.`],
+    [`Which sentence is correct?`, [`Dígame, ¿qué siente?`, `Me diga, ¿qué siente?`, `Diga me, ¿qué siente?`], 0, `The pronoun attaches to the command and the accent stays on the stressed syllable: dígame.`],
+    [`Déjeme ___. (explicar + se + lo)`, [`explicado`, `explicárselo`, `explicaré`, `se lo explicar`], 1, `Two pronouns on an infinitive need an accent: explicárselo.`],
     [`Which sentence is correct?`, [`Voy lo a tomar.`, `Lo voy tomar.`, `Voy a tomarlo.`, `Voy a lo tomar.`], 2, `The pronoun goes before the first verb (lo voy a tomar) or attached to the infinitive (voy a tomarlo).`]
   ],
   draft: true
@@ -113,7 +113,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`¿Quiere que su esposo vaya ___?`, [`con tú`, `con usted`, `con le`, `con se`], 1, `The pronoun for usted after a preposition is usted.`],
     [`Doctora, ¿puede hablar ___ un momento?`, [`con yo`, `con mí`, `con me`, `conmigo`], 3, `Con plus mí becomes conmigo.`],
     [`Esta medicina es para ___.`, [`yo`, `me`, `mí`, `mi`], 2, `After para the pronoun is mí, with an accent.`],
-    [`Mateo, esto es para ___.`, [`ti`, `tú`, `te`, `tí`], 0, `After a preposition tú becomes ti, with no accent.`],
+    [`Mateo, esto es para ___.`, [`ti`, `tú`, `te`, `tu`], 0, `After a preposition tú becomes ti, with no accent.`],
     [`Esto queda entre usted y ___.`, [`mí`, `me`, `yo`, `mi`], 2, `After entre the subject form yo is used.`],
     [`Camila, voy a estar ___ todo el tiempo.`, [`contigo`, `con ti`, `con tú`, `con te`], 0, `Con plus ti becomes contigo.`],
     [`A ___ me duele la cabeza, pero a mi esposo no.`, [`yo`, `mí`, `me`, `mi`], 1, `A mí me repeats the person for emphasis; after a it is mí.`]
@@ -142,13 +142,13 @@ window.LESSONS = (window.LESSONS || []).concat([
   quiz: [
     [`Le di la receta a Lupe. Short answer: ___ di.`, [`Se la`, `Le la`, `La se`, `Se lo`], 0, `Le becomes se before la, and la stands for la receta.`],
     [`Mi hija me da las pastillas. Short answer (to me): Mi hija ___ da.`, [`me los`, `me las`, `las me`, `se las`], 1, `Me (to me) comes first, then las for las pastillas.`],
-    [`Which one says "Take it (la pastilla) with water" to an adult?`, [`La tome con agua.`, `Tomela con agua.`, `Tómela con agua.`, `Tómala con agua.`], 2, `An affirmative usted command attaches the pronoun and keeps an accent: tómela.`],
+    [`Which one says "Take it (la pastilla) with water" to an adult?`, [`La tome con agua.`, `Tome con agua.`, `Tómela con agua.`, `Tómala con agua.`], 2, `An affirmative usted command attaches the pronoun and keeps an accent: tómela.`],
     [`Estoy ___ ahora. (tomar + lo)`, [`tomarlo`, `tomando lo`, `tomándolo`, `lo tomando`], 2, `Attached to a gerund, the pronoun needs an accent: tomándolo.`],
-    [`Which one says "Do not take it (el medicamento) with alcohol"?`, [`No tómelo con alcohol.`, `No lo tome con alcohol.`, `No tome lo con alcohol.`, `No tomelo con alcohol.`], 1, `A negative command keeps the pronoun before the verb: no lo tome.`],
+    [`Which one says "Do not take it (el medicamento) with alcohol"?`, [`No tómelo con alcohol.`, `No lo tome con alcohol.`, `No tome lo con alcohol.`, `No lo tomé con alcohol.`], 1, `A negative command keeps the pronoun before the verb: no lo tome.`],
     [`Este turno es para ___.`, [`yo`, `mi`, `me`, `mí`], 3, `After para the pronoun is mí.`],
     [`¿Puede venir ___?`, [`con yo`, `con mí`, `con me`, `conmigo`], 3, `Con plus mí becomes conmigo.`],
     [`Esto queda entre tú y ___.`, [`mí`, `me`, `yo`, `mi`], 2, `After entre, yo and tú are used.`],
-    [`Voy a ___ ahora. (explicar + se + lo)`, [`explicárselo`, `explicarselo`, `explicarlose`, `explicar selo`], 0, `Two attached pronouns need an accent: explicárselo.`],
+    [`Voy a ___ ahora. (explicar + se + lo)`, [`explicárselo`, `explicado`, `explicaré`, `explicar se lo`], 0, `Two attached pronouns need an accent: explicárselo.`],
     [`Se ___ expliqué a los pacientes. (las reglas)`, [`lo`, `la`, `las`, `los`], 2, `The second pronoun matches the thing: las reglas.`],
     [`Don Chuy preguntó por los resultados y el doctor ___ explicó.`, [`se los`, `se lo`, `le los`, `los se`], 0, `Le becomes se, and los stands for los resultados.`],
     [`Mateo, ¿puedo sentarme ___?`, [`con ti`, `contigo`, `con tú`, `conmigo`], 1, `Con plus ti becomes contigo.`]
@@ -184,12 +184,12 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Ellos dormieron mal.</s> → <b>Ellos durmieron mal.</b> In the ustedes and ellos form of dormir, the o changes to u.</p>
 <p><s>Mi hermana sentió mucho dolor.</s> → <b>Mi hermana sintió mucho dolor.</b> Sentir changes e to i in the third person of the preterite: sintió.</p>`,
   quiz: [
-    [`Ayer mi papá ___ más medicina.`, [`pedió`, `pidió`, `pedí`, `pide`], 1, `The third person of pedir changes e to i: pidió.`],
-    [`Yo ___ un vaso de agua.`, [`pidí`, `pedió`, `pedí`, `pidieron`], 2, `The yo form does not change: pedí.`],
-    [`Las enfermeras ___ la cena.`, [`sirvieron`, `servieron`, `sirvió`, `servió`], 0, `Servir changes e to i in the ellas form: sirvieron.`],
-    [`Después de la caída, ¿cómo se ___ usted?`, [`sintió`, `sentió`, `sentí`, `sentimos`], 0, `The usted form of sentir is sintió.`],
-    [`Nosotros ___ la cena a las seis. (pedir)`, [`pidimos`, `pedimos`, `pidemos`, `pedamos`], 1, `Nosotros does not change the stem: pedimos.`],
-    [`Mi hijo ___ muy tarde anoche. (dormirse)`, [`se dormió`, `se dormieron`, `se durmió`, `me dormí`], 2, `Third person singular of dormir: durmió, so se durmió.`],
+    [`Ayer mi papá ___ más medicina.`, [`pediste`, `pidió`, `pedí`, `pide`], 1, `The third person of pedir changes e to i: pidió.`],
+    [`Yo ___ un vaso de agua.`, [`pidió`, `pediste`, `pedí`, `pidieron`], 2, `The yo form does not change: pedí.`],
+    [`Las enfermeras ___ la cena.`, [`sirvieron`, `sirve`, `sirvió`, `servimos`], 0, `Servir changes e to i in the ellas form: sirvieron.`],
+    [`Después de la caída, ¿cómo se ___ usted?`, [`sintió`, `sintieron`, `sentí`, `sentimos`], 0, `The usted form of sentir is sintió.`],
+    [`Nosotros ___ la cena a las seis. (pedir)`, [`piden`, `pedimos`, `pidieron`, `pidamos`], 1, `Nosotros does not change the stem: pedimos.`],
+    [`Mi hijo ___ muy tarde anoche. (dormirse)`, [`se durmieron`, `se duermen`, `se durmió`, `me dormí`], 2, `Third person singular of dormir: durmió, so se durmió.`],
     [`Which verb does NOT change its stem in the preterite?`, [`pensar`, `pedir`, `sentir`, `dormir`], 0, `Only -ir verbs change; pensar is an -ar verb: pensó.`]
   ],
   draft: true
@@ -224,10 +224,10 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`Cuando llegó la enfermera, yo ___ durmiendo.`, [`estoy`, `estaban`, `estaba`, `estaré`], 2, `A past action in progress: yo estaba durmiendo.`],
     [`Ellos ___ cenando cuando llamé.`, [`estaba`, `estaban`, `estábamos`, `estuvo`], 1, `Ellos takes estaban.`],
     [`Estaba ___ cuando empezó el dolor. (manejar)`, [`manejando`, `manejar`, `manejado`, `manejó`], 0, `After estaba you need the gerund: manejando.`],
-    [`Mi hijo estaba ___ agua cuando entré. (pedir)`, [`pedindo`, `pediendo`, `pidiendo`, `pedido`], 2, `Pedir changes e to i in the gerund: pidiendo.`],
-    [`Which sentence says "I was getting dressed when the phone rang"?`, [`Estaba me vistiendo cuando sonó el teléfono.`, `Me estaba vestiendo cuando sonó el teléfono.`, `Me estaba vistiendo cuando sonó el teléfono.`], 2, `The pronoun goes before estaba, and the gerund of vestirse is vistiendo.`],
+    [`Mi hijo estaba ___ agua cuando entré. (pedir)`, [`pedir`, `pedía`, `pidiendo`, `pedido`], 2, `Pedir changes e to i in the gerund: pidiendo.`],
+    [`Which sentence says "I was getting dressed when the phone rang"?`, [`Estaba me vistiendo cuando sonó el teléfono.`, `Me estaba vestido cuando sonó el teléfono.`, `Me estaba vistiendo cuando sonó el teléfono.`], 2, `The pronoun goes before estaba, and the gerund of vestirse is vistiendo.`],
     [`¿Qué ___ haciendo usted a las nueve de la noche?`, [`estaba`, `estuvo`, `estaban`, `estoy`], 0, `Usted takes estaba.`],
-    [`Which is the gerund of oír?`, [`oiendo`, `oyendo`, `oído`], 1, `Between vowels the i becomes y: oyendo.`]
+    [`Which is the gerund of oír?`, [`oyente`, `oyendo`, `oído`], 1, `Between vowels the i becomes y: oyendo.`]
   ],
   draft: true
   },
@@ -289,17 +289,17 @@ window.LESSONS = (window.LESSONS || []).concat([
 <div class="ex"><b>Los doctores repitieron los análisis y luego llamaron a la familia.</b><span>The doctors repeated the tests and then called the family.</span></div>
 <div class="note">Clinical tip: ask for the story in three parts: <i>¿Qué estaba haciendo? ¿Qué pasó? ¿Y después?</i> The first uses the past progressive, the second the preterite and the third a time marker.</div>`,
   quiz: [
-    [`Ayer el doctor ___ otro análisis. (pedir)`, [`pedió`, `pidió`, `pedí`, `pide`], 1, `The third person of pedir changes e to i: pidió.`],
-    [`Anoche mis hijos ___ muy tarde. (dormirse)`, [`se durmió`, `se dormieron`, `se durmieron`, `nos dormimos`], 2, `Ellos form of dormir: durmieron.`],
-    [`Ayer yo ___ más agua. (pedir)`, [`pidí`, `pedió`, `pidieron`, `pedí`], 3, `The yo form does not change: pedí.`],
-    [`Estaba ___ cuando sonó el teléfono. (leer)`, [`leyendo`, `leendo`, `leído`, `leyó`], 0, `The gerund of leer is leyendo.`],
+    [`Ayer el doctor ___ otro análisis. (pedir)`, [`pediste`, `pidió`, `pedí`, `pide`], 1, `The third person of pedir changes e to i: pidió.`],
+    [`Anoche mis hijos ___ muy tarde. (dormirse)`, [`se durmió`, `se duerme`, `se durmieron`, `nos dormimos`], 2, `Ellos form of dormir: durmieron.`],
+    [`Ayer yo ___ más agua. (pedir)`, [`pido`, `pediste`, `pidieron`, `pedí`], 3, `The yo form does not change: pedí.`],
+    [`Estaba ___ cuando sonó el teléfono. (leer)`, [`leyendo`, `leer`, `leído`, `leyó`], 0, `The gerund of leer is leyendo.`],
     [`Cuando llegué, mis hijos ___ jugando.`, [`estaba`, `estábamos`, `estaban`, `estoy`], 2, `Mis hijos takes estaban.`],
     [`Which sentence is correct?`, [`Estaba la tomando.`, `La estaba tomando.`, `La estaba tomar.`, `Estaba tomarla.`], 1, `The pronoun goes before estaba and the verb is a gerund.`],
     [`___ dos días empecé a sentirme mal. (ago)`, [`Hace`, `Desde`, `Antes`, `Por`], 0, `Hace plus an amount of time means ago.`],
     [`¿Ya desayunó? No, ___.`, [`ya no`, `no más`, `todavía no`, `antes`], 2, `Todavía no means not yet.`],
     [`___ solo tenía insomnio, pero luego perdí el apetito. (at first)`, [`Al principio`, `Al final`, `De repente`, `Anteayer`], 0, `Al principio means at first.`],
     [`Estaba durmiendo ___ oí un ruido.`, [`cuando`, `mientras`, `porque`, `aunque`], 0, `Cuando joins the action in progress to the event that cut in.`],
-    [`Mi esposa ___ el tratamiento hasta el final. (seguir)`, [`seguió`, `siguió`, `siguieron`, `seguí`], 1, `Seguir changes e to i in the third person: siguió.`],
+    [`Mi esposa ___ el tratamiento hasta el final. (seguir)`, [`seguiste`, `siguió`, `siguieron`, `seguí`], 1, `Seguir changes e to i in the third person: siguió.`],
     [`Which means "last month"?`, [`la mes pasado`, `el mes pasado`, `el mes pasada`, `la mes pasada`], 1, `Mes is masculine and pasado agrees: el mes pasado.`]
   ],
   draft: true,

@@ -35,7 +35,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`¿A qué hora ___ usted?`, [`me acuesto`, `acuesta`, `se acuesta`], 2, `Usted takes se, and acostarse changes o to ue: se acuesta.`],
     [`Mi hija ___ los dientes después de cenar.`, [`se cepilla`, `cepilla`, `me cepillo`], 0, `One other person takes se: se cepilla. Body parts take los, not mi.`],
     [`Which verb means "to get dressed"?`, [`bañarse`, `vestirse`, `acostarse`], 1, `Vestirse is to get dressed. Bañarse is to bathe.`],
-    [`Me ___ a las diez.`, [`acosto`, `acuesta`, `acuesto`], 2, `Yo form of acostarse: me acuesto, with the stem change o to ue.`],
+    [`Me ___ a las diez.`, [`acostó`, `acuesta`, `acuesto`], 2, `Yo form of acostarse: me acuesto, with the stem change o to ue.`],
     [`"Me despierto a las cinco" means`, [`I wake up at five`, `I fall asleep at five`, `I get up at five`], 0, `Despertarse is to wake up. Levantarse is to get out of bed.`],
     [`¿Necesita ayuda para ___?`, [`bañarme`, `bañarse`, `bañarte`], 1, `After para the small word follows the person asked: usted = se, so bañarse.`]
   ],
@@ -212,7 +212,7 @@ window.LESSONS = (window.LESSONS || []).concat([
 <p><s>Voy a pagar en tarjeta.</s> → <b>Voy a pagar con tarjeta.</b> A card is the means of payment, so Spanish uses con. (In cash is en efectivo.)</p>`,
   quiz: [
     [`¿Cuánto ___ estas pastillas?`, [`cuesta`, `cuestan`, `cuestas`], 1, `Pastillas is plural, so cuestan.`],
-    [`Cuesta diez ___.`, [`dólar`, `dolares`, `dólares`], 2, `Dólares is plural and carries the accent on the o.`],
+    [`Cuesta diez ___.`, [`dólar`, `dolor`, `dólares`], 2, `Dólares is plural and carries the accent on the o.`],
     [`Voy a pagar ___ tarjeta.`, [`con`, `en`, `por`], 0, `By card is con tarjeta.`],
     [`"Pagar en efectivo" means`, [`to pay by card`, `to pay in cash`, `to pay later`], 1, `Efectivo is cash.`],
     [`What is "el copago"?`, [`The change you get back`, `The doctor's note`, `A fixed amount you pay at a visit or at the pharmacy`], 2, `Copago is the copay.`],
@@ -280,7 +280,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     [`Voy ___ farmacia.`, [`al`, `a la`, `a el`], 1, `With a feminine noun nothing joins: a la.`],
     [`Voy ___ banco.`, [`a la`, `a el`, `al`], 2, `A + el becomes al.`],
     [`¿Dónde ___ la parada del camión?`, [`está`, `es`, `hay`], 0, `Location takes estar.`],
-    [`Cuesta veinte ___.`, [`dólar`, `dólares`, `dólare`], 1, `The plural of dólar is dólares.`],
+    [`Cuesta veinte ___.`, [`dólar`, `dólares`, `dolor`], 1, `The plural of dólar is dólares.`],
     [`Las pastillas ___ quince dólares.`, [`cuesta`, `cuestas`, `cuestan`], 2, `Pastillas is plural: cuestan.`],
     [`Voy a pagar ___ tarjeta.`, [`con`, `en`, `por`], 0, `By card is con tarjeta.`],
     [`Vine ___ camión.`, [`en`, `por`, `a`], 0, `A vehicle takes en.`],

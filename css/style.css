@@ -1262,3 +1262,9 @@ button.er-tile:focus-visible { outline: 3px solid var(--focus, var(--accent)); o
 .tspanel { max-height: calc(100vh - var(--top, 64px) - 24px); overflow-y: auto; }
 .tspanel .text-size-panel__title { display: block; margin: 0 0 8px; font: 800 .76rem/1 var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
 .skin-pick .text-size-panel__title { margin-top: 0; }
+
+/* 0.14.1: foldable flashcard deck groups */
+.fl-group { margin: 0 0 8px; }
+.fl-group > summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-height: 44px; list-style-position: outside; }
+.fl-group > summary h2 { display: inline; margin: 18px 0 10px; }
+.fl-group[open] > summary { margin-bottom: 0; }

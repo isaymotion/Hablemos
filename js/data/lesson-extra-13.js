@@ -118,7 +118,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`¿Alguna vez ha ___ una cirugía?`, [`tenido`, `tuvo`, `tiene`], 0, `After ha the participle tenido is needed.`],
       [`¿Desde cuándo ___ en esta ciudad?`, [`vivió`, `vive`, `vivía`], 1, `Desde cuándo with something still true takes the present: vive.`],
       [`¿Cuándo fue la última vez que ___ al dentista?`, [`ha ido`, `va`, `fue`], 2, `A specific past moment takes the preterite: fue.`],
-      [`¿Ha ___ a un psiquiatra antes?`, [`vido`, `visto`, `veído`], 1, `The participle of ver is irregular: visto.`],
+      [`¿Ha ___ a un psiquiatra antes?`, [`vio`, `visto`, `vista`], 1, `The participle of ver is irregular: visto.`],
       [`Todavía no he ___ hoy.`, [`comiendo`, `comer`, `comido`], 2, `After he the participle comido is needed.`],
       [`"¿Cuándo fue la última vez que se mareó?" asks about`, [`one specific moment in the past`, `how often it happens now`, `what you plan to do`], 0, `La última vez que plus the preterite points to one past event.`]
     ]
@@ -184,7 +184,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`¿Cuándo fue la última vez que viajó?`, `When was the last time you traveled?`]
     ],
     quiz: [
-      [`¿Ha ___ alguna vez a un psicólogo?`, [`visto`, `vido`, `ver`], 0, `The participle of ver is irregular: visto.`],
+      [`¿Ha ___ alguna vez a un psicólogo?`, [`visto`, `vio`, `ver`], 0, `The participle of ver is irregular: visto.`],
       [`¿Desde cuándo ___ tos?`, [`tuvo`, `tiene`, `tendrá`], 1, `Desde cuándo with a continuing symptom takes the present: tiene.`],
       [`Mañana le ___ a hacer un electrocardiograma.`, [`fuimos`, `hacemos`, `vamos`], 2, `The near future is ir a + infinitive: vamos a hacer.`],
       [`¿Cuánto ___ la prueba?`, [`tardan`, `tarda`, `tardo`], 1, `La prueba is singular, so the verb is tarda.`],

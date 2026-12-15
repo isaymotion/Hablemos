@@ -74,7 +74,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`La letra y se llama ___.`, [`i`, `ve`, `ye`], 2, `Y is ye in most countries.`],
       [`Which question asks for a phone number?`, [`¿Cuál es su correo?`, `¿Cuál es su número de teléfono?`, `¿Cuál es su fecha?`], 1, `Número de teléfono is the phone number.`],
       [`Nació ___ doce de junio.`, [`en`, `de`, `el`], 2, `A date takes el.`],
-      [`La ñ se llama ___.`, [`eñe`, `ene`, `ñe`], 0, `The letter ñ is called eñe.`]
+      [`La ñ se llama ___.`, [`eñe`, `ene`, `ese`], 0, `The letter ñ is called eñe.`]
     ]
   },
   'asking-for-help': {
@@ -163,10 +163,10 @@ Object.assign(window.LESSON_EXTRA, {
     quiz: [
       [`Mi hermano es muy ___.`, [`gracioso`, `graciosa`, `graciosos`], 0, `One man: gracioso.`],
       [`La señora Carmen es muy ___.`, [`reservado`, `reservada`, `reservadas`], 1, `One woman: reservada.`],
-      [`Mis vecinos son muy ___.`, [`amable`, `amabla`, `amables`], 2, `Plural: amables.`],
+      [`Mis vecinos son muy ___.`, [`amable`, `amablemente`, `amables`], 2, `Plural: amables.`],
       [`Which says "He is very quiet"?`, [`Es muy callado.`, `Tiene muy callado.`, `Es mucho callado.`], 0, `Ser plus muy plus the adjective.`],
-      [`Mi hija es muy ___ y se preocupa por todo.`, [`sensibles`, `sensibla`, `sensible`], 2, `Sensible has one form for both genders.`],
-      [`Ella no es muy ___; casi no habla con nadie.`, [`sociables`, `sociable`, `socialo`], 1, `One woman, and -e words keep one form: sociable.`]
+      [`Mi hija es muy ___ y se preocupa por todo.`, [`sensibles`, `sensibilidad`, `sensible`], 2, `Sensible has one form for both genders.`],
+      [`Ella no es muy ___; casi no habla con nadie.`, [`sociables`, `sociable`, `sociedad`], 1, `One woman, and -e words keep one form: sociable.`]
     ]
   },
   'estar-feelings': {
@@ -212,7 +212,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`Mis tíos son ___.`, [`bajos`, `bajas`, `bajo`], 0, `Masculine plural: bajos.`],
       [`Ella ___ lentes y es de estatura mediana.`, [`es`, `lleva`, `está`], 1, `Llevar is used for glasses.`],
       [`¿Cómo ___ hoy?`, [`se siente`, `es`, `se llama`], 0, `¿Cómo se siente hoy? asks how you feel.`],
-      [`Es muy ___ y siempre ayuda a todos.`, [`amables`, `amabla`, `amable`], 2, `One person: amable.`]
+      [`Es muy ___ y siempre ayuda a todos.`, [`amables`, `amablemente`, `amable`], 2, `One person: amable.`]
     ]
   }
 });

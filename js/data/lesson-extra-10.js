@@ -47,11 +47,11 @@ Object.assign(window.LESSON_EXTRA, {
     ],
     quiz: [
       [`Which one means "Call me tomorrow" to an adult?`, [`Llámeme mañana.`, `Me llame mañana.`, `Llame me mañana.`], 0, `An affirmative command takes the pronoun attached, with an accent: llámeme.`],
-      [`Estoy ___ por teléfono. (llamar + te)`, [`te llamando`, `llamándote`, `llamandote`], 1, `Attached to the gerund, the pronoun needs an accent: llamándote.`],
+      [`Estoy ___ por teléfono. (llamar + te)`, [`te llamando`, `llamándote`, `llamarte`], 1, `Attached to the gerund, the pronoun needs an accent: llamándote.`],
       [`Mis lentes, ___ estoy buscando desde ayer.`, [`lo`, `las`, `los`], 2, `Lentes is masculine plural, so los goes before estoy.`],
       [`No ___ solo, por favor. (dejar + me, negative command)`, [`déjeme`, `deje me`, `me deje`], 2, `A negative command puts the pronoun before the verb: no me deje.`],
-      [`Quiero ___ en mi consultorio. (ver + te)`, [`verte`, `te ver`, `vérte`], 0, `One pronoun on an infinitive needs no accent: verte.`],
-      [`Which sentence puts the accent correctly?`, [`Estoy tomandolo.`, `Estoy tomándolo.`, `Estoy tómandolo.`], 1, `The stress stays on the same syllable: to-MÁN-do-lo.`]
+      [`Quiero ___ en mi consultorio. (ver + te)`, [`verte`, `te ver`, `ver te`], 0, `One pronoun on an infinitive needs no accent: verte.`],
+      [`Which sentence puts the accent correctly?`, [`Estoy tomarlo.`, `Estoy tomándolo.`, `Estoy lo tomando.`], 1, `The stress stays on the same syllable: to-MÁN-do-lo.`]
     ]
   },
   'prepositional-pronouns': {
@@ -115,11 +115,11 @@ Object.assign(window.LESSON_EXTRA, {
       [`Yo seguí el camino hasta la farmacia.`, `I followed the road to the pharmacy.`]
     ],
     quiz: [
-      [`Mi hermana ___ ayuda ayer. (pedir)`, [`pidió`, `pedió`, `pedí`], 0, `The third person of pedir changes e to i: pidió.`],
-      [`Ellos se ___ en el sofá. (dormirse)`, [`dormieron`, `durmieron`, `durmió`], 1, `Ellos form of dormir: durmieron.`],
-      [`Yo ___ el tratamiento. (seguir)`, [`siguió`, `seguió`, `seguí`], 2, `The yo form keeps the plain stem: seguí.`],
-      [`Ustedes ___ la cena. (servir)`, [`servieron`, `sirvió`, `sirvieron`], 2, `Servir changes e to i in the ustedes form: sirvieron.`],
-      [`La doctora ___ la pregunta. (repetir)`, [`repitió`, `repetió`, `repití`], 0, `The third person of repetir changes e to i: repitió.`],
+      [`Mi hermana ___ ayuda ayer. (pedir)`, [`pidió`, `pediste`, `pedí`], 0, `The third person of pedir changes e to i: pidió.`],
+      [`Ellos se ___ en el sofá. (dormirse)`, [`dormiste`, `durmieron`, `durmió`], 1, `Ellos form of dormir: durmieron.`],
+      [`Yo ___ el tratamiento. (seguir)`, [`siguió`, `seguiste`, `seguí`], 2, `The yo form keeps the plain stem: seguí.`],
+      [`Ustedes ___ la cena. (servir)`, [`servimos`, `sirvió`, `sirvieron`], 2, `Servir changes e to i in the ustedes form: sirvieron.`],
+      [`La doctora ___ la pregunta. (repetir)`, [`repitió`, `repetiste`, `repito`], 0, `The third person of repetir changes e to i: repitió.`],
       [`Which verb changes its stem in the preterite?`, [`volver`, `preferir`, `empezar`], 1, `Only -ir verbs change; preferir becomes prefirió.`]
     ]
   },
@@ -141,7 +141,7 @@ Object.assign(window.LESSON_EXTRA, {
       [`Estaba ___ en el patio cuando empezó a llover. (caminar)`, [`caminando`, `caminar`, `caminado`], 0, `After estaba you need the gerund: caminando.`],
       [`Mientras ellos ___ cenando, yo preparaba el café.`, [`estaba`, `estaban`, `estábamos`], 1, `Ellos takes estaban.`],
       [`Mi esposa estaba ___ cuando se cayó. (subir)`, [`subir`, `subido`, `subiendo`], 2, `Estaba plus the gerund: subiendo.`],
-      [`Me estaba ___ mal cuando llegué. (sentir)`, [`sentiendo`, `sentido`, `sintiendo`], 2, `Sentir changes e to i in the gerund: sintiendo.`],
+      [`Me estaba ___ mal cuando llegué. (sentir)`, [`sentir`, `sentido`, `sintiendo`], 2, `Sentir changes e to i in the gerund: sintiendo.`],
       [`Nosotros ___ hablando cuando entró la doctora.`, [`estábamos`, `estaban`, `estaba`], 0, `Nosotros takes estábamos.`],
       [`Which means "I was waiting for you (tú)"?`, [`Estaba te esperando.`, `Te estaba esperando.`, `Te estaba esperar.`], 1, `The pronoun goes before estaba and the verb is a gerund.`]
     ]
@@ -184,11 +184,11 @@ Object.assign(window.LESSON_EXTRA, {
       [`Hace un mes mi hermana consiguió un trabajo nuevo.`, `A month ago my sister got a new job.`]
     ],
     quiz: [
-      [`Mi hijo ___ la comida que prefería. (pedir)`, [`pidió`, `pedió`, `pedí`], 0, `The third person of pedir changes e to i: pidió.`],
+      [`Mi hijo ___ la comida que prefería. (pedir)`, [`pidió`, `pediste`, `pedí`], 0, `The third person of pedir changes e to i: pidió.`],
       [`¿Ya llegaron los resultados? No, ___.`, [`ya no`, `todavía no`, `antes`], 1, `Todavía no means not yet.`],
       [`Nosotros ___ la cena a las seis. (servir)`, [`sirvió`, `sirvieron`, `servimos`], 2, `Nosotros keeps the plain stem: servimos.`],
       [`Mis papás ___ viendo la tele cuando llamé.`, [`estaba`, `estuvo`, `estaban`], 2, `Mis papás takes estaban.`],
-      [`Ayer yo ___ una cita. (pedir)`, [`pedí`, `pedió`, `pidí`], 0, `The yo form keeps the plain stem: pedí.`],
+      [`Ayer yo ___ una cita. (pedir)`, [`pedí`, `pediste`, `pido`], 0, `The yo form keeps the plain stem: pedí.`],
       [`___ dejó de comer; luego dejó de hablar. (at first)`, [`Al final`, `Al principio`, `De repente`], 1, `Al principio means at first.`]
     ]
   }
