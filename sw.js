@@ -2,12 +2,12 @@
    All isaymotion apps share one origin (isaymotion.github.io), so this worker only ever deletes caches that
    start with its own PREFIX. 'hablemos-audio' holds the recorded clips and is kept across versions. */
 const PREFIX = 'hablemos-';
-const VERSION = PREFIX + '0.13.0';
+const VERSION = PREFIX + '0.14.0';
 const KEEP = ['hablemos-audio'];
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'data/app-meta.js', 'data/changelog.js', 'data/hospital.js', 'data/strings.js',
-  'js/lang.js', 'js/core.js', 'js/views.js', 'js/psych-views.js', 'js/app.js',
+  'js/lang.js', 'js/core.js', 'js/views.js', 'js/psych-views.js', 'js/app.js', 'js/skins.js',
   'js/data/psych-phrases.js', 'js/data/psych-shea.js', 'js/data/psych-cases.js', 'js/data/psych-flow.js', 'js/data/psych-deesc.js', 'js/deesc.js',
   'js/data/psych-discharge.js', 'js/data/psych-discharge-cases.js', 'js/discharge.js', 'js/discharge-practice.js', 'js/data/psych-admit-mse.js', 'js/data/psych-mse-cases.js', 'js/mse-practice.js',
   'js/data/psych-mse-sheet.js', 'js/mse-sheet.js', 'js/data/psych-sud.js', 'js/sud.js', 'js/data/psych-mood.js', 'js/mood.js', 'js/data/psych-withdrawal.js', 'js/withdrawal.js',

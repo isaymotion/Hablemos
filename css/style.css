@@ -1257,3 +1257,8 @@ button.er-tile:focus-visible { outline: 3px solid var(--focus, var(--accent)); o
 .rp-ens li { overflow-wrap: anywhere; }
 .rp-ens li.rp-right { font-weight: 600; }
 .rp-ens li .pill { vertical-align: middle; }
+
+/* Colour themes (js/skins.js) */
+.tspanel { max-height: calc(100vh - var(--top, 64px) - 24px); overflow-y: auto; }
+.tspanel .text-size-panel__title { display: block; margin: 0 0 8px; font: 800 .76rem/1 var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.skin-pick .text-size-panel__title { margin-top: 0; }
