@@ -3,6 +3,14 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.15.0',
+    date: '2026-12-17',
+    title: 'Save the app for offline use',
+    items: [
+      { type: 'feature', text: 'New Offline copy panel at the bottom of every page, under Back up your data: see whether the whole app is saved on this device, how big it is and whether an update is waiting, then download it (or remove it) in one tap. Once saved, the app opens with no signal.' }
+    ]
+  },
+  {
     version: '0.14.1', date: '2026-12-16', title: 'Fixes',
     items: [
       { type: 'correction', text: 'Dictionary: the letter bar now shows only letters that have words, and Ñ is no longer mixed with N.' },
