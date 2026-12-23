@@ -3,6 +3,16 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.16.0',
+    date: '2026-12-23',
+    title: 'Cleaner top bar and Home',
+    items: [
+      { type: 'update', text: 'Cleaner top bar on phones, the same as the Kaplan and Stahl apps: menu, back, forward, the app name, a search button and Aa. Tap the search button to search; Cancel closes it.' },
+      { type: 'update', text: 'Light, dark and match device now sit in Aa on phones, with text size and colour.' },
+      { type: 'update', text: 'Calmer Home: search, your next lesson, today’s review, then the interview sections and drills.' }
+    ]
+  },
+  {
     version: '0.15.0',
     date: '2026-12-17',
     title: 'Save the app for offline use',
