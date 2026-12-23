@@ -62,18 +62,22 @@
   App.POS = POS;
   const seen = new Map();
   const DICT = [];
+  // Word ids never change (flashcards store them): the first lines keep the number listed in js/data/dict-ids.js, every
+  // later line gets the next number in file order. Lines are counted before duplicates are dropped, so a corrected
+  // headword cannot move another word's id.
+  const OLD_IDS = window.DICT_IDS || [], idBase = OLD_IDS.length;
+  let seq = 0;
   (window.DICT_RAW || []).join('\n').split('\n').forEach((line) => {
     line = line.trim();
     if (!line || line.startsWith('#')) return;
     const [tl, en, pos, cat, root, note] = line.split('|').map((s) => (s || '').trim());
     if (!tl || !en) return;
-    const k = flat(tl) + '|' + norm(en);
-    if (seen.has(k)) return;
+    const n = seq++, k = flat(tl) + '|' + norm(en), num = n < idBase ? OLD_IDS[n] : n;
+    if (num < 0 || seen.has(k)) return;
     seen.set(k, 1);
-    DICT.push({ id: 'd' + DICT.length, tl, en, pos: pos || '', cat: cat || 'other', root: root || '', note: note || '', ftl: flat(tl), nen: norm(en) });
+    DICT.push({ id: 'd' + num, tl, en, pos: pos || '', cat: cat || 'other', root: root || '', note: note || '', ftl: flat(tl), nen: norm(en) });
   });
   DICT.sort((a, b) => a.ftl.localeCompare(b.ftl));
-  DICT.forEach((e, i) => (e.id = 'd' + i));
   App.DICT = DICT;
   App.dictById = Object.fromEntries(DICT.map((e) => [e.id, e]));
 
@@ -173,7 +177,7 @@
     s.phrases.forEach((p, i) => push('Phrase', p.f, p.en, (p.c || '') + ' ' + (p.n || ''), '#/psych/s/' + s.id + '?p=' + i));
   });
   (window.PSYCH_CASES || []).forEach((c) => push('Case', c.title, c.setting, '', '#/psych/case/' + c.id));
-  [['Flashcards', '#/flash'], ['Verb trainer: conjugation', '#/verbs'], ['Fill the blank: grammar drill', '#/cloze'], ['Transform the sentence: grammar drill', '#/transform'], ['Sentence builder: word order', '#/build'], ['Listening practice: hear, dictation, sound pairs', '#/listen'], ['Listen and reply: choose the natural reply', '#/reply'], ['Find the mistake: grammar drill', '#/errors'], ['Level review test: grammar, verbs, vocabulary, listening, reading', '#/test'], ['Vocabulary quiz', '#/vocab'], ['Word pairs: opposites, similar words, collocations', '#/pairs'], ['Picture words: learn words from pictures', '#/pictures'], ['Body map: where does it hurt? (printable)', '#/pictures/bodymap'], ['Topic matching: vocabulary sets', '#/vocab?tab=match'], ['Numbers, dates and time: ages, doses, clock', '#/numbers'], ['Placement test', '#/placement'], ['Progress', '#/progress'], ['Settings', '#/settings'], ["What's New", '#/new'], ['About', '#/about'], ['Dictionary', '#/dict'], ['Interpretation drill', '#/psych/interp'], ['Listening drill', '#/psych/listen'], ['Point board (' + L.point.title + '): patient points to the answer', '#/psych/point'], ['De-escalation checklist', '#/psych/deesc'], ['Discharge assessment', '#/psych/discharge'], ['Discharge practice cases', '#/psych/dcases'], ['End-of-treatment review: outpatient practice cases', '#/psych/eot'], ['Nurse phrases: admission, medicines, safety checks', '#/psych?tab=interview'], ['Admission MSE practice', '#/psych/mcases'], ['Printable handout', '#/psych/handout'], ['Mood episode checker', '#/psych/mood'], ['Substance use screener', '#/psych/sud'], ['Withdrawal and agitation', '#/psych/withdrawal'], ['MSE interviewer sheet', '#/psych/mse-sheet'], ['Practice', '#/practice'], ['Psychiatry cases', '#/psych?tab=cases'], ['Ward tools', '#/psych?tab=tools'], ['Print', '#/psych?tab=print'], ['Lessons', '#/lessons'], ['Reading', '#/reading'], ['Speaking', '#/speak'], ['Case simulations', '#/psych/cases'], ['More', '#/more']]
+  [['Flashcards', '#/flash'], ['Verb trainer: conjugation', '#/verbs'], ['Fill the blank: grammar drill', '#/cloze'], ['Transform the sentence: grammar drill', '#/transform'], ['Sentence builder: word order', '#/build'], ['Listening practice: hear, dictation, sound pairs', '#/listen'], ['Listen and reply: choose the natural reply', '#/reply'], ['Find the mistake: grammar drill', '#/errors'], ['Level review test: grammar, verbs, vocabulary, listening, reading', '#/test'], ['Vocabulary quiz', '#/vocab'], ['Word pairs: opposites, similar words, collocations', '#/pairs'], ['Picture words: learn words from pictures', '#/pictures'], ['Body map: where does it hurt? (printable)', '#/pictures/bodymap'], ['Topic matching: vocabulary sets', '#/vocab?tab=match'], ['Numbers, dates and time: ages, doses, clock', '#/numbers'], ['Immersion: watch, listen, read', '#/immersion'], ['Bible in Spanish and English (Biblia)', '#/immersion/bible'], ['Prayers: Padre Nuestro, Ave María (oraciones)', '#/immersion/bible?tab=prayers'], ['Faith in the interview: questions', '#/immersion/bible?tab=ask'], ['Placement test', '#/placement'], ['Progress', '#/progress'], ['Settings', '#/settings'], ["What's New", '#/new'], ['About', '#/about'], ['Dictionary', '#/dict'], ['Interpretation drill', '#/psych/interp'], ['Listening drill', '#/psych/listen'], ['Point board (' + L.point.title + '): patient points to the answer', '#/psych/point'], ['De-escalation checklist', '#/psych/deesc'], ['Discharge assessment', '#/psych/discharge'], ['Discharge practice cases', '#/psych/dcases'], ['End-of-treatment review: outpatient practice cases', '#/psych/eot'], ['Nurse phrases: admission, medicines, safety checks', '#/psych?tab=interview'], ['Admission MSE practice', '#/psych/mcases'], ['Printable handout', '#/psych/handout'], ['Mood episode checker', '#/psych/mood'], ['Substance use screener', '#/psych/sud'], ['Withdrawal and agitation', '#/psych/withdrawal'], ['MSE interviewer sheet', '#/psych/mse-sheet'], ['Practice', '#/practice'], ['Psychiatry cases', '#/psych?tab=cases'], ['Ward tools', '#/psych?tab=tools'], ['Print', '#/psych?tab=print'], ['Lessons', '#/lessons'], ['Reading', '#/reading'], ['Speaking', '#/speak'], ['Case simulations', '#/psych/cases'], ['More', '#/more']]
     .forEach(([t, r]) => push('Page', t, '', '', r));
   App.searchAll = (q, limit) => {
     const nq = norm(q);
