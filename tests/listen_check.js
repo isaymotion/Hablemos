@@ -17,6 +17,10 @@ const num = (f) => { const m = /-(\d+)\.js$/.exec(f); return m ? +m[1] : 0; };
 const byPrefix = (re) => files.filter((f) => re.test(f)).sort((x, y) => num(x) - num(y));
 ['dialogues', 'reading'].forEach((b) => byPrefix(new RegExp('^' + b + '(-\\d+)?\\.js$')).forEach(load));
 if (files.includes('psych-cases.js')) load('psych-cases.js');
+// every case file (0.11.0 one file per patient; 0.17.0 mse/dis/eot keys)
+// base files first (they assign the global), then the per-patient files that append
+['psych-mse-cases.js', 'psych-discharge-cases.js'].filter((f) => files.includes(f)).forEach(load);
+files.filter((f) => /^psych-(cases|mse-cases|discharge-cases|eot-cases)-.+\.js$/.test(f)).forEach(load);
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
 
 /* ---------- Sound pairs ---------- */
@@ -64,6 +68,11 @@ const ids = new Set();
 (ctx.DIALOGUES || []).forEach((d) => d && ids.add(d.id));
 (ctx.READING || []).forEach((r) => r && ids.add(r.id));
 (ctx.PSYCH_CASES || []).forEach((c) => c && ids.add('case-' + c.id));
+// 0.17.0: practice-case interviews (admission MSE, discharge, end of treatment) take 3 to 6 questions
+(ctx.PSYCH_MSE_CASES || []).forEach((c) => c && ids.add('mse-' + c.id));
+(ctx.PSYCH_DISCHARGE_CASES || []).forEach((c) => c && ids.add('dis-' + c.id));
+(ctx.PSYCH_EOT_CASES || []).forEach((c) => c && ids.add('eot-' + c.id));
+const clinKey = (id) => /^(case|mse|dis|eot)-/.test(id);
 let nTexts = 0, nQs = 0;
 const keyFile = new Map();
 const idxCount = [0, 0, 0, 0];
@@ -77,8 +86,9 @@ lqFiles.forEach((f) => {
     const at = f + ' ' + id;
     if (keyFile.has(id)) fail(at + ': key also in ' + keyFile.get(id));
     keyFile.set(id, f);
-    if (!ids.has(id)) fail(at + ': not a dialogue, reading or case-<id> that exists');
-    if (!Array.isArray(qs) || qs.length < 3 || qs.length > 4) return fail(at + ': needs 3 to 4 questions');
+    if (!ids.has(id)) fail(at + ': not a dialogue, reading or case-/mse-/dis-/eot-<id> that exists');
+    const maxQ = clinKey(id) ? 6 : 4;
+    if (!Array.isArray(qs) || qs.length < 3 || qs.length > maxQ) return fail(at + ': needs 3 to ' + maxQ + ' questions');
     nTexts++;
     const qset = new Set();
     qs.forEach((q, k) => {

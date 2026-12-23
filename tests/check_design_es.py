@@ -1,3 +1,4 @@
+# Hablemos copy of the isaymotion-app-design check_design.py (synced 2026-12-23): accepts an es block instead of tl. Delete once the skill accepts es.
 #!/usr/bin/env python3
 """Check an app folder against the isaymotion design contract before delivery.
 
@@ -68,10 +69,21 @@ def main():
         if left:
             fails.append(f"{name}: unfilled placeholders {sorted(left)}")
 
+    if 'id="collapse-btn"' in html and not ("focus-mode" in js and "focus-mode" in css and "sidebar.focus" in strings):
+        fails.append("no full screen view behind the sidebar button (run scripts/add_fullscreen.py)")
+    if 'id="search-btn"' not in html:
+        fails.append("no search button in the phone top bar (components.md section 0)")
+    if 'name="panelTheme"' not in js:
+        fails.append("light/dark/match device is missing from the Aa Display sheet")
+    home = re.search(r"VIEWS\.home = function.*?\n  \};", js, re.S)
+    if home and re.search(r'class="hero[ "]', home.group(0)):
+        fails.append("Home still has a hero banner: use the hub layout (components.md section 0)")
     if not ATTRIB.search(html):
         fails.append("attribution line is not exactly 'App created by Isabella Navarro, MD. Latest version <Month YYYY>. isaymotion@gmail.com'")
     if "viewport-fit=cover" not in html:
         fails.append("viewport meta lacks viewport-fit=cover")
+    if re.search(r'<meta[^>]*content="black-translucent"', html):
+        fails.append("status-bar-style is black-translucent: iOS 26+ blurs the top bar; use content=\"default\"")
     if 'name="theme-color"' not in html:
         fails.append("no theme-color meta")
     if "<!doctype html>" not in html.lower():
@@ -92,6 +104,8 @@ def main():
                 fails.append(f"token {tok} missing from css/app.css")
         if "prefers-reduced-motion" not in css:
             warns.append("no prefers-reduced-motion rule")
+        if "--sat:" in css and re.search(r"env\(safe-area-inset-top", re.sub(r":root\{--sat:.*", "", css)):
+            warns.append("raw env(safe-area-inset-top) in css/app.css; use var(--sat)")
         if "safe-area-inset" not in css:
             fails.append("no safe-area-inset padding (iPhone notch/home bar)")
 
@@ -195,14 +209,14 @@ def browser_pass(root, warns):
                 if errs:
                     fails.append(f"JS errors at {w}px {theme}: {errs[:2]}")
                 if w < 1100:
-                    if pg.locator("#menu-btn").count():
+                    if pg.locator("#menu-btn").count() and pg.is_visible("#menu-btn"):   # hidden once the sidebar docks (MI/Stahl at 1000px+)
                         pg.click("#menu-btn"); pg.wait_for_timeout(300)
                         if not pg.evaluate("document.body.classList.contains('drawer-open')"):
                             fails.append(f"drawer did not open at {w}px")
                         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
                         if pg.evaluate("document.body.classList.contains('drawer-open')"):
                             fails.append("drawer did not close on Escape")
-                if w < 1100 and pg.locator("#menu-btn").count():
+                if w < 1100 and pg.locator("#menu-btn").count() and pg.is_visible("#menu-btn"):
                     pg.evaluate("document.getElementById('menu-btn').click()"); pg.wait_for_timeout(200)
                     has_group = pg.evaluate("Array.from(document.querySelectorAll('.nav-label')).some(function(l){return /other apps|iba pang app/i.test(l.textContent)})")
                     want_group = pg.evaluate("!!window.SHOW_OTHER_APPS")
