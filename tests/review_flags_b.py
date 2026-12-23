@@ -460,3 +460,47 @@ PAIR_FLAGS = [
 #  - "he tomado vs tomé" (3k): no single line contrasts them; the he-tomado lesson lines are flagged instead.
 #  - "lo/la for usted vs le" (3k): only the pronoun table lines "Lo voy a examinar" / "La voy a llamar" (lessons-3.js).
 #  - 3m Readings "the four long sentences": which four was not stated; the four longest sentences were chosen.
+
+
+# Section 3r (0.17.0: psych-phrases-more, six case simulations, three MSE cases, psych-interp-3; tests/flags-0.17.md).
+# review_build.py applies FLAGS_3R and ID_FLAGS_3R only to rows with Status "new", so they cannot light up older material.
+# Not flagged as strings (English-only or no single line): "usted with Kevin throughout" (no specific wording), don-chuy
+# "mood keyed as not assessable" and "Loud volume" (clinical keying, no Spanish).
+FLAGS_3R = [
+    # Sections
+    'a muchas mamás nuevas les llegan pensamientos que asustan', '¿esos pensamientos la molestan o la asustan?',
+    'quiere hacerles daño a usted o al bebé', 'da pecho', 'afectarles a usted y al bebé',
+    'para compensarlo o para no subir de peso', '¿se le ha ido?', 'que le hagan un chequeo médico',
+    'remedio casero para dormir', '¿de dónde las consigue?', 'trate de dejarlo flojo', 'apriete mi mano',
+    'ahora suéltela', 'tiene calentura desde ayer', 'cómo cree que esto le aplica',
+    'necesitamos que se quede en el hospital por ahora', 'que el hospital lo mantenga por un tiempo limitado',
+    'defensor del paciente', '¿a veces la ve o la oye?', '¿pudo despedirse?', 'irse con esa persona',
+    '¿a quién dejó en su país?', 'mantenerse en contacto con su familia', '¿es muy pesado para usted?',
+    'las redadas y la migra', 'situación migratoria ni sus papeles',
+    # Case simulations ("mija" from Doña Chela is in the "té y descanso" line)
+    'con un té y descanso se le pasa', 'los veo como una película', 'ganas de lastimar a sofía',
+    'la decisión la tomamos juntos', 'deja la comida en el plato', 'ya peleamos en la mesa todos los días',
+    'lo que me cuentes es privado', 'sus signos vitales y unos análisis', 'ayudarla a comer con regularidad',
+    'si queda en la posición', 'congelado', 'cuánto orina', 'coágulos', 'un estudio de las ondas',
+    'nadie piensa que usted esté loca', 'han perdido a su pareja', 'piensa en quitarse la vida', 'duelo prolongado',
+    'desgastante', 'aprieta los dientes de coraje', 'una consejera o consejero',
+    'me sube un calor',  # flags file: "calor que me sube" (data wording differs)
+    'me lo estoy inventando', 'regañar menos y animar más', 'no usamos la palabra', 'caminen juntas',
+    'hablar bajito',
+    # Admission MSE cases
+    'es sábado', 'igual fue la medicina', 'más bien me aguanto', 'me desaparece el monedero', '¿un plan de qué',
+    'eso es pecado', 'el dedal', 'pastilla de la memoria', 'jesús me pusieron', 'ahí están, ¿no los ve',
+    'no estoy en la milpa',
+    # Interpretation drill
+    'yeyo', 'como una licuadora', 'me da cosa', 'no puedo con mi alma', 'me di unos palos', 'la piedra',
+    'desparchado', 'dios se acuerde de mí', 'curandera', 'me cogió el mal aire', 'muerto pegado',
+    'me quiero borrar', 'ñáñaras',
+]
+
+# Ids for lines where a string would over-match: Yolanda says "Doctora" (English says doctor); Don Chuy calls the
+# doctor "mija" (flags file: "mija to the doctor").
+ID_FLAGS_3R = {
+    'catatonia:0:line', 'catatonia:3:line', 'catatonia:5:line',
+    'don-chuy:mood:1', 'don-chuy:mood:2', 'don-chuy:perception:2', 'don-chuy:perception:ev:0', 'don-chuy:content:0',
+    'don-chuy:safety:0', 'don-chuy:impulse:1',
+}

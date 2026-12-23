@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every pre-flag string/id of review_flags_b.py matches at least one row of the workbook (same text columns and
 rules as review_build.flagged). Usage: python3 tests/review_flagcheck.py rows.json [lists...]  (default: FLAGS_3O_PSYCH
-FLAGS_3O_LESSONS ID_FLAGS_3O; any of FLAGS_3K FLAGS_3L FLAGS_3M may be named too). Prints the strings that match nothing and
+FLAGS_3O_LESSONS ID_FLAGS_3O; any of FLAGS_3K FLAGS_3L FLAGS_3M may be named too; FLAGS_3R ID_FLAGS_3R). Prints the strings that match nothing and
 the ones that match more than 8 rows."""
 import json
 import os
@@ -21,6 +21,8 @@ for sheet, lst in data.items():
         st, in_first = B.status(sheet, r)
         if in_first:
             continue  # the new lists are applied to rows that were not in the first workbook only
+        if st != 'new' and any(n.endswith('3R') for n in names):
+            continue  # the 3R lists are applied to new rows only (check them in a run of their own)
         rows.append((sheet, ' '.join(str(r.get(k, '')) for k in B.FLAG_COLS).lower(), str(r.get('Where', '')).lower()))
 bad = 0
 for name in names:
