@@ -69,7 +69,7 @@
     [/^\/psych\/dcase\/(?<id>[\w-]+)$/, V.dischargeCase, 'psych'],
     [/^\/placement$/, V.placement, 'placement'],
     [/^\/cloze$/, V.cloze, 'cloze'], [/^\/transform$/, V.transform, 'transform'], [/^\/build$/, V.build, 'build'], [/^\/listen$/, V.listen, 'listen'], [/^\/test$/, V.leveltest, 'test'],
-    [/^\/immersion$/, V.immersion, 'immersion'], [/^\/immersion\/bible$/, V.bible, 'immersion'], [/^\/immersion\/bible\/(?<book>\w+)\/(?<ch>\d+)$/, V.bibleChapter, 'immersion'],
+    [/^\/immersion$/, V.immersion, 'immersion'], [/^\/immersion\/bible$/, V.bible, 'immersion'], [/^\/immersion\/bible\/card$/, V.bibleCard, 'immersion'], [/^\/immersion\/bible\/(?<book>\w+)\/(?<ch>\d+)$/, V.bibleChapter, 'immersion'],
     [/^\/errors$/, V.errors, 'errors'], [/^\/reply$/, V.reply, 'reply'],
     [/^\/vocab$/, V.vocab, 'vocab'], [/^\/pairs$/, V.pairs, 'pairs'], [/^\/numbers$/, V.numbers, 'numbers'],
     [/^\/pictures$/, V.pictures, 'pictures'], [/^\/pictures\/bodymap$/, V.pictureBodymap, 'pictures'], [/^\/pictures\/(?<id>[\w-]+)$/, V.pictures, 'pictures'],

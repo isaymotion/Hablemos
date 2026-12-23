@@ -1444,3 +1444,27 @@ html.focus-mode .home2 { max-width: none; }
 .bb-word .spread { align-items: center; }
 .bb-line { padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .bb-line:last-child { border-bottom: 0; }
+
+/* ---------- 0.19.0 Bible: vosotros helper, questions, prayer card ---------- */
+.bb-vos { text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bb-novos .bb-vos { text-decoration: none; }
+.bb-ust { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.bb-ust > div { flex: 1 1 auto; min-width: 0; }
+.bb-ust p { margin: 2px 0 0; line-height: 1.5; }
+.bb-check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.bb-check input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); }
+.bb-vrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; }
+.bb-vrow > :first-child { grid-column: 1 / -1; }
+.bb-vrow .tl { min-width: 0; overflow-wrap: anywhere; }
+.pc-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
+.pc-card { border: 1px dashed #9a8b80; border-radius: 8px; padding: 14px; break-inside: avoid; page-break-inside: avoid; color: #1d1613; }
+.pc-card h3 { margin: 0 0 6px; font-family: var(--serif, Georgia, serif); color: inherit; }
+.pc-es { margin: 0; font-family: var(--serif, Georgia, serif); font-size: 1.05rem; line-height: 1.5; }
+.pc-en { margin: 10px 0 0; font-size: .85rem; line-height: 1.4; color: #5b4c44; }
+.pc-large .pc-grid { grid-template-columns: minmax(0, 1fr); }
+.pc-large .pc-es { font-size: 1.4rem; line-height: 1.55; }
+@media print {
+  .pc-pocket .pc-grid { grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .pc-pocket .pc-card h3 { font-size: 12pt; } .pc-pocket .pc-es { font-size: 10.5pt; } .pc-pocket .pc-en { font-size: 8pt; }
+  .pc-large .pc-card { border: 0; padding: 4mm 0; } .pc-large .pc-card h3 { font-size: 22pt; } .pc-large .pc-es { font-size: 19pt; } .pc-large .pc-en { font-size: 11pt; }
+}

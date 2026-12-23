@@ -228,5 +228,5 @@
     draw();
   };
 
-  App.picturePrint = { sheet, figure, printWith };
+  App.picturePrint = { sheet, figure, printWith, printNow };
 })();

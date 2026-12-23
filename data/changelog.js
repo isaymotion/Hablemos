@@ -3,6 +3,15 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.19.0', date: '2026-12-23', title: 'Bible: recorded passages, vosotros helper, questions and a prayer card',
+    items: [
+      { type: 'feature', text: 'Recorded voice for all 25 passages (Bible → Passages). Other verses still use the Spanish voice on your device.' },
+      { type: 'feature', text: 'Vosotros helper: words from Spain have a dotted line; tap one to see what Latin American patients say with ustedes. The passages also show the whole verse with ustedes, and there is a short guide with audio.' },
+      { type: 'content', text: 'Three reading questions on each of ten passages, with notes that link the words to the interview (agobiado, soy una carga, quitar el dolor).' },
+      { type: 'feature', text: 'Prayer card: choose the prayers, pocket or large print, with or without English, on Letter or A4 (Bible → Prayers → Print a prayer card).' }
+    ]
+  },
+  {
     version: '0.18.0', date: '2026-12-23', title: 'Immersion, with a Bible in Spanish and English side by side',
     items: [
       { type: 'feature', text: 'Bible (Practice → Bible): 73 books in Catholic order, Spanish with the English side by side, below, or hidden until you tap. Go straight to “Salmo 23” or “Juan 3:16”, listen verse by verse, tap a Spanish word to look it up, star verses. This is a public-domain text, not a Church-approved edition; the page links to the approved Spanish Bible on the Vatican website and the US bishops’ daily readings.' },
