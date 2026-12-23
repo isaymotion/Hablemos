@@ -1,4 +1,4 @@
-/* Listening questions for the case simulations perinatal (Yaneli), eating (Valeria) and catatonia (Héctor). Release 0.15.0.
+/* Listening questions for the case simulations perinatal (Yaneli), eating (Valeria) and catatonia (Héctor). Release 0.17.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.LISTEN_Q = Object.assign(window.LISTEN_Q || {}, { 'case-<case id>': [[question, [4 options], answerIndex, why], ...] })
    Questions, options and explanations are in English. The learner hears the whole conversation first and cannot see the text.

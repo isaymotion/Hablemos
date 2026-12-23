@@ -1,4 +1,4 @@
-/* Listening questions for the 16 existing case simulations (case-* keys of dialogues). Release 0.15.0.
+/* Listening questions for the 16 existing case simulations (case-* keys of dialogues). Release 0.17.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.LISTEN_Q = Object.assign(window.LISTEN_Q || {}, { '<key>': [[question, [4 options], answerIndex 0-3, why], ...] })
    Questions, options and explanations are in English. The learner hears the whole conversation first and cannot see the text.

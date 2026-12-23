@@ -270,7 +270,7 @@
   /* ---------- Dialogues, readings and case simulations ---------- */
   const LQ = () => window.LISTEN_Q || {};
   const has = (id) => Array.isArray(LQ()[id]) && LQ()[id].length > 0;
-  // 0.15.0 (ported from Hanashimashō 0.20.0/0.25.0): conversations built from an admission/first-visit MSE case ('mse-<id>'),
+  // 0.17.0 (ported from Hanashimashō 0.20.0/0.25.0): conversations built from an admission/first-visit MSE case ('mse-<id>'),
   // a discharge case ('dis-<id>') or an end-of-treatment review ('eot-<id>'). Lines as App.caseDialogue:
   // [role 0 = clinician | 1 = patient, es, en, tú variant (null), speaker]. The clinician's line is the usted form (f) of the
   // phrase the form asks; questions with a blank (＿ or ___) and questions without an answer in the case are left out.

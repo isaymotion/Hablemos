@@ -1,4 +1,4 @@
-/* Listening questions for three admission MSE cases: Karla, Doña Carmen and Don Chuy. Release 0.15.0.
+/* Listening questions for three admission MSE cases: Karla, Doña Carmen and Don Chuy. Release 0.17.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.LISTEN_Q = Object.assign(window.LISTEN_Q || {}, { 'mse-<case id>': [[question, [4 options], answerIndex, why], ...] })
    The conversation is built by the app from each case file (the clinician's usted questions and the patient's or family's answers).

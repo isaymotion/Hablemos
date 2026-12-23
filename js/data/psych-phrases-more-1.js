@@ -1,4 +1,4 @@
-/* Phrase sections for Hablemos (0.15.0, set 1): perinatal, eating, sleep, catatonia.
+/* Phrase sections for Hablemos (0.17.0, set 1): perinatal, eating, sleep, catatonia.
    Four sections pushed onto PSYCH_SECTIONS. perinatal and eating: group 'Special populations'. sleep: group 'Interview'. catatonia: group 'Mental Status Exam'.
    Shape: { id, group, title, intro, draft, phrases: [{ en, f, c, n? }] }. f = usted, c = tu.
    Phrase indexes are permanent ids (flashcards, flow refs): append only, never insert or reorder.

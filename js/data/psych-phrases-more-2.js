@@ -1,4 +1,4 @@
-/* Phrase sections for Hablemos (0.15.0), part 2: capacity (18), grief (15), migration (16) = 49 phrases.
+/* Phrase sections for Hablemos (0.17.0), part 2: capacity (18), grief (15), migration (16) = 49 phrases.
    Pushed onto PSYCH_SECTIONS. Shape: { id, group, title, intro, draft, phrases: [{ en, f, c, n? }] }. f = usted, c = tú.
    Phrase indexes are permanent ids: append only, never insert or reorder.
    US context. Laws on capacity and involuntary holds differ by state: notes say to check your state's law and your hospital's policy. No statute numbers.

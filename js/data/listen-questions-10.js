@@ -1,4 +1,4 @@
-/* Listening questions for the case simulations grief, somatic and family-meeting (keys case-<id>). Release 0.15.0.
+/* Listening questions for the case simulations grief, somatic and family-meeting (keys case-<id>). Release 0.17.0.
    Hablemos (Spanish). STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician.
    Shape: window.LISTEN_Q = Object.assign(window.LISTEN_Q || {}, { '<key>': [[question, [4 options], answerIndex, why], ...] })
    Questions, options and explanations are in English. The learner hears each step's line and the best answer without seeing the text.
