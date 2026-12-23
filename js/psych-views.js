@@ -173,7 +173,7 @@
         const fb = el.querySelectorAll('.feedback'); if (fb.length) fb[fb.length - 1].scrollIntoView({ block: 'center' });
       }));
     };
-    el.innerHTML = crumb([['Psychiatry', '#/psych'], ['Cases', '#/psych/cases'], [c.title]]) + '<h1>' + esc(c.title) + '</h1><div class="notice info">' + esc(c.setting) + '</div>' + (c.role === 'nurse' ? '<p class="small" style="margin:8px 0 0"><span class="pill">nurse</span> You are the unit nurse.</p>' : '') + '<div id="cbody" style="margin-top:14px"></div>';
+    el.innerHTML = crumb([['Psychiatry', '#/psych'], ['Cases', '#/psych/cases'], [c.title]]) + '<h1>' + esc(c.title) + '</h1><div class="notice info">' + esc(c.setting) + '</div>' + (App.listenCaseLink ? App.listenCaseLink('case-' + c.id) : '') + (c.role === 'nurse' ? '<p class="small" style="margin:8px 0 0"><span class="pill">nurse</span> You are the unit nurse.</p>' : '') + '<div id="cbody" style="margin-top:14px"></div>';
     draw();
   };
 

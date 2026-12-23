@@ -3,6 +3,16 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.17.0', date: '2026-12-23', title: 'More psychiatry: seven new topics, six new cases, listening on every case',
+    items: [
+      { type: 'content', text: 'Seven new interview sections (118 phrases, with likely replies for the point board and listening drill): pregnancy and after the birth, eating and body image, sleep, catatonia (examining a patient who barely moves or speaks), decision-making capacity and involuntary holds, grief, and migration and family far away. The migration section never asks about immigration status or papers.' },
+      { type: 'content', text: 'Six new case simulations (22 in all): Yaneli, postpartum depression with frightening unwanted thoughts; Valeria, 16, restrictive eating, with her mother; Héctor in the emergency department with catatonia; Doña Socorro, grief four months after her husband died; Don Fermín, body pains and nervios, Spanish as his second language; and a family meeting for Kevin, who stopped his monthly injection.' },
+      { type: 'content', text: 'Three more admission MSE practice cases (12 in all): Karla on admission, Doña Carmen on admission, and Don Chuy on the medical floor.' },
+      { type: 'content', text: 'Interpretation drill: 36 more lines (100 in all) from the Caribbean, Central America and South America.' },
+      { type: 'feature', text: 'Listening questions on every case: all 22 case simulations, the 12 admission MSE cases, the 9 discharge cases and the 4 end-of-treatment reviews (Practice → Listening practice → Dialogues and readings, or the button at the top of each case).' }
+    ]
+  },
+  {
     version: '0.16.0',
     date: '2026-12-23',
     title: 'Cleaner top bar and Home',

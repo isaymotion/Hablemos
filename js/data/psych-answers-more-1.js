@@ -1,0 +1,63 @@
+/* Likely patient and family replies for perinatal, eating, sleep and catatonia (point board and listening drill). 10 to 12 per section.
+   Merged into PSYCH_ANSWERS.sections. item = [es, en, clinicalNote?]
+   Spoken Spanish, US / Mexican register, gender-marked for the speaker. No medicine names, no doses, no method detail, no weights.
+   STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician. */
+window.PSYCH_ANSWERS = window.PSYCH_ANSWERS || { common: [], sections: {} };
+(function (S, add) { Object.keys(add).forEach((k) => (S[k] = (S[k] || []).concat(add[k]))); })(window.PSYCH_ANSWERS.sections, {
+  perinatal: [
+    [`Estoy muy triste desde que nació el bebé y no sé por qué.`, `I've been very sad since the baby was born and I don't know why.`, `Postpartum depression is common and treatable. Ask about sleep, bonding, safety and thoughts of self-harm.`],
+    [`No puedo dormir, ni cuando el bebé duerme.`, `I can't sleep, not even when the baby is asleep.`, `Not sleeping even when the baby sleeps points past normal tiredness. Ask about energy, mood and racing thoughts.`],
+    [`Siento que no lo quiero como debería. Soy una mala madre.`, `I feel I don't love him the way I should. I'm a bad mother.`, `Do not judge. Say that many mothers feel this and that it is a symptom that can improve. Ask about safety.`],
+    [`Me llegan pensamientos horribles de que le pasa algo al bebé. Me da mucho miedo.`, `Horrible thoughts come to me that something happens to the baby. It scares me a lot.`, `Likely unwanted, intrusive thoughts. Normalize, then ask directly about intent and about the baby's safety. Tell the doctor.`],
+    [`Nunca le haría daño, pero me asusta pensar esas cosas.`, `I would never hurt him, but it scares me to think these things.`, `Distress and clear refusal fit intrusive thoughts. Ask about avoiding the baby, and report to the doctor.`],
+    [`A veces siento que el bebé estaría mejor sin mí.`, `Sometimes I feel the baby would be better off without me.`, `URGENT. Ask about suicide thoughts and plan. Do not leave her alone. Tell the doctor at once.`],
+    [`Oigo una voz que me dice que el bebé no es mío.`, `I hear a voice telling me the baby is not mine.`, `URGENT. Possible postpartum psychosis. Stay with her, keep the baby with a safe adult, call the doctor now.`],
+    [`No he dormido en tres días y no me siento cansada. Siento que el bebé es especial.`, `I haven't slept in three days and I don't feel tired. I feel the baby is special.`, `URGENT. Almost no sleep with high energy and unusual beliefs can be mania or psychosis after birth. Tell the doctor.`],
+    [`Le estoy dando pecho. ¿Puedo tomar medicina?`, `I'm breastfeeding. Can I take medicine?`, `Do not name medicines or say what is safe. Say the doctor will go over benefits and risks with her.`],
+    [`Mi suegra dice que en la cuarentena no debo salir de la casa.`, `My mother-in-law says I must not leave the house during the forty days.`, `Respect the custom. Ask how she feels, whether she is alone, and how she can still reach her appointments.`],
+    [`Mi esposo trabaja todo el día y mi mamá está en México.`, `My husband works all day and my mother is in Mexico.`, `Little support raises risk. Ask who can help and about safety at home.`],
+    [`Tengo miedo de que me quiten al bebé si digo lo que pienso.`, `I'm afraid they'll take my baby if I say what I think.`, `A common fear. Explain that the goal is to help her and the baby. Be honest about what you must report, and follow your clinic's policy.`],
+  ],
+  eating: [
+    [`Como normal, nomás que a veces me salto el desayuno.`, `I eat normally, I just skip breakfast sometimes.`, `Ask why and how often. Skipping can be habit, money or restriction.`],
+    [`Me miro en el espejo y me siento gorda.`, `I look in the mirror and I feel fat.`, `Masculine: "gordo". Body-image distress. Do not argue and do not reassure about the body. Ask how often and what it leads her to do.`],
+    [`Me da mucho miedo subir de peso.`, `I'm very afraid of gaining weight.`, `Intense fear is a key symptom. Ask what the patient does because of it, in general words.`],
+    [`No tengo hambre, nunca.`, `I'm not hungry, ever.`, `Ask about mood, stress, stomach problems and fear of eating. Report ongoing poor intake.`],
+    [`A veces como muchísimo y no me puedo parar. Después me da mucha vergüenza.`, `Sometimes I eat a huge amount and can't stop. Afterwards I feel so ashamed.`, `Loss of control with shame fits binge eating. Thank her for telling you. Ask how often and about mood.`],
+    [`Después trato de compensarlo.`, `Afterwards I try to make up for it.`, `Ask only how often and how it affects her health. Do not ask for method detail. Tell the doctor.`],
+    [`Hago ejercicio todos los días, aunque esté enferma.`, `I exercise every day, even when I'm sick.`, `Masculine: "enfermo". Feeling forced to exercise is the concern. Ask how she feels if she misses a day.`],
+    [`Me mareo cuando me levanto y una vez me desmayé.`, `I get dizzy when I stand up and once I fainted.`, `Tell the doctor the same day. Ask when she fainted, and about chest pain or a racing heart.`],
+    [`Hace meses que no me baja la regla.`, `I haven't had my period for months.`, `A physical warning sign. Ask in private and tell the doctor. Medical review is needed.`],
+    [`Mi mamá dice que estoy muy delgada, pero yo no lo veo así.`, `My mom says I'm too thin, but I don't see it that way.`, `Masculine: "delgado". Not seeing the problem is common. Do not argue. Ask what worries her mother.`],
+    [`Estoy bien, no necesito ayuda.`, `I'm fine, I don't need help.`, `Denial and ambivalence are common. Stay curious, give the medical check as routine, and invite her to come back.`],
+    [`No quiero que me pesen.`, `I don't want to be weighed.`, `Common fear. Explain who sees the number and why it is needed. Follow your clinic's practice. Do not say the number out loud unless the doctor says so.`],
+  ],
+  sleep: [
+    [`Me cuesta mucho quedarme dormido.`, `It's very hard for me to fall asleep.`, `Ask about worries, caffeine, screens and schedule.`],
+    [`Me despierto a las tres o cuatro de la mañana y ya no me puedo volver a dormir.`, `I wake at three or four in the morning and can't go back to sleep.`, `Early waking suggests depression. Ask about mood and thoughts of death.`],
+    [`Duermo de día porque trabajo de noche.`, `I sleep in the day because I work at night.`, `Shift work can explain it. Ask about the schedule on days off, and daytime sleepiness.`],
+    [`Tomo café todo el día y a veces una bebida de esas energéticas.`, `I drink coffee all day and sometimes one of those energy drinks.`, `Ask what time the last one is and whether the patient uses them to stay awake at work.`],
+    [`Me tomo unas copitas para poder dormir.`, `I have a few drinks to help me sleep.`, `Ask without judgment about how often. Use the alcohol questions next.`],
+    [`Tomo una pastilla que me dio una amiga para dormir.`, `I take a pill a friend gave me for sleep.`, `Not prescribed. Ask the patient to bring it or send a photo. Tell the doctor.`],
+    [`Mi esposa dice que ronco muy fuerte y que a veces dejo de respirar.`, `My wife says I snore very loudly and that I sometimes stop breathing.`, `Possible sleep apnea. Needs medical referral. Ask about daytime sleepiness.`],
+    [`Tengo pesadillas casi todas las noches.`, `I have nightmares almost every night.`, `Ask what they are about. If linked to a frightening event, go to the trauma section.`],
+    [`Me quedo con el celular hasta muy tarde.`, `I stay on my phone until very late.`, `Ask about the hour and what the patient does on it. Often it is also worry.`],
+    [`Estoy cansado todo el día. Una vez casi me quedo dormido manejando.`, `I'm tired all day. Once I almost fell asleep driving.`, `Safety. Advise no driving when sleepy and tell the doctor.`],
+    [`Apenas me acuesto, me llega la cabeza llena de preocupaciones.`, `As soon as I lie down my head fills with worries.`, `Points to anxiety. Ask what the worries are about and whether they last all day.`],
+    [`Casi no duermo, pero no me siento cansado. Tengo mucha energía.`, `I hardly sleep, but I don't feel tired. I have lots of energy.`, `Reduced need for sleep may mean mania. Go to the mania questions and tell the doctor.`],
+  ],
+  catatonia: [
+    [`(No contesta. Sigue mirando al frente.)`, `(Does not answer. Keeps staring ahead.)`, `Note the stare, blinking and posture. Keep your voice calm and explain each step.`],
+    [`(Aprieta la mano un poco y luego la suelta.)`, `(Squeezes the hand a little and then lets go.)`, `Note how the patient responds and whether the grip is released on command.`],
+    [`(Dice solo su nombre, en voz muy baja.)`, `(Says only his name, in a very low voice.)`, `Note the amount of speech. Ask one more simple question and wait.`],
+    [`¿Puede decirme su nombre? ¿Puede decirme su nombre?`, `Can you tell me your name? Can you tell me your name?`, `Repeating your words is echolalia. Report it to the doctor.`],
+    [`(Mantiene el brazo en el aire hasta que usted lo baja.)`, `(Holds the arm in the air until you lower it.)`, `Report to the doctor in English what you saw. Note how long.`],
+    [`Hace tres días que no habla y casi no se mueve.`, `For three days now he hasn't spoken and hardly moves.`, `Family. Ask how it began and what happened before.`],
+    [`No ha comido ni tomado agua desde ayer.`, `He hasn't eaten or had water since yesterday.`, `URGENT. Tell the doctor at once. Poor intake raises medical risk.`],
+    [`Se quedó parado en el mismo lugar por horas.`, `He stood in the same place for hours.`, `Ask how long, and if he has been agitated before.`],
+    [`Le pasó algo parecido hace dos años y estuvo en el hospital.`, `Something similar happened to him two years ago and he was in the hospital.`, `Earlier episode. Ask what helped and which hospital, and ask permission to request records.`],
+    [`Le cambiaron una medicina la semana pasada.`, `They changed one of his medicines last week.`, `Ask which medicine and when. Ask the family to bring the bottles. Tell the doctor.`],
+    [`Dejó de tomar sus pastillas hace dos semanas.`, `He stopped taking his pills two weeks ago.`, `Ask why he stopped and how he was before and after. Tell the doctor.`],
+    [`Tiene calentura desde ayer.`, `He has had a fever since yesterday.`, `"Calentura" means fever in Mexican Spanish. Fever with stiffness is an emergency. Tell the doctor at once.`],
+  ],
+});

@@ -270,6 +270,41 @@
   /* ---------- Dialogues, readings and case simulations ---------- */
   const LQ = () => window.LISTEN_Q || {};
   const has = (id) => Array.isArray(LQ()[id]) && LQ()[id].length > 0;
+  // 0.17.0 (ported from Hanashimashō 0.20.0/0.25.0): conversations built from an admission/first-visit MSE case ('mse-<id>'),
+  // a discharge case ('dis-<id>') or an end-of-treatment review ('eot-<id>'). Lines as App.caseDialogue:
+  // [role 0 = clinician | 1 = patient, es, en, tú variant (null), speaker]. The clinician's line is the usted form (f) of the
+  // phrase the form asks; questions with a blank (＿ or ___) and questions without an answer in the case are left out.
+  const phraseOf = (r) => { const [sid, i] = String(r || '').split(':'); const sec = (window.PSYCH_SECTIONS || []).find((x) => x.id === sid); return sec && sec.phrases[+i]; };
+  const askable = (p) => p && p.f && !/＿|___/.test(p.f);
+  const ansList = (ans) => Object.keys(ans || {}).map(Number).filter((k) => !isNaN(k)).sort((a, b) => a - b).map((k) => [k, ans[k]]).filter(([, a]) => a && a[0]);
+  // The patient's name: c.speaker; else the chief complaint's speaker when it is the patient (no "(mother)");
+  // else the first name of an MSE case title such as "Mateo on admission" / "Tomás at his first visit".
+  const patientName = (c) => {
+    if (!c) return '';
+    const w = c.cc && c.cc.ans && c.cc.ans[2], t = /^(\S+) (?:on|at|in) /.exec(c.title || '');
+    return c.speaker || (w && !/\(/.test(w) ? w : '') || (c.domains && t ? t[1] : '');
+  };
+  const qaLines = (lines, refs, ans, who) => ansList(ans).forEach(([qi, a]) => {
+    const p = phraseOf(refs[qi]); if (!askable(p)) return;
+    lines.push([0, p.f, p.en || '', null, 'Clinician']);
+    lines.push([1, a[0], a[1] || '', null, a[2] || who]);
+  });
+  App.mseDialogue = (c) => {
+    const who = patientName(c) || 'Patient', lines = [];
+    if (c.cc) { const p = phraseOf(c.cc.ask); if (askable(p) && c.cc.ans) { lines.push([0, p.f, p.en || '', null, 'Clinician']); lines.push([1, c.cc.ans[0], c.cc.ans[1] || '', null, c.cc.ans[2] || who]); } }
+    ((window.PSYCH_ADMIT_MSE || {}).domains || []).forEach((d) => { const cd = (c.domains || {})[d.id]; if (cd) qaLines(lines, d.ask || d.refs || [], cd.ans, who); });
+    return { id: 'mse-' + c.id, level: c.level, title: c.title, roles: ['Clinician', who], you: 0, lines, setting: c.setting };
+  };
+  const formDialogue = (form, prefix) => (c) => {
+    const m = (window.PSYCH_MSE_CASES || []).find((x) => x.id === c.id);   // the same patient's MSE case names the speaker
+    const who = c.speaker || patientName(m) || 'Patient', lines = [];
+    ((window[form] || {}).fields || []).forEach((f) => { const cf = (c.fields || {})[f.id]; if (cf && f.kind !== 'sign') qaLines(lines, f.refs || f.ask || [], cf.ans, who); });
+    return { id: prefix + c.id, level: c.level, title: c.title, roles: ['Clinician', who], you: 0, lines, setting: c.setting };
+  };
+  App.dischargeDialogue = formDialogue('PSYCH_DISCHARGE', 'dis-');
+  App.eotDialogue = formDialogue('PSYCH_EOT', 'eot-');
+  // A link from a practice case page to its listening questions, or '' when the case has none.
+  App.listenCaseLink = (key) => (has(key) ? '<div class="row lp-caselink"><a class="btn sm" href="#/listen?tab=story&id=' + encodeURIComponent(key) + '">' + icons.sound + ' Listening questions on this interview</a></div>' : '');
   const storyItems = () => {
     const out = [];
     (window.DIALOGUES || []).forEach((d) => { if (d && has(d.id)) out.push({ kind: 'd', id: d.id, level: d.level, title: d.title, sub: '', obj: d }); });
@@ -280,21 +315,28 @@
       let obj = null; try { obj = App.caseDialogue(c); } catch (e) { obj = null; }
       if (obj) out.push({ kind: 'c', id, caseId: c.id, level: c.level, title: c.title, sub: c.setting || '', nurse: c.role === 'nurse', obj });
     });
+    [['m', 'mse-', 'PSYCH_MSE_CASES', App.mseDialogue], ['x', 'dis-', 'PSYCH_DISCHARGE_CASES', App.dischargeDialogue], ['e', 'eot-', 'PSYCH_EOT_CASES', App.eotDialogue]].forEach(([kind, pre, glob, fn]) =>
+      (window[glob] || []).forEach((c) => {
+        const id = pre + c.id; if (!has(id)) return;
+        let obj = null; try { obj = fn(c); } catch (e) { obj = null; }
+        if (obj && obj.lines.length) out.push({ kind, id, caseId: c.id, level: c.level, title: c.title, sub: c.dx || '', obj });
+      }));
     return out;
   };
   App.listenStoryIds = () => storyItems().map((x) => x.id);   // for the Progress page
   App.listenKeys = () => ['hear:words:everyday', 'hear:words:clinical'].concat(LEVELS.map((l) => 'hear:sentences:' + l), ['dict:words:everyday', 'dict:words:clinical'], LEVELS.map((l) => 'dict:sentences:' + l),
     ['pairs:all'], ((SP().guide || []).map((g) => 'pairs:' + g[0])), App.listenStoryIds().map((id) => 'story:' + id));
-  const KIND = { d: 'Dialogue', r: 'Reading', c: 'Case simulation' };
+  const KIND = { d: 'Dialogue', r: 'Reading', c: 'Case simulation', m: 'MSE case', x: 'Discharge case', e: 'End-of-treatment review' };
+  const CLIN = { c: 1, m: 1, x: 1, e: 1 };
   const drawStoryList = (box) => {
     const items = storyItems();
     if (!items.length) { box.innerHTML = '<div class="notice">The listening questions are not written yet.</div>'; return; }
     const tile = (x) => {
       const b = bestOf('story:' + x.id);
-      return '<a class="tile" href="#/listen?tab=story&id=' + encodeURIComponent(x.id) + '"><div class="row lp-pills"><span class="pill lv">' + esc(x.level) + '</span><span class="pill">' + KIND[x.kind] + '</span>' + (x.kind === 'c' ? '<span class="pill warn">clinical</span>' + (x.nurse ? '<span class="pill">nurse</span>' : '') : '') + (b != null ? '<span class="pill good">' + b + '%</span>' : '') + '</div>' +
+      return '<a class="tile" href="#/listen?tab=story&id=' + encodeURIComponent(x.id) + '"><div class="row lp-pills"><span class="pill lv">' + esc(x.level) + '</span><span class="pill">' + KIND[x.kind] + '</span>' + (CLIN[x.kind] ? '<span class="pill warn">clinical</span>' + (x.nurse ? '<span class="pill">nurse</span>' : '') : '') + (b != null ? '<span class="pill good">' + b + '%</span>' : '') + '</div>' +
         '<h3 style="margin-top:6px"' + (x.kind === 'r' ? ' class="tl"' : '') + '>' + esc(x.title) + '</h3><p>' + (x.sub ? esc(x.sub) + ' · ' : '') + LQ()[x.id].length + ' questions</p></a>';
     };
-    const order = { d: 0, r: 1, c: 2 };
+    const order = { d: 0, r: 1, c: 2, m: 3, x: 4, e: 5 };
     const lvs = LEVELS.concat([...new Set(items.map((x) => x.level))].filter((l) => !LEVELS.includes(l)));
     box.innerHTML = lvs.map((lv) => {
       const g = items.filter((x) => x.level === lv).sort((a, b) => order[a.kind] - order[b.kind]);
@@ -309,7 +351,7 @@
     const lines = dl
       ? x.obj.lines.map((l) => ({ who: l[4] || (x.obj.roles || [])[l[0]] || '', es: reg === 'c' && l[3] ? l[3] : l[1], en: l[2] || '', me: l[0] === x.obj.you }))
       : (x.obj.tl || []).map((t, k) => ({ who: '', es: t, en: (x.obj.en || [])[k] || '' }));
-    const back = x.kind === 'c' ? ['#/psych/case/' + x.caseId, 'Open the case'] : x.kind === 'd' ? ['#/speak/' + x.id, 'Open the dialogue'] : ['#/reading/' + x.id, 'Open the reading'];
+    const back = x.kind === 'c' ? ['#/psych/case/' + x.caseId, 'Open the case'] : x.kind === 'm' ? ['#/psych/mcase/' + x.caseId, 'Open the MSE case'] : x.kind === 'x' ? ['#/psych/dcase/' + x.caseId, 'Open the discharge case'] : x.kind === 'e' ? ['#/psych/ecase/' + x.caseId, 'Open the review'] : x.kind === 'd' ? ['#/speak/' + x.id, 'Open the dialogue'] : ['#/reading/' + x.id, 'Open the reading'];
     let shown = false;
     box.innerHTML = '<div class="row"><span class="pill lv">' + esc(x.level) + '</span><span class="muted small">' + (x.kind === 'c' ? 'Case simulation' + (x.nurse ? ' · you are the ward nurse' : '') : KIND[x.kind]) + '</span></div>' +
       '<h2 style="margin-top:6px"' + (x.kind === 'r' ? ' class="tl"' : '') + '>' + esc(x.title) + '</h2>' + (x.sub ? '<p class="muted">' + esc(x.sub) + '</p>' : '') +
