@@ -139,6 +139,12 @@
       (nur.length ? groups.map(([t, list]) => '<h2 style="margin-top:16px">' + t + '</h2><div class="grid">' + list.map(caseTile).join('') + '</div>').join('') : '<div class="grid">' + PSYCH_CASES.map(caseTile).join('') + '</div>');
   };
 
+  /* 0.20.0: the same patient's other practice cases (same id): exam, discharge, end-of-treatment review. */
+  const laterCard = (c) => {
+    const L = [['PSYCH_MSE_CASES', '#/psych/mcase/', 'Mental status exam'], ['PSYCH_DISCHARGE_CASES', '#/psych/dcase/', 'Discharge'], ['PSYCH_EOT_CASES', '#/psych/ecase/', 'End-of-treatment review']]
+      .map(([g, href, label]) => { const x = (window[g] || []).find((k) => k.id === c.id); return x ? '<a class="btn" href="' + href + c.id + '">' + label + '</a>' : ''; }).join('');
+    return L ? '<div class="card stack" id="laterCard" style="margin-top:12px"><h3 style="margin:0">Follow this patient</h3><p class="small muted" style="margin:0">Practice documenting the same patient at another visit.</p><div class="row">' + L + '</div></div>' : '';
+  };
   V.psychCase = (el, p) => {
     const c = PSYCH_CASES.find((x) => x.id === p.id);
     if (!c) { el.innerHTML = '<p>Case not found.</p>'; return; }
@@ -155,7 +161,7 @@
         body.innerHTML = '<div class="dlg">' + hist + '</div><div class="card stack" style="margin-top:16px"><div class="spread"><h2 style="margin:0">Case complete</h2><span class="pill ' + (pct >= 80 ? 'good' : pct >= 50 ? 'warn' : 'bad') + '">' + pct + '%</span></div>' +
           '<h3 style="margin:0">Key findings</h3><ul style="margin:0">' + c.summary.findings.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
           '<h3 style="margin:0">Mental status exam</h3><p style="margin:0">' + esc(c.summary.mse) + '</p>' +
-          '<div class="row"><button class="btn primary" id="again">Run the case again</button><a class="btn" href="#/speak/case-' + c.id + '">Practice speaking it</a><a class="btn" href="#/psych/cases">Other cases</a></div></div>';
+          '<div class="row"><button class="btn primary" id="again">Run the case again</button><a class="btn" href="#/speak/case-' + c.id + '">Practice speaking it</a><a class="btn" href="#/psych/cases">Other cases</a></div></div>' + laterCard(c);
         body.querySelector('#again').onclick = () => { i = 0; pts = 0; log.length = 0; draw(); };
         return;
       }

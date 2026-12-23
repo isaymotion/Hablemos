@@ -3,6 +3,15 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.20.0', date: '2026-12-23', title: 'Six patients come back: discharge and end-of-treatment cases',
+    items: [
+      { type: 'content', text: 'Four end-of-treatment reviews: Yaneli (depression after birth), Valeria (eating disorder, where treatment continues), Doña Socorro (grief) and Don Fermín (long-lasting pain). Practice → End-of-treatment review.' },
+      { type: 'content', text: 'Two discharge cases: Héctor (catatonia) and Kevin (schizophrenia, after the family meeting). Practice → Discharge practice. Each new case has five listening questions.' },
+      { type: 'feature', text: 'When you finish a case simulation, a “Follow this patient” card opens the same patient’s other visits: the mental status exam, the discharge or the end-of-treatment review. Those pages link back to the first interview.' },
+      { type: 'feature', text: 'Admission MSE: a new “Unable to assess mood” choice for patients who cannot tell you how they feel. Don Chuy’s delirium case uses it.' }
+    ]
+  },
+  {
     version: '0.19.0', date: '2026-12-23', title: 'Bible: recorded passages, vosotros helper, questions and a prayer card',
     items: [
       { type: 'feature', text: 'Recorded voice for all 25 passages (Bible → Passages). Other verses still use the Spanish voice on your device.' },

@@ -22,8 +22,8 @@
     chartSub: 'admission and hospital course', textHint: 'Add details, e.g., dose or what the patient said',
     compareTitle: 'Your discharge vs the model',
     decision: { key: 'discharge', ask: 'From what you found, should the patient go home today?', yes: 'Discharge today', no: 'Defer discharge', yesSaid: 'discharge today', noSaid: 'defer discharge' },
-    links: (C) => ((window.PSYCH_MSE_CASES || []).some((m) => m.id === C.id) ? '<a class="btn" href="#/psych/mcase/' + C.id + '">Admission MSE of this patient</a>' : '') + '<a class="btn" href="#/psych/discharge">Real discharge assessment</a>',
-    extra: () => '', speaker: () => 'Patient', listen: 'dis-'   // 0.25.0: listening questions key prefix (LISTEN_Q)
+    links: (C) => ((window.PSYCH_MSE_CASES || []).some((m) => m.id === C.id) ? '<a class="btn" href="#/psych/mcase/' + C.id + '">Admission MSE of this patient</a>' : '') + '<a class="btn" href="#/psych/discharge">Real discharge assessment</a>' + App.firstCaseBtn(C.id),
+    extra: () => '', speaker: (C) => C.speaker || 'Patient', listen: 'dis-'   // 0.25.0: listening questions key prefix (LISTEN_Q)
   };
 
   // Grade a set of picks against a case field. need: strings or arrays ("any one of").
@@ -43,6 +43,8 @@
     return { hit, miss, wrong, extra, score };
   };
   App.dischargeGrade = grade;
+  // 0.20.0: back to the same patient's case simulation (the first visit), when there is one with this id.
+  App.firstCaseBtn = (id) => ((window.PSYCH_CASES || []).some((x) => x.id === id) ? '<a class="btn" href="#/psych/case/' + id + '">First interview with this patient</a>' : '');
 
   App.formCases = (el, X) => {
     const CASES = X.cases();

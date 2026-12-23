@@ -102,9 +102,9 @@ window.PSYCH_MSE_CASES = (window.PSYCH_MSE_CASES || []).concat([
         "1": ["¿Qué semanas? Ya vamos a cosechar, mija.", "Which weeks? We're about to harvest, mija."],
         "2": ["No sé, mija. Pregúntele a mi compadre.", "I don't know, mija. Ask my compadre."]
       },
-      "need": ["Labile affect"],
-      "ok": ["Anxious mood"],
+      "need": ["Unable to assess mood", "Labile affect"],
       "wrong": {
+        "Anxious mood": "He looks frightened when he points at the window, but that is affect. He cannot tell you how he has been feeling, so do not name a mood for him.",
         "Euthymic mood": "He cannot say how he feels, and his feelings change within minutes.",
         "Sad mood": "Nothing in his words or face shows sadness. Depression cannot be judged until the delirium clears.",
         "Euphoric mood": "He is cheerful for a moment about his compadre, but it does not last.",
@@ -116,7 +116,7 @@ window.PSYCH_MSE_CASES = (window.PSYCH_MSE_CASES || []).concat([
         "Incongruent affect": "His feelings fit what he thinks he sees, even if it is not there."
       },
       "doc": "Mood not reliably assessable (answers about waiting for his compadre and the harvest; cannot rate it). Affect labile: cheerful, frightened and annoyed within minutes; fits what he thinks he sees",
-      "why": "The form has no \"unable to assess\" pick, so choose the finding you can observe, which is the labile affect, and write in the note that mood could not be assessed because of the delirium. Do not diagnose depression or anxiety now. Ask again once he is clear. His answers about the compadre and the harvest are the same confusion you will see in the next domains."
+      "why": "Mood is what the patient reports, and he cannot report it today. Pick \"Unable to assess mood\", record the affect you can observe, which is labile, and write the reason in the note: delirium. Do not diagnose depression or anxiety now. Ask again once he is clear. His answers about the compadre and the harvest are the same confusion you will see in the next domains."
     },
     "speech": {
       "obs": "Spontaneous, but the sentences break off and restart. His voice rises when he points at the window and drops when he talks about the milpa. Words are clear. Short, fragmented phrases, mildly disorganized.",

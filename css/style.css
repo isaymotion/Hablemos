@@ -1468,3 +1468,6 @@ html.focus-mode .home2 { max-width: none; }
   .pc-pocket .pc-card h3 { font-size: 12pt; } .pc-pocket .pc-es { font-size: 10.5pt; } .pc-pocket .pc-en { font-size: 8pt; }
   .pc-large .pc-card { border: 0; padding: 4mm 0; } .pc-large .pc-card h3 { font-size: 22pt; } .pc-large .pc-es { font-size: 19pt; } .pc-large .pc-en { font-size: 11pt; }
 }
+
+/* ---------- 0.20.0: space around the listening link on case pages ---------- */
+.lp-caselink { margin: 12px 0; }
