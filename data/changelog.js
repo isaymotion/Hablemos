@@ -3,6 +3,16 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '0.18.0', date: '2026-12-23', title: 'Immersion, with a Bible in Spanish and English side by side',
+    items: [
+      { type: 'feature', text: 'Bible (Practice → Bible): 73 books in Catholic order, Spanish with the English side by side, below, or hidden until you tap. Go straight to “Salmo 23” or “Juan 3:16”, listen verse by verse, tap a Spanish word to look it up, star verses. This is a public-domain text, not a Church-approved edition; the page links to the approved Spanish Bible on the Vatican website and the US bishops’ daily readings.' },
+      { type: 'content', text: 'Passages patients often name, by theme (fear, illness, grief, guilt, hope, family, spiritual struggle), seven common prayers line by line, and eight questions for when faith comes up in the interview.' },
+      { type: 'feature', text: 'Immersion (Practice → Immersion): podcasts, health pages and faith reading in Spanish by level, a listening log, a look-up box and a captions guide. These links open other sites and need internet.' },
+      { type: 'update', text: 'Saved flashcards now stay with their word when the dictionary grows. Nothing you saved has moved.' },
+      { type: 'content', text: 'Dictionary: 14 new words, the first under Ñ and more words about faith.' }
+    ]
+  },
+  {
     version: '0.17.0', date: '2026-12-23', title: 'More psychiatry: seven new topics, six new cases, listening on every case',
     items: [
       { type: 'content', text: 'Seven new interview sections (118 phrases, with likely replies for the point board and listening drill): pregnancy and after the birth, eating and body image, sleep, catatonia (examining a patient who barely moves or speaks), decision-making capacity and involuntary holds, grief, and migration and family far away. The migration section never asks about immigration status or papers.' },
