@@ -1,11 +1,11 @@
-# Hablemos — handoff (live = **0.18.0**; **0.19.0 parked on `wip-0.19.0`**, waiting for her "ship it": section 3u. Still open: 7b, the choice of Bible text, the next clinical build proposed at the end of 3t)
+# Hablemos — handoff (live = **0.19.0**; **0.20.0 parked on `wip-0.20.0`**, waiting for her "ship it": section 3v. Still open: 7b, a corrected review workbook)
 
 Start here. Usap Tayo's own handoff (`claude/handoff.md`, also `HANDOFF.md` on the Tagalog repo's dev-tools branch) holds the shared engine documentation (section 3 data formats, section 8 pitfalls); this doc holds what differs in Hablemos.
 
 ## 1. Project
 - **What:** Hablemos ("let's talk"), the Spanish/English sister of Usap Tayo: for English-speaking clinicians interviewing Spanish-speaking psychiatry patients. Same engine, Spanish content.
 - **Repo:** github.com/isaymotion/Hablemos (remote also answers to `isaymotion/hablemos`). `main` = the app; `dev-tools` = tests. GitHub Pages is enabled (a pages-build-deployment run follows every push); live: https://isaymotion.github.io/Hablemos/ (not reachable from the session's network; check it on a phone).
-- **Version:** live = **0.17.0** (main `f428ae0`, 2026-12-23; audio commit `dd5cac2`, 14,418 of 14,418). Cache `hablemos-0.17.0`. Earlier: 0.16.0 `705e2eb` (her top bar), 0.15.0 `73955f5` (her Offline copy panel), 0.14.1 `31db15b`, 0.14.0 `1c220ce` (her colour themes). Stale branches she can delete on GitHub: `wip-0.17.0`, `wip-0.15.0`, `wip-0.14.1`, `release-0.11.0`, `release-0.12.0`, `wip-0.7.0` … `wip-0.13.0` (the session proxy refuses ref deletes).
+- **Version:** live = **0.19.0** (main `dba3eda`, 2026-12-23; audio commit `3e4631d`, 14,582 of 14,582). Cache `hablemos-0.19.0`. Earlier: 0.18.0 `e859bd8`, 0.17.0 `f428ae0`, 0.16.0 `705e2eb` (her top bar), 0.15.0 `73955f5` (her Offline copy panel), 0.14.1 `31db15b`, 0.14.0 `1c220ce` (her colour themes). Stale branches she can delete on GitHub: `wip-0.17.0`, `wip-0.15.0`, `wip-0.14.1`, `release-0.11.0`, `release-0.12.0`, `wip-0.7.0` … `wip-0.13.0` (the session proxy refuses ref deletes).
 - **Design:** terracotta palette (`palette.py 25`), `--night #6E3E1C` / dark `#20150E`; accents are the flag's red (`--accent` light `#AA151B`, `--navy #8E1C21` keeps its engine name) and gold (`--gold #F1BF00`, dark accent `#E3B53F`). Icon = her flag-and-brain image (`icons/`, standard names incl. `icon-maskable-192/512.png`).
 - Everything in section 2 of the Usap Tayo handoff (`claude/handoff.md`) applies: fixed rules, commit authorship, append-only phrase indexes, no patient data, subagents for simple work, UI copy style.
 
@@ -504,6 +504,28 @@ She said "Let 0.18 go live. Improve the Bible section with your 4 ideas" and ask
 
 **To release 0.19.0** (after her "ship it"): the steps in 3t with `wip-0.19.0`; audio/last-run.json 14582.
 **Next (0.20.0):** the clinical build proposed at the end of 3t.
+
+## 3v. 2026-12-23 (fourth session): 0.19.0 RELEASED; 0.20.0 (clinical build) BUILT and parked on `wip-0.20.0`
+She said "Make 0.19 go live please. Torres Amat can be discarded, it's too old fashioned". **Bible text decided: keep the current one (`spa-spablm` + `eng-engwebu`). Do not raise Torres Amat / Douay-Rheims again.** No corrected workbook attached (7b skipped).
+- **0.19.0 live:** squash `dba3eda` (no diff to the tested branch), audio 113 clips in 19 s (14,582 / 14,582), commit `3e4631d`.
+- **0.20.0** (`wip-0.20.0`, one commit on main 0.19.0; cache `hablemos-0.20.0`). Brief with the fixed clinical outcomes of each patient: `tests/pass20-brief.md`. Three Sonnet agents drafted, the main session read every line of the six cases and fixed gender of "el lorazepam", a stage direction inside a recorded line, and who answers Valeria's supplement question.
+  - End-of-treatment reviews (8 now): `psych-eot-cases-perinatal.js` (Yaneli, end; sertraline continues), `-eating.js` (Valeria, **continue**; no weights, calories, sizes or methods anywhere), `-grief.js` (Doña Socorro, end; booster on the July anniversary), `-somatic.js` (Don Fermín, end; duloxetine + store ibuprofen = bleeding-risk teaching point).
+  - Discharge (11 now): `psych-discharge-cases-catatonia.js` (Héctor, day 19; lorazepam taper never stopped at once), `-family-meeting.js` (Kevin, day 18; aripiprazole LAI on day 16, tablets for 14 days after it; teach-back wrong, then re-taught).
+  - Listening questions `listen-questions-11.js` to `-13.js` (5 per case).
+  - Admission MSE: pick `'Unable to assess mood'` appended to `mood` in `psych-admit-mse.js`; Don Chuy's key is now that pick + `Labile affect`.
+  - "Follow this patient" card at the end of a case simulation (`laterCard` in `js/psych-views.js`) and "First interview with this patient" on discharge / end-of-treatment compare pages (`App.firstCaseBtn` in `js/discharge-practice.js`); discharge cases may carry `speaker` (shown instead of "Patient"). CSS `.lp-caselink` spacing.
+  - 14,815 texts, **233 new clips**. `tests/qa20.py` → `QA20 OK 10 pages x 2 themes` (sheets sent to her 2026-12-23).
+  - Suite on the branch: data_check `"version":"0.20.0" … "ecases":8 … "dcases":11,"mcases":12 … "texts":14815,"audio":14582` + WARN 233 + DATA OK; `LISTEN OK 70 107 453`; every browser smoke OK, `HB SMOKE OK 71 routes x 2 viewports`, `HB CONTENT OK`, check_design_es PASS, check_sw PASS. (`smoke.py` now prints a BAD line per failure and expects "First visit vs today" only for patients with an MSE case.)
+- **`tests/review_apply.js`** (new; Opus agent): `node tests/review_apply.js <app> <workbook.xlsx> [--write] [--report out.md]`. Dry run by default. Applies the Fix column by Where key inside the string literal, reloads all data and keeps an edit only if nothing else changed; reports stale rows, by-hand rows (Bible text, verb and dictionary headwords in use, anything ambiguous) and comments. A Fix on a usted/tú row changes only the usted line; the report prints the tú line to check. Test: `node tests/review_apply_test.js` → `REVIEW APPLY TEST OK …` (works on a temp copy; 1,030 of 1,044 synthetic fixes applied in the long run, the rest by hand). **For 7b: run the dry run first, read the report, then `--write`, then collect-texts, data_check, make_offline_list, a 0.20.x release.**
+- Lines for the native reviewer: `tests/flags-0.20.md` (wire as `FLAGS_3V`). The new cases fall into the existing sheets of the workbook.
+
+**To release 0.20.0** (after her "ship it")
+```bash
+git -C /home/claude/hablemos fetch origin main wip-0.20.0 && git -C /home/claude/hablemos log --oneline -3 origin/main   # renumber if main moved
+git checkout main && git merge --squash origin/wip-0.20.0 && git commit   # as Isabella, co-author trailer
+git push origin main     # ~1 min, 233 clips; audio/last-run.json 14815
+```
+**Next candidates (0.21.0):** (1) teen patients (Camila, Valeria): the discharge / MSE / end-of-treatment pages and the listening text print the usted question first with tú below; add a per-case `tu: true` so tú comes first when the teenager is answering; (2) B2 example sentences (125 now) and Find the mistake / Listen and reply items for the 65 newer lessons; (3) the six new picture sets of Hanashimashō; (4) first-visit MSE cases for Yaneli, Doña Socorro and Don Fermín, so "first visit vs today" appears on their reviews; (5) review workbook `-2027-02` (baseline keys from 0.17.0, Faith sheet, FLAGS_3V).
 
 ## 5g. Pitfalls learned on 2026-12-16
 - A replacement distractor must be checked for being a second correct answer (another tense, mood or a written-instruction infinitive is often acceptable). Brief agents with that test up front.

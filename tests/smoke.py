@@ -232,7 +232,8 @@ with sync_playwright() as p:
         page.click('[data-dec="1"]' if dec else '[data-dec="0"]'); page.wait_for_timeout(100)
         t = page.inner_text('#view')
         if 'Same call as the model' not in t: bad.append('ecase decision ' + cid); print('BAD ecase decision', cid)
-        if 'First visit vs today' not in t: bad.append('ecase first-visit rows ' + cid)
+        if ('First visit vs today' in t) != (cid in p5['mcases']): bad.append('ecase first-visit rows ' + cid)   # only patients with a first-visit MSE case (0.20.0)
+        if 'First interview with this patient' not in t: bad.append('ecase first interview link ' + cid)
         if page.evaluate("document.documentElement.scrollWidth > window.innerWidth"): bad.append('ecase overflow ' + cid)
         if cid == p11['ecases'][0]: page.screenshot(path=f'{OUT}/ecase-compare-390.png', full_page=True)
     # ---- pass 6 learn track (run only when the data exists) ----
@@ -270,4 +271,5 @@ with sync_playwright() as p:
         for _ in range(p6['placement']): page.click('.opt >> nth=0'); page.wait_for_timeout(40)
         assert 'your level' in page.inner_text('#view').lower(), 'placement result'
     ctx.close(); b.close()
+for x in bad: print('BAD', x)
 print('HB CONTENT', 'OK' if not bad else 'FAIL')
