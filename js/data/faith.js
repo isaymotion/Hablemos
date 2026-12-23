@@ -2,7 +2,11 @@
    STATUS: DRAFT FOR REVIEW by a native Spanish-speaking clinician. Append only.
    FAITH.prayers: { id, title, en, note, lines: [[es, en]] }: traditional prayers as they are commonly said in Latin America.
    FAITH.ask: { f: usted, c: tú, en, n? }.
-   FAITH.passages: groups of { ref: 'FILE chapter:from-to', why }; the verses come from immersion/bible/. */
+   FAITH.passages: groups of { ref: 'FILE chapter:from-to', why }; the verses come from immersion/bible/ and are recorded by the
+     audio job (tools/collect-texts.js reads the refs), so widening a ref adds clips.
+   FAITH.ustedes (0.19.0): { 'FILE ch:v': 'the verse with ustedes' } for the listed passages that use vosotros; an app rewording, not Bible text.
+   FAITH.vosGuide (0.19.0): [what, vosotros, ustedes, English] rows of the helper.
+   FAITH.questions (0.19.0): { ref: [[question, [4 options], index, why] ×3] }: comprehension of the Spanish, in English. */
 window.FAITH = {
   REVIEWED: false,
   ask: [
@@ -76,6 +80,75 @@ window.FAITH = {
       { ref: 'RUT 1:16-17', why: 'Loyalty between a daughter-in-law and mother-in-law.' }] },
     { title: 'Spiritual struggle: know these when a patient quotes them', items: [
       { ref: 'EPH 6:11-12', why: 'The source of "guerra espiritual" (spiritual warfare). Ordinary language in many churches.' },
-      { ref: 'MRK 5:1-20', why: 'The man called Legión. Patients who fear possession may name it. Ask what the family and the church think, and assess for psychosis as usual.' }] }
-  ]
+      { ref: 'MRK 5:6-9', why: 'The man called Legión. Patients who fear possession may name it. Ask what the family and the church think, and assess for psychosis as usual. The verses just before these describe the man hurting himself: ask about self-harm too.' }] }
+  ],
+  ustedes: {
+    'PHP 4:6': 'No se angustien por nada. En todo, mediante la oración y la petición con acción de gracias, presenten sus peticiones a Dios.',
+    'PHP 4:7': 'Y la paz de Dios, que sobrepasa todo entendimiento, guardará sus corazones y sus pensamientos en Cristo Jesús.',
+    'JHN 14:27': 'La paz les dejo, mi paz les doy; no se la doy como la da el mundo. No dejen que su corazón se turbe, ni que tenga miedo.',
+    'MAT 11:28': 'Vengan a mí todos los que están fatigados y agobiados, y yo los haré descansar.',
+    'MAT 11:29': 'Lleven mi yugo y aprendan de mí, que soy manso y humilde de corazón; y encontrarán descanso para sus almas.',
+    'JAS 5:14': '¿Está alguno de ustedes enfermo? Que llame a los ancianos de la asamblea, y que oren sobre él, ungiéndolo con aceite en el nombre del Señor;',
+    'LUK 15:22': 'Pero el padre dijo a sus siervos: Saquen el mejor vestido y pónganselo. Pónganle un anillo en la mano y sandalias en los pies.',
+    'LUK 15:23': 'Traigan el ternero cebado, mátenlo, y comamos y celebremos;',
+    'EPH 6:11': 'Vístanse de toda la armadura de Dios, para que puedan resistir las asechanzas del diablo.'
+  },
+  vosGuide: [
+    ['you all (subject)', 'vosotros', 'ustedes', 'you all'],
+    ['present, -ar', 'habláis', 'hablan', 'you all speak'],
+    ['present, -er', 'tenéis', 'tienen', 'you all have'],
+    ['present, -ir', 'vivís', 'viven', 'you all live'],
+    ['to be', 'sois, estáis', 'son, están', 'you all are'],
+    ['past', 'escuchasteis', 'escucharon', 'you all heard'],
+    ['future', 'encontraréis', 'encontrarán', 'you all will find'],
+    ['subjunctive', 'que podáis', 'que puedan', 'that you all may be able to'],
+    ['command', 'venid', 'vengan', 'come (all of you)'],
+    ['command, reflexive', 'levantaos', 'levántense', 'get up (all of you)'],
+    ['negative command', 'no temáis', 'no teman', 'do not be afraid'],
+    ['object', 'os digo', 'les digo', 'I tell you all'],
+    ['object (people)', 'os amo', 'los amo, las amo', 'I love you all'],
+    ['possessive', 'vuestro corazón', 'su corazón', 'your heart']
+  ],
+  questions: {
+    'PSA 23:1-6': [
+      ['“Nada me faltará” means the speaker expects to', ['have everything needed', 'lose everything', 'be missed by others', 'be late'], 0, 'Faltar = to be lacking. “Me falta algo” = I am missing something.'],
+      ['In “no temeré ningún mal”, why is there no fear?', ['The valley is empty', '“Porque tú estás conmigo”: someone is with the speaker', 'The enemies have gone', 'It is daytime'], 1, 'Temer = to fear. “Porque” gives the reason: you are with me.'],
+      ['What happens to the cup?', ['It breaks', 'It is given away', 'It fills', 'It is washed'], 2, '“Mi copa se llena” = my cup fills. Many patients know “mi copa está rebosando”.']],
+    'ISA 41:10': [
+      ['Which words tell the listener not to be afraid?', ['“No te desanimes”', '“No tengas miedo”', '“Te sostendré”', '“Soy tu Dios”'], 1, 'Tener miedo = to be afraid. “No tengas miedo” is the everyday way to say it, also to a patient you call tú.'],
+      ['“No te desanimes” means', ['do not move', 'do not hurry', 'do not lose heart', 'do not forget'], 2, 'Desanimado is a word patients use for low mood.'],
+      ['“Te sostendré” is a promise to', ['hold you up', 'let you go', 'surprise you', 'follow you'], 0, 'Sostener = to hold up, to support. Future: sostendré.']],
+    'PHP 4:6-7': [
+      ['What does the text say to do with worries?', ['Hide them', 'Tell no one', 'Write them down', 'Present them to God in prayer'], 3, '“Presentad vuestras peticiones” = present your requests. With ustedes: “presenten sus peticiones”.'],
+      ['“Sobrepasa todo entendimiento” says this peace', ['is easy to explain', 'goes beyond understanding', 'lasts one day', 'must be earned'], 1, 'Sobrepasar = to go beyond. Entendimiento = understanding.'],
+      ['What will the peace guard?', ['The house and the family', 'The money', 'The hearts and the thoughts', 'The body and the hands'], 2, '“Vuestros corazones y vuestros pensamientos”. Pensamientos is also your word for thoughts in the interview.']],
+    'MAT 11:28-30': [
+      ['Who is invited?', ['People who are tired and weighed down', 'People who are rich', 'Only the disciples', 'People who are never sick'], 0, 'Fatigados = tired. Agobiados = overwhelmed, weighed down. Patients say “me siento agobiado”.'],
+      ['What is offered?', ['Work', 'Food', 'Money', 'Rest'], 3, '“Os haré descansar” = I will give you rest. Descanso = rest.'],
+      ['How is the load described?', ['Heavy', 'Light', 'Hidden', 'Broken'], 1, 'Carga ligera = a light load. “Soy una carga” (I am a burden) is a phrase to follow up for suicide risk.']],
+    'SIR 38:1-8': [
+      ['Who made the physician, according to verse 1?', ['The king', 'The pharmacist', 'The Lord', 'The sick person'], 2, '“El Señor lo ha creado.”'],
+      ['What does a sensible person do about medicines?', ['Does not despise them', 'Avoids them', 'Sells them', 'Makes them at home'], 0, '“Un hombre prudente no los despreciará.” Despreciar = to look down on, to scorn.'],
+      ['What does “quita el dolor” mean?', ['Causes pain', 'Hides pain', 'Measures pain', 'Takes away pain'], 3, 'Quitar = to take away. Ask a patient: “¿Qué le quita el dolor?”']],
+    'PSA 34:18': [
+      ['Who is God near to?', ['Those with a broken heart', 'Those who are strong', 'Those who are far away', 'Those who sing'], 0, '“El corazón roto”. Patients may also say “tengo el corazón partido”.'],
+      ['“El espíritu abatido” describes someone who is', ['angry', 'crushed, very low', 'curious', 'proud'], 1, 'Abatido = dejected. It is also used in clinical Spanish.'],
+      ['“Está cerca de” means', ['is afraid of', 'is above', 'is near to', 'is away from'], 2, 'Cerca de = near. Opposite: lejos de.']],
+    'LUK 15:11-24': [
+      ['What did the younger son do with his share?', ['Saved it', 'Gave it to his brother', 'Bought land', 'Wasted it'], 3, 'Malgastar = to waste. “Malgastó sus bienes.”'],
+      ['What did the son plan to tell his father?', ['“He pecado”: I have sinned', '“Tengo hambre”: I am hungry', '“Estoy enfermo”: I am ill', '“Quiero más”: I want more'], 0, 'He also says “ya no soy digno”: I am no longer worthy. Listen for that phrase in guilt and depression.'],
+      ['What did the father do when he saw him from far away?', ['Sent a servant', 'Closed the door', 'Ran and embraced him', 'Asked for the money'], 2, '“Corrió, se echó a su cuello y lo besó.”']],
+    'LAM 3:22-23': [
+      ['Which phrase says the mercies are renewed?', ['“No fallan”', '“Cada mañana”', '“Es tu fidelidad”', '“De Yahvé”'], 1, '“Nuevos cada mañana” = new every morning.'],
+      ['“Sus misericordias no fallan” means the mercies', ['are few', 'are secret', 'do not fail', 'are late'], 2, 'Fallar = to fail. A patient may say “les he fallado” = I have let them down.'],
+      ['Fidelidad is', ['faithfulness', 'happiness', 'strength', 'family'], 0, 'From fiel = faithful, loyal.']],
+    'SIR 3:12-14': [
+      ['When should the child help the father?', ['When he is young', 'In his old age', 'When he pays', 'Only when he asks'], 1, '“En su vejez” = in his old age.'],
+      ['“Si no entiende, ten paciencia con él.” What is asked of the child?', ['To correct him', 'To leave him alone', 'To speak louder', 'To be patient with him'], 3, 'Tener paciencia = to be patient. A useful phrase with families of people with dementia.'],
+      ['What will not be forgotten?', ['The debt', 'Kindness to the father', 'The mistakes', 'The old stories'], 1, '“La bondad con tu padre no será olvidada.”']],
+    '1CO 13:4-7': [
+      ['Love is “paciente y bondadoso”:', ['patient and kind', 'proud and strong', 'quick and loud', 'poor and sad'], 0, 'Bondadoso = kind, from bondad. Paciente is also “patient” in the hospital sense.'],
+      ['“No tiene envidia” means love does not', ['sleep', 'speak', 'envy', 'wait'], 2, 'Envidia = envy. Some families explain illness by envidia or mal de ojo.'],
+      ['“Lo soporta todo.” In Spanish, soportar usually means', ['to support with money', 'to transport', 'to report', 'to bear, to put up with'], 3, 'A false friend: to support someone is “apoyar”. “Ya no lo soporto” = I cannot stand it any more.']]
+  }
 };

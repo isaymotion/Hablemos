@@ -62,6 +62,15 @@ if (ctx.PICTURE_BODYMAP) { arr(ctx.PICTURE_BODYMAP.ask).forEach((x) => add(x.es)
 // 0.9.0: dictionary example sentences and both words of every sound pair (the new readings and dialogues are swept above).
 arr(ctx.DICT_EX).forEach((x) => x && add(x[1]));
 // 0.18.0: prayers line by line and the faith questions in both registers (Bible verses use the device voice).
+// 0.19.0: every verse of the listed passages (same string the reader speaks) and the ustedes rewordings and helper rows.
+if (ctx.FAITH) {
+  arr(ctx.FAITH.passages).forEach((g) => g.items.forEach((x) => {
+    const m = /^(\w{3}) (\d+):(\d+)(?:-(\d+))?$/.exec(x.ref), d = JSON.parse(fs.readFileSync(path.join(root, 'immersion/bible/' + m[1] + '.json'), 'utf8'));
+    for (let v = +m[3]; v <= +(m[4] || m[3]); v++) add(d.es[m[2] - 1][v - 1]);
+  }));
+  Object.values(ctx.FAITH.ustedes || {}).forEach(add);
+  arr(ctx.FAITH.vosGuide).forEach((x) => { add(x[1]); add(x[2]); });
+}
 if (ctx.FAITH) { arr(ctx.FAITH.prayers).forEach((p) => p.lines.forEach((l) => add(l[0]))); arr(ctx.FAITH.ask).forEach((x) => { add(x.f); add(x.c); }); }
 arr(ctx.GRAMMAR_ERRORS).forEach((x) => x && add(x.fix));   // 0.12.0 Find the mistake: only the corrected sentence is ever spoken
 arr(ctx.LISTEN_REPLY).forEach((x) => { if (!x) return; add(x.say); arr(x.opts).forEach((o) => o && add(o.es)); });   // 0.12.0 Listen and reply
