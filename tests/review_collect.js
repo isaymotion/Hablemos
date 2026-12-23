@@ -286,5 +286,18 @@ out['Listen and reply'] = [];
 out.__origin = { lesson: ORIGIN.lesson, reading: ORIGIN.reading, dialogue: ORIGIN.dialogue, case: ORIGIN.case, discharge: ORIGIN.discharge, mse: ORIGIN.mse,
   eot: ORIGIN.eot, error: ORIGIN.error, reply: ORIGIN.reply, extra: ORIGIN.extra, nurseTools: ORIGIN.nurseTools, section: ORIGIN.section };
 
+// 0.18.0 / 0.19.0 Faith: fa:prayer:<id>:<line>, fa:ask:<i>, fa:ustedes:<verse>, fa:vos:<i> -> js/data/faith.js; fv:<word> -> js/bible-vosotros.js.
+// The Bible verses themselves are a published text and are not reviewed here.
+if (ctx.FAITH) {
+  const vf = path.join(root, 'js/bible-vosotros.js');
+  if (fs.existsSync(vf)) vm.runInContext(fs.readFileSync(vf, 'utf8'), ctx);
+  const R = (Where, Kind, Spanish, tu, English, Note) => ({ Where, Kind, Spanish, 'Tú': tu, English, Note, Fix: '', Comment: '' });
+  out.Faith = [];
+  (ctx.FAITH.prayers || []).forEach((p) => p.lines.forEach((l, i) => out.Faith.push(R('fa:prayer:' + p.id + ':' + i, 'prayer', l[0], '', l[1], p.title))));
+  (ctx.FAITH.ask || []).forEach((x, i) => out.Faith.push(R('fa:ask:' + i, 'question', x.f, x.c, x.en, x.n || '')));
+  Object.entries(ctx.FAITH.ustedes || {}).forEach(([k, v]) => out.Faith.push(R('fa:ustedes:' + k, 'verse with ustedes', v, '', '', 'App rewording of ' + k)));
+  (ctx.FAITH.vosGuide || []).forEach((x, i) => out.Faith.push(R('fa:vos:' + i, 'vosotros guide', x[2], '', x[3], 'vosotros form: ' + x[1])));
+  Object.entries(ctx.BIBLE_VOS || {}).forEach(([k, v]) => out.Faith.push(R('fv:' + k, 'vosotros table', v, '', '', 'vosotros form: ' + k)));
+}
 process.stdout.write(JSON.stringify(out, null, 1));
 process.stderr.write(Object.entries(out).filter(([k]) => k[0] !== '_').map(([k, v]) => k + ' ' + v.length).join(', ') + '\n');

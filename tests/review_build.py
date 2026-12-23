@@ -107,7 +107,7 @@ TOP = Alignment(vertical='top')
 ORDER = ['Phrases', 'Replies', 'Nurse tools', 'Tools', 'Strings', 'Cases', 'Interp', 'Discharge cases', 'MSE cases',
          'End-of-treatment cases', 'Lessons', 'Readings', 'Dialogues', 'Dictionary',
          'Extras', 'Cloze', 'Find the mistake', 'Listen and reply', 'Transform', 'Verbs', 'Pictures', 'Pairs', 'Numbers', 'Examples', 'Sound pairs',
-         'Lesson text', 'Listening questions']
+         'Lesson text', 'Listening questions', 'Faith']
 SHORT = {  # one line per sheet for the How to use page
     'Phrases': 'every interview and tool phrase, section by section, with Usted and Tú.',
     'Replies': 'sample patient replies (general groups and per section) used by the point board and listening drill.',
@@ -153,6 +153,8 @@ SHORT = {  # one line per sheet for the How to use page
     'Sound pairs': 'Listening drill: pairs of words that differ by one sound or by the stress (both must be real, common words).',
     'Lesson text': 'the explanations of the 156 lessons (English, with Spanish words, tables and usage claims such as "in Mexico '
                    'people say..."). Skim for wrong claims about Spanish; put the corrected text of the block in Fix.',
+    'Faith': 'prayers, questions about faith, the Bible passages reworded with ustedes, and the table of vosotros forms with their '
+             'ustedes form. The Bible verses themselves are a published text and are not listed.',
     'Listening questions': 'English questions about the dialogues, readings and case interviews (optional; check that the answer is '
                            'right).',
     'Dictionary': 'the clinical dictionary (headword, English, part of speech, category, root, note). Fix the headword, '

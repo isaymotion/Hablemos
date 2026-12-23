@@ -1,4 +1,4 @@
-# Hablemos — handoff (live = **0.17.0**; **0.18.0 parked on `wip-0.18.0`**, waiting for her "ship it": section 3t. Still open: 7b, the choice of Bible text, the next build proposed at the end of 3t)
+# Hablemos — handoff (live = **0.18.0**; **0.19.0 parked on `wip-0.19.0`**, waiting for her "ship it": section 3u. Still open: 7b, the choice of Bible text, the next clinical build proposed at the end of 3t)
 
 Start here. Usap Tayo's own handoff (`claude/handoff.md`, also `HANDOFF.md` on the Tagalog repo's dev-tools branch) holds the shared engine documentation (section 3 data formats, section 8 pitfalls); this doc holds what differs in Hablemos.
 
@@ -489,6 +489,21 @@ If the date changed: `data/changelog.js` top entry and README version line. Afte
 
 **Ideas offered to her for the Bible:** an approved or better-known text (above); recorded audio for the listed passages; a "vosotros to ustedes" helper; reading questions on 10 short passages; a printable prayer card; readings of the day by link only.
 **Proposed 0.19.0:** discharge or end-of-treatment cases for the six 0.17.0 patients, an "Unable to assess" mood pick (append-only), `tests/review_apply.js`. Then: B2 examples, Find the mistake / Listen and reply for the 65 newer lessons, the six new picture sets.
+
+## 3u. 2026-12-23 (third session): 0.18.0 RELEASED; 0.19.0 (her four Bible ideas) BUILT and parked on `wip-0.19.0`
+She said "Let 0.18 go live. Improve the Bible section with your 4 ideas" and asked how old-fashioned Torres Amat is (samples given in chat).
+- **0.18.0 live:** squash `e859bd8`, audio commit `859571a` (51 clips, 14,469 / 14,469), data_check no WARN, check_sw PASS.
+- **0.19.0** (`wip-0.19.0` on main 0.18.0; cache `hablemos-0.19.0`):
+  - Recorded passages: `tools/collect-texts.js` reads the refs in `FAITH.passages` and adds every verse; `App.speakAsync` plays the clip because the string is the same. 113 new texts (14,582), recorded only after the push to main. The Legión passage was narrowed to MRK 5:6-9 (verse 5 describes self-injury).
+  - Vosotros helper: `js/bible-vosotros.js` (`BIBLE_VOS`, 1,149 forms, checked word by word by an agent; "sed" and "heredad" left out because the noun is commoner), dotted underline and tap (`settings.bibleVos`), `FAITH.ustedes` (9 verses reworded by hand, labelled as the app's wording), guide `?tab=vos` (`FAITH.vosGuide`, 14 rows). Verse text itself is never changed.
+  - Questions: `FAITH.questions` (10 passages x 3), shown under a passage opened with its exact `?v=`; best score `state.done.bible[ref]`.
+  - Prayer card `#/immersion/bible/card` (`V.bibleCard`, `settings.prayerCard`; `App.picturePrint.printNow` is now exported).
+  - Tests: `bible_smoke.py` extended; `qa19.py` → `QA19 OK 10 pages x 2 themes`. data_check: texts 14582, WARN 113 until the audio job. Full suite on the branch passed (all data checks, every browser smoke, 71 routes, HB CONTENT OK, check_design_es, check_sw).
+- **Review workbook:** `review_collect.js` / `review_build.py` have a new **Faith** sheet (1,201 rows; keys `fa:prayer:<id>:<line>`, `fa:ask:<i>`, `fa:ustedes:<verse>`, `fa:vos:<i>`, `fv:<word>`). Not resent; the file name is still `-2027-01`, change OUT, the edition text and add the 2027-01 baseline keys before the next edition.
+- **Torres Amat:** a digital text exists on Spanish Wikisource (17 volumes, Paris 1836; volume XIII = the Gospels is transcribed, the state of the others was not checked). The session cannot reach es.wikisource.org unless she allows it; bibliatodo.com has the text but refuses automated reading (robots), so do not scrape it. It follows the Vulgate, so psalm numbers differ by one (Salmo 22 = 23) and it cannot be paired verse by verse with the WEB; the Douay-Rheims (`eng-engDRA` in BibleNLP/ebible, public domain, also from the Vulgate) is the natural English partner.
+
+**To release 0.19.0** (after her "ship it"): the steps in 3t with `wip-0.19.0`; audio/last-run.json 14582.
+**Next (0.20.0):** the clinical build proposed at the end of 3t.
 
 ## 5g. Pitfalls learned on 2026-12-16
 - A replacement distractor must be checked for being a second correct answer (another tense, mood or a written-instruction infinitive is often acceptable). Brief agents with that test up front.
