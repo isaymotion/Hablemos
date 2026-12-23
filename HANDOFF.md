@@ -1,4 +1,4 @@
-# Hablemos — handoff (live = **0.17.0**, released 2026-12-23; audio 14,418 of 14,418; section 3s. Still open: 7b, the review workbook for 0.17.0, the next build from the candidates in 3r)
+# Hablemos — handoff (live = **0.17.0**; **0.18.0 parked on `wip-0.18.0`**, waiting for her "ship it": section 3t. Still open: 7b, the choice of Bible text, the next build proposed at the end of 3t)
 
 Start here. Usap Tayo's own handoff (`claude/handoff.md`, also `HANDOFF.md` on the Tagalog repo's dev-tools branch) holds the shared engine documentation (section 3 data formats, section 8 pitfalls); this doc holds what differs in Hablemos.
 
@@ -462,6 +462,33 @@ If main moved again: `git merge origin/main` into wip-0.17.0; on conflicts in RE
 She said "Ship it. Then handoff". Main had not moved since the suite of 3r and `wip-0.17.0` contained it, so the suite was not rerun. `wip-0.17.0` squashed into main (`f428ae0`, no diff to the tested branch), pushed; "Build Spanish audio pack" recorded 620 clips in 118 s (14,418 / 14,418), pulled (`dd5cac2`). On main: data_check `"version":"0.17.0"`, `"texts":14418,"audio":14418`, no WARN, DATA OK; check_sw PASS.
 - **Baseline for the next chat** = the 0.17.0 suite of 3r on main (data_check audio 14,418, no WARN; `LISTEN OK 70 101 423`; `HB SMOKE OK 71 routes x 2 viewports` with practice present cases 22 / interp 100 / dcases 9 / mcases 12; every browser smoke OK; check_design_es PASS; check_sw PASS).
 - **Next** (her choice; the candidates list is at the end of 3r): the review workbook for 0.17.0 (`hablemos-review-2027-01.xlsx`: make baseline keys of the 0.13.0 tree as `tests/review-2026-12-keys.json` with `review_build.py --keys`, add a Status value `12` for rows of the 2026-12 workbook, wire `tests/flags-0.17.md` as `FLAGS_3R`; the collector already reads index.html, so the new sections, cases, MSE cases and interp lines fall into the existing sheets); stable dictionary ids (then ñ headwords); an "Unable to assess" mood pick; discharge or EOT cases for the six new patients. Any new build: branch `wip-<next version>` from main, `make_offline_list.py` after the version bump, qa screenshots at 125% before release.
+
+## 3t. 2026-12-23 (second session): review workbook 2027-01 sent; 0.18.0 (Immersion, Bible, permanent dictionary ids) BUILT and parked on `wip-0.18.0`; NOT released
+Main had not moved (`dd5cac2`). No corrected workbook attached (7b skipped). Baseline 0.17.0 re-verified on main: every data check, every browser smoke, `HB SMOKE OK 71 routes x 2 viewports`, `HB CONTENT OK`, check_design_es PASS, check_sw PASS.
+
+**Review workbook, fifth edition: `hablemos-review-2027-01.xlsx`** (sent; built from main 0.17.0): 27 sheets + How to use, 20,103 rows, 1,132 highlighted. Status: blank 4,768 · `11b` 7,096 · `11c` 3,818 · `12` 3,592 · `new` 826 · `changed` 3 (the 0.14.1 fixes: Lupe's pistol line, two "not patient" quiz items). New baseline `tests/review-2026-12-keys.json` (from `1bbe83c`, 19,277 rows); `FLAGS_3R` / `ID_FLAGS_3R` in `review_flags_b.py`. Some phrase numbers in `flags-0.17.md` are off by one; the flags match by text. Corrections in any of the five files apply by the same Where key.
+
+**Her request:** a Spanish Catholic Bible in the Immersion section with side-by-side English, plus ideas to improve it. Hablemos had no Immersion page (Hanashimashō and Aklanon do), so it was ported.
+
+**0.18.0 contents** (`wip-0.18.0`, one commit on main 0.17.0)
+- **Permanent dictionary ids:** `js/data/dict-ids.js` (`DICT_IDS`, generated once: the 0.17.0 number of each line of dict-core, -everyday, -clinical, -more in file order). Rules: in those four files edit text freely, never add, delete, comment out or reorder lines; new words go at the END of `js/data/dict-more-2.js` (ids d2320 and up). All 2,320 old ids verified unchanged in Chromium (three locales). 14 new words (4 under Ñ, 10 about faith).
+- **Immersion** `#/immersion` (`js/immersion.js` from Aklanon 0.5.1; `immersion/sources.js`, 19 sources; opened: Radio Ambulante, MedlinePlus, 988, USCCB, vatican.va; the others only seen in search results: re-open them). The Watch tab has one source. No in-app playback.
+- **Bible** `#/immersion/bible?tab=read|passages|prayers|ask`, `#/immersion/bible/<file>/<chapter>?v=from-to` (`js/bible.js`, `js/bible-index.js`, `immersion/bible/*.json`, 9 MB, made by `tools/make_bible.py <BibleNLP/ebible clone>`). Modes side by side / English below / Spanish only (`settings.bibleMode`), go-to box (`App.bibleRef`), tap a word, star (`state.bible.fav`), continue, listen (device voice; verses are not recorded). `js/data/faith.js` (`FAITH`: 7 prayers, 8 interview questions, 25 passages in 7 themes; draft).
+- **Text choice (her decision is still open):** Spanish `spa-spablm` (Santa Biblia libre para el mundo) + English `eng-engwebu` (WEB Updated), both public domain, verse-matched with 0 gaps. NOT a Church-approved edition, a draft, uses vosotros and Yahvé, lacks Baruch 6 and the additions to Daniel; the page says all this. Do not edit verse text (the publisher asks that a changed text be renamed). Rejected: `eng-eng_web` / `web_c` (psalm verses shifted by one); Biblia Platense / Straubinger (Catholic, but its US copyright status is unclear: CrossWire's public-domain label counts 70 years from publication, while the author died in 1956); El Libro del Pueblo de Dios, CEE, Biblia de Jerusalén, Latinoamericana (copyright: link only). Torres Amat (1820s, Catholic, public domain) would qualify but no clean digital text was reachable: she would have to attach one, or allow the host. `spabll` (the same team's Latin American edition) needs ebible.org allowed.
+- Audio: 51 new clips (14,469 texts). Offline copy grows from 7.4 to 15.9 MB.
+- Tests: `tests/bible_smoke.py` → `BIBLE SMOKE OK`; `tests/qa18.py` → `QA18 OK 15 pages x 2 themes`; `tests/suite.sh <app> <port> <label> [fast]` runs everything. data_check now prints dict 2334, texts 14469, WARN 51. Full suite on the branch passed (all data checks, every browser smoke, smoke.py 71 routes + HB CONTENT OK, check_design_es, check_sw).
+- Not done: `review_collect.js` has no Faith sheet yet (add `fa:prayer:<id>:<line>`, `fa:ask:<i>`); the 14 new words fall into the Dictionary sheet by themselves.
+
+**To release 0.18.0** (after her "ship it")
+```bash
+git -C /home/claude/hablemos fetch origin main wip-0.18.0 && git -C /home/claude/hablemos log --oneline -3 origin/main   # renumber if main moved
+git checkout main && git merge --squash origin/wip-0.18.0 && git commit   # as Isabella, co-author trailer
+git push origin main     # ~1 min, 51 clips; git pull --rebase; audio/last-run.json 14469
+```
+If the date changed: `data/changelog.js` top entry and README version line. After any version change: `make_offline_list.py`, check_sw.
+
+**Ideas offered to her for the Bible:** an approved or better-known text (above); recorded audio for the listed passages; a "vosotros to ustedes" helper; reading questions on 10 short passages; a printable prayer card; readings of the day by link only.
+**Proposed 0.19.0:** discharge or end-of-treatment cases for the six 0.17.0 patients, an "Unable to assess" mood pick (append-only), `tests/review_apply.js`. Then: B2 examples, Find the mistake / Listen and reply for the 65 newer lessons, the six new picture sets.
 
 ## 5g. Pitfalls learned on 2026-12-16
 - A replacement distractor must be checked for being a second correct answer (another tense, mood or a written-instruction infinitive is often acceptable). Brief agents with that test up front.
