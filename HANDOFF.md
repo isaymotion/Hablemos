@@ -1,11 +1,11 @@
-# Hablemos — handoff (live = **0.16.0** (her top bar, 2026-12-23); **0.17.0 psychiatry built and parked on `wip-0.17.0`, waiting for her "ship it"**; section 3r. Still open: 7b, the review workbook for 0.17.0)
+# Hablemos — handoff (live = **0.17.0**, released 2026-12-23; audio 14,418 of 14,418; section 3s. Still open: 7b, the review workbook for 0.17.0, the next build from the candidates in 3r)
 
 Start here. Usap Tayo's own handoff (`claude/handoff.md`, also `HANDOFF.md` on the Tagalog repo's dev-tools branch) holds the shared engine documentation (section 3 data formats, section 8 pitfalls); this doc holds what differs in Hablemos.
 
 ## 1. Project
 - **What:** Hablemos ("let's talk"), the Spanish/English sister of Usap Tayo: for English-speaking clinicians interviewing Spanish-speaking psychiatry patients. Same engine, Spanish content.
 - **Repo:** github.com/isaymotion/Hablemos (remote also answers to `isaymotion/hablemos`). `main` = the app; `dev-tools` = tests. GitHub Pages is enabled (a pages-build-deployment run follows every push); live: https://isaymotion.github.io/Hablemos/ (not reachable from the session's network; check it on a phone).
-- **Version:** live = 0.16.0 (main `705e2eb`, 2026-12-23, her "Cleaner phone top bar and Home"). Before it: 0.15.0 `73955f5` (her Offline copy panel, 2026-12-17: `js/offline.js` + `offline-files.json`), 0.14.1 `31db15b` (these handoffs, 2026-12-16), 0.14.0 `1c220ce` (her colour themes). **0.17.0 = `wip-0.17.0`** (psychiatry; was built as 0.15.0, renumbered twice). Stale branches she can delete on GitHub: `wip-0.14.1`, `wip-0.15.0`, `release-0.11.0`, `release-0.12.0`, `wip-0.7.0` … `wip-0.13.0` (the session proxy refuses ref deletes).
+- **Version:** live = **0.17.0** (main `f428ae0`, 2026-12-23; audio commit `dd5cac2`, 14,418 of 14,418). Cache `hablemos-0.17.0`. Earlier: 0.16.0 `705e2eb` (her top bar), 0.15.0 `73955f5` (her Offline copy panel), 0.14.1 `31db15b`, 0.14.0 `1c220ce` (her colour themes). Stale branches she can delete on GitHub: `wip-0.17.0`, `wip-0.15.0`, `wip-0.14.1`, `release-0.11.0`, `release-0.12.0`, `wip-0.7.0` … `wip-0.13.0` (the session proxy refuses ref deletes).
 - **Design:** terracotta palette (`palette.py 25`), `--night #6E3E1C` / dark `#20150E`; accents are the flag's red (`--accent` light `#AA151B`, `--navy #8E1C21` keeps its engine name) and gold (`--gold #F1BF00`, dark accent `#E3B53F`). Icon = her flag-and-brain image (`icons/`, standard names incl. `icon-maskable-192/512.png`).
 - Everything in section 2 of the Usap Tayo handoff (`claude/handoff.md`) applies: fixed rules, commit authorship, append-only phrase indexes, no patient data, subagents for simple work, UI copy style.
 
@@ -130,7 +130,7 @@ Baseline re-verified on a fresh clone of 0.6.0 (data_check, smoke, check_design_
 | 0.14.0 (live 2026-12-15, hers) | Colour themes in the Aa panel (js/skins.js, 12 themes) |
 | 0.14.1 (live 2026-12-16) | 7c fixes, real-word distractors, Lupe consistent (3r) |
 | 0.15.0, 0.16.0 (live, hers) | Offline copy panel; cleaner phone top bar and Home |
-| 0.17.0 (parked on wip-0.17.0) | 7 new sections (53 / 981 phrases), 22 case simulations, 12 MSE cases, interp 100, listening questions on all 47 case interviews (101 texts); all draft |
+| 0.17.0 (live 2026-12-23) | 7 new sections (53 / 981 phrases), 22 case simulations, 12 MSE cases, interp 100, listening questions on all 47 case interviews (101 texts); all draft |
 | Native-speaker review | Third workbook `hablemos-review-2026-11c.xlsx` sent 2026-11-19 (27 sheets, 15,683 rows, built from wip-0.11.0; see 3o); the first two stay valid; waiting on her corrections; everything is draft |
 | Audio | 9,240 texts and clips after 0.9.0 (1,412 recorded in 204 s), es-MX-DaliaNeural |
 
@@ -457,6 +457,11 @@ git push origin main        # ~3 min, 620 clips: gh run list -R isaymotion/hable
 If main moved again: `git merge origin/main` into wip-0.17.0; on conflicts in README / css / app-meta / changelog / sw.js / texts.json take main's side, re-apply the version bump (next free number), changelog entry, README line and the 21 `sw.js` FILES entries, then `node tools/collect-texts.js`, `make_offline_list.py`, check_sw, data_check, qa17 screenshots.
 
 **Next candidates:** review workbook for 0.17.0 (`hablemos-review-2027-01.xlsx`, baseline keys from 0.13.0 = `review-2026-12-keys.json` made with `--keys`, `FLAGS_3R`); stable dictionary ids (then ñ headwords such as ñoño, ñapa); an "Unable to assess" pick for mood on the admission form; discharge or EOT cases for the six new patients; `tests/review_apply.js`; DICT_EX examples (B2 125); the six new picture sets; Find the mistake / Listen and reply items for the 65 newer lessons.
+
+## 3s. 2026-12-23: 0.17.0 RELEASED
+She said "Ship it. Then handoff". Main had not moved since the suite of 3r and `wip-0.17.0` contained it, so the suite was not rerun. `wip-0.17.0` squashed into main (`f428ae0`, no diff to the tested branch), pushed; "Build Spanish audio pack" recorded 620 clips in 118 s (14,418 / 14,418), pulled (`dd5cac2`). On main: data_check `"version":"0.17.0"`, `"texts":14418,"audio":14418`, no WARN, DATA OK; check_sw PASS.
+- **Baseline for the next chat** = the 0.17.0 suite of 3r on main (data_check audio 14,418, no WARN; `LISTEN OK 70 101 423`; `HB SMOKE OK 71 routes x 2 viewports` with practice present cases 22 / interp 100 / dcases 9 / mcases 12; every browser smoke OK; check_design_es PASS; check_sw PASS).
+- **Next** (her choice; the candidates list is at the end of 3r): the review workbook for 0.17.0 (`hablemos-review-2027-01.xlsx`: make baseline keys of the 0.13.0 tree as `tests/review-2026-12-keys.json` with `review_build.py --keys`, add a Status value `12` for rows of the 2026-12 workbook, wire `tests/flags-0.17.md` as `FLAGS_3R`; the collector already reads index.html, so the new sections, cases, MSE cases and interp lines fall into the existing sheets); stable dictionary ids (then ñ headwords); an "Unable to assess" mood pick; discharge or EOT cases for the six new patients. Any new build: branch `wip-<next version>` from main, `make_offline_list.py` after the version bump, qa screenshots at 125% before release.
 
 ## 5g. Pitfalls learned on 2026-12-16
 - A replacement distractor must be checked for being a second correct answer (another tense, mood or a written-instruction infinitive is often acceptable). Brief agents with that test up front.
