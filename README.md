@@ -31,6 +31,7 @@ The app shares its engine with Usap Tayo. The language pack `js/lang.js` sets vo
 
 | Section | What it does | Status |
 |---|---|---|
+| **How to Use** | Menu > How to Use: short guides to each part of the app, with a guided tour on the real screens. Route `#/how-to-use`. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app. | Live |
 | **Flashcards** | Spaced repetition with topic and psychiatry decks and an automatic "My mistakes" deck. | Live (draft for review) |
 | **Psychiatry phrase sections** | Interview phrases by topic, each with usted and tú forms, a note and audio. | Live (draft for review) |
 | **Point board** | The patient taps a reply, the phone speaks it and the interviewer reads the English. General replies, a 0 to 10 scale and likely replies for each interview section. | Live (draft for review) |
